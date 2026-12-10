@@ -36,6 +36,7 @@ var aktif_soru_listesi = [];
 var suanki_soru_index = 0;
 var secilen_secenek_index = null;
 var kontrol_edildi_mi = false;
+var ipucu_kullanildi_mi = false;
 
 // Modal onay fonksiyonu icin gecici degisken
 var modal_onay_callback = null;
@@ -514,6 +515,7 @@ function dersBaslat(dersNo) {
 function soruyuEkranaBas() {
   kontrol_edildi_mi = false;
   secilen_secenek_index = null;
+  ipucu_kullanildi_mi = false;
 
   var soruObj = aktif_soru_listesi[suanki_soru_index];
   var toplamSoru = aktif_soru_listesi.length;
@@ -536,6 +538,18 @@ function soruyuEkranaBas() {
   kontrolBtn.className = "kontrol-btn pasif";
 
   document.getElementById("btn-atla").classList.remove("gizli");
+  var ipucuBtn = document.getElementById("btn-ipucu");
+  if (ipucuBtn) {
+    ipucuBtn.classList.remove("gizli");
+    ipucuBtn.classList.remove("kullanildi");
+    ipucuBtn.disabled = false;
+  }
+
+  var kopyalaBtn = document.getElementById("kod-kopyala-btn");
+  if (kopyalaBtn) {
+    kopyalaBtn.innerText = "Kopyala";
+    kopyalaBtn.classList.remove("kopyalandi");
+  }
 
   var secenekKutusu = document.getElementById("secenekler-kutusu");
   secenekKutusu.innerHTML = "";
@@ -612,6 +626,10 @@ function cevabiKontrolEt() {
 
   kontrol_edildi_mi = true;
   atlaBtn.classList.add("gizli");
+  var ipucuBtn = document.getElementById("btn-ipucu");
+  if (ipucuBtn) {
+    ipucuBtn.classList.add("gizli");
+  }
   bildirimAlani.classList.remove("gizli");
 
   if (secilen_secenek_index === soruObj.dogru) {
@@ -1202,6 +1220,112 @@ function liderlikTablosunuCiz() {
     kutu.appendChild(satir);
   }
 }
+
+// ===================================================================
+// YENI KULLANICI ETKILESIMLERI (IPUCU, KOD KOPYALA, HEDEF, KLAVYE)
+// ===================================================================
+function ipucuKullan() {
+  if (kontrol_edildi_mi || ipucu_kullanildi_mi) return;
+
+  var soruObj = aktif_soru_listesi[suanki_soru_index];
+  var butonlar = document.querySelectorAll(".secenek-butonu");
+  var elenenSayisi = 0;
+
+  for (var i = 0; i < butonlar.length; i++) {
+    if (i !== soruObj.dogru && elenenSayisi < 2) {
+      butonlar[i].classList.add("elendi");
+      butonlar[i].classList.remove("secili");
+      if (secilen_secenek_index === i) {
+        secilen_secenek_index = null;
+        document.getElementById("btn-kontrol").classList.add("pasif");
+      }
+      elenenSayisi++;
+    }
+  }
+
+  ipucu_kullanildi_mi = true;
+  sesCal("tik");
+
+  var ipucuBtn = document.getElementById("btn-ipucu");
+  if (ipucuBtn) {
+    ipucuBtn.classList.add("kullanildi");
+    ipucuBtn.disabled = true;
+  }
+}
+
+function koduKopyala() {
+  var kodEl = document.getElementById("soru-kod-icerik");
+  var btn = document.getElementById("kod-kopyala-btn");
+  if (!kodEl || !btn) return;
+
+  var metin = kodEl.innerText;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(metin);
+  } else {
+    var gecici = document.createElement("textarea");
+    gecici.value = metin;
+    document.body.appendChild(gecici);
+    gecici.select();
+    document.execCommand("copy");
+    document.body.removeChild(gecici);
+  }
+
+  sesCal("tik");
+  btn.innerText = "Kopyalandı!";
+  btn.classList.add("kopyalandi");
+  setTimeout(function() {
+    btn.innerText = "Kopyala";
+    btn.classList.remove("kopyalandi");
+  }, 1500);
+}
+
+function gunlukHedefPanelAcKapat() {
+  sesCal("tik");
+  var panel = document.getElementById("gunluk-hedef-secici");
+  if (panel) {
+    panel.classList.toggle("gizli");
+  }
+}
+
+function gunlukHedefAyarla(yeniHedef) {
+  sesCal("tik");
+  gunluk_hedef = yeniHedef;
+
+  var butonlar = document.querySelectorAll(".hedef-secenek-btn");
+  for (var i = 0; i < butonlar.length; i++) {
+    butonlar[i].classList.remove("aktif");
+    if (parseInt(butonlar[i].innerText, 10) === yeniHedef) {
+      butonlar[i].classList.add("aktif");
+    }
+  }
+
+  gunlukHedefCubugunuGuncelle();
+  var panel = document.getElementById("gunluk-hedef-secici");
+  if (panel) {
+    panel.classList.add("gizli");
+  }
+}
+
+document.addEventListener("keydown", function(event) {
+  var quizModal = document.getElementById("quiz-modali");
+  var bilgiModal = document.getElementById("site-bilgi-modali");
+  if (!quizModal || quizModal.classList.contains("gizli")) return;
+  if (bilgiModal && !bilgiModal.classList.contains("gizli")) return;
+
+  if (event.key >= "1" && event.key <= "4") {
+    var idx = parseInt(event.key, 10) - 1;
+    var butonlar = document.querySelectorAll(".secenek-butonu");
+    if (butonlar[idx] && !butonlar[idx].classList.contains("elendi")) {
+      secenekSec(idx);
+    }
+  } else if (event.key === "Enter") {
+    if (kontrol_edildi_mi || secilen_secenek_index !== null) {
+      cevabiKontrolEt();
+    }
+  } else if (event.key === "Escape") {
+    dersiKapatOnay();
+  }
+});
 
 // ===================================================================
 // SAYFA ILK ACILDIGINDA CALISAN KODLAR

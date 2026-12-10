@@ -1759,6 +1759,127 @@ body {
   border-color: #1cb0f6;
 }
 
+/* ========================================================== */
+/* YENI KULLANICI ETKILESIMI STILLERI                         */
+/* ========================================================== */
+
+.widget-link-btn {
+  background: none;
+  border: none;
+  font-size: 13px;
+  font-weight: 800;
+  color: #1cb0f6;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.widget-link-btn:hover {
+  background-color: #ddf4ff;
+}
+
+.hedef-secici {
+  margin-bottom: 12px;
+  padding: 10px;
+  background-color: #f7f7f7;
+  border-radius: 12px;
+  border: 2px solid #e5e5e5;
+}
+
+.hedef-secici-baslik {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  color: #777777;
+  margin-bottom: 8px;
+}
+
+.hedef-secenekleri {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
+.hedef-secenek-btn {
+  padding: 6px 8px;
+  border-radius: 10px;
+  border: 2px solid #e5e5e5;
+  border-bottom: 3px solid #e5e5e5;
+  background-color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  color: #4b4b4b;
+  cursor: pointer;
+}
+
+.hedef-secenek-btn.aktif {
+  background-color: #ddf4ff;
+  border-color: #84d8ff;
+  border-bottom-color: #1cb0f6;
+  color: #1899d6;
+}
+
+.kod-kutusu {
+  position: relative;
+}
+
+.kod-kopyala-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.kod-kopyala-btn:hover {
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+.kod-kopyala-btn.kopyalandi {
+  background-color: #58cc02;
+  border-color: #58cc02;
+}
+
+.ipucu-btn {
+  padding: 12px 18px;
+  border-radius: 14px;
+  border: 2px solid #ffc800;
+  border-bottom: 4px solid #e5a400;
+  background-color: #fff8db;
+  color: #cc7a00;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.ipucu-btn:hover {
+  background-color: #ffefc2;
+}
+
+.ipucu-btn:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+.ipucu-btn.kullanildi {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.secenek-butonu.elendi {
+  opacity: 0.35;
+  pointer-events: none;
+  text-decoration: line-through;
+}
+
 @media (max-width: 1024px) {
   .sayfa-icerik-sarma {
     padding: 20px 16px 60px 16px;

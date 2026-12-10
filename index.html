@@ -686,7 +686,16 @@
         <div class="widget-kutu">
           <div class="widget-baslik">
             <span>Günlük Hedef</span>
-            <span class="widget-link">DÜZENLE</span>
+            <button class="widget-link-btn" onclick="gunlukHedefPanelAcKapat()">DÜZENLE</button>
+          </div>
+          <div class="hedef-secici gizli" id="gunluk-hedef-secici">
+            <span class="hedef-secici-baslik">Günlük ders hedefini seç:</span>
+            <div class="hedef-secenekleri">
+              <button class="hedef-secenek-btn" onclick="gunlukHedefAyarla(1)">1 Ders</button>
+              <button class="hedef-secenek-btn aktif" onclick="gunlukHedefAyarla(2)">2 Ders</button>
+              <button class="hedef-secenek-btn" onclick="gunlukHedefAyarla(3)">3 Ders</button>
+              <button class="hedef-secenek-btn" onclick="gunlukHedefAyarla(5)">5 Ders</button>
+            </div>
           </div>
           <div class="hedef-icerik">
             <div class="hedef-yazi">
@@ -761,6 +770,7 @@
           
           <!-- Kod Blogu (Terminal gorunumunde) -->
           <div class="kod-kutusu" id="soru-kod-alani">
+            <button class="kod-kopyala-btn" id="kod-kopyala-btn" onclick="koduKopyala()" title="Kodu Kopyala">Kopyala</button>
             <pre><code id="soru-kod-icerik">print("Merhaba Dünya")</code></pre>
           </div>
 
@@ -792,6 +802,7 @@
           <!-- Butonlar -->
           <div class="alt-bar-butonlar">
             <button class="atla-btn" id="btn-atla" onclick="soruAtla()">ATLA</button>
+            <button class="ipucu-btn" id="btn-ipucu" onclick="ipucuKullan()">İPUCU (50/50)</button>
             <button class="kontrol-btn pasif" id="btn-kontrol" onclick="cevabiKontrolEt()">KONTROL ET</button>
           </div>
 
