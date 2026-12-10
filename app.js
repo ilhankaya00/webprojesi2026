@@ -20,6 +20,16 @@ var iksir_aktif_mi = false;
 var gunluk_tp_sayaci = 24;
 var tp_gorev_odulu_alindi = false;
 var rust_c_gorev_alindi = false;
+var aktif_durum_filtresi = "tumu";
+
+// Liderlik tablosu verileri
+var liderlikKullanicilari = [
+  { ad: "İlhan K.", avatar: "İK", rozet: "rozet-1", dil: "Python", etiket: "Python Uzmanı", tp: 420, bizMi: false },
+  { ad: "Süleyman E.", avatar: "SE", rozet: "rozet-2", dil: "Rust", etiket: "Rust Öğreniyor", tp: 385, bizMi: false },
+  { ad: "Zeynep K.", avatar: "ZK", rozet: "rozet-3", dil: "Java", etiket: "Java Sevdalısı", tp: 310, bizMi: false },
+  { ad: "Sen (Öğrenci)", avatar: "SEN", rozet: "rozet-sen", dil: "Python", etiket: "Python Kursu", tp: 145, bizMi: true },
+  { ad: "Emirhan B.", avatar: "EB", rozet: "rozet-diger", dil: "HTML & CSS", etiket: "HTML & CSS", tp: 120, bizMi: false }
+];
 
 // Suanki quiz durumu icin degiskenler
 var aktif_soru_listesi = [];
@@ -410,6 +420,9 @@ function sayfaDegistir(sayfaAdi, sessiz) {
   if (sayfaAdi === "profil") {
     profilGuncelle();
   }
+  if (sayfaAdi === "liderlik") {
+    liderlikTablosunuCiz();
+  }
 }
 
 // ===================================================================
@@ -457,9 +470,10 @@ function dilSec(dilKodu, sessiz) {
   document.getElementById("dil-dropdown-menu").classList.add("gizli");
 
   // Liderlik tablosundaki aktif dil yazisi
-  if (document.getElementById("liderlik-aktif-dil")) {
-    document.getElementById("liderlik-aktif-dil").innerText = secilenBilgi.isim + " Kursu";
-  }
+  liderlikTablosunuCiz();
+
+  // Arama/filtre aktifse sonuclari guncelle
+  dersAraVeFiltrele();
 
   // Ogren sayfasina gecirelim
   sayfaDegistir("ogren", true);
@@ -675,10 +689,7 @@ function dersiBitir() {
   gunlukHedefCubugunuGuncelle();
   gorevleriGuncelle(kazanilanTp);
   profilGuncelle();
-
-  if (document.getElementById("liderlik-bizim-xp")) {
-    document.getElementById("liderlik-bizim-xp").innerText = toplam_tp + " TP";
-  }
+  liderlikTablosunuCiz();
 }
 
 function gunlukHedefCubugunuGuncelle() {
@@ -750,6 +761,7 @@ function tebrikKapat() {
     acik_en_yuksek_ders = suanki_ders_no + 1;
   }
   yolHaritasiniGuncelle();
+  dersAraVeFiltrele();
 }
 
 function adimTikla(dersNo) {
@@ -904,9 +916,298 @@ function profilGuncelle() {
 }
 
 // ===================================================================
+// ARAMA VE DURUM FILTRELEME (OGREN SEKMESI)
+// ===================================================================
+function dersDurumuFiltrele(durum, tiklananBtn) {
+  sesCal("tik");
+  aktif_durum_filtresi = durum;
+
+  var butonlar = document.querySelectorAll("#ders-filtre-butonlari .filtre-btn");
+  for (var i = 0; i < butonlar.length; i++) {
+    butonlar[i].classList.remove("aktif");
+  }
+  if (tiklananBtn) {
+    tiklananBtn.classList.add("aktif");
+  }
+
+  dersAraVeFiltrele();
+}
+
+function aramayiTemizle() {
+  sesCal("tik");
+  var input = document.getElementById("ders-arama-kutusu");
+  if (input) {
+    input.value = "";
+  }
+  dersAraVeFiltrele();
+}
+
+function dersDurumunuGetir(dersNo) {
+  if (tamamlanan_dersler.indexOf(dersNo) !== -1) {
+    return "tamamlandi";
+  }
+  if (dersNo <= acik_en_yuksek_ders) {
+    return "acik";
+  }
+  return "kilitli";
+}
+
+function dersAraVeFiltrele() {
+  var input = document.getElementById("ders-arama-kutusu");
+  var temizleBtn = document.getElementById("arama-temizle-btn");
+  var yolHaritasi = document.getElementById("yol-haritasi-kutusu");
+  var sonucAlani = document.getElementById("arama-sonuc-alani");
+
+  if (!input || !yolHaritasi || !sonucAlani) return;
+
+  var aranan = input.value.trim().toLocaleLowerCase("tr-TR");
+
+  if (temizleBtn) {
+    if (aranan.length > 0) {
+      temizleBtn.classList.remove("gizli");
+    } else {
+      temizleBtn.classList.add("gizli");
+    }
+  }
+
+  // Arama yoksa ve filtre 'tumu' ise normal yol haritasini goster
+  if (aranan === "" && aktif_durum_filtresi === "tumu") {
+    yolHaritasi.classList.remove("gizli");
+    sonucAlani.classList.add("gizli");
+    sonucAlani.innerHTML = "";
+    return;
+  }
+
+  yolHaritasi.classList.add("gizli");
+  sonucAlani.classList.remove("gizli");
+  sonucAlani.innerHTML = "";
+
+  var suankiDilAdi = dilVerileri[secili_dil].isim;
+  var dersListesi = [
+    { no: 1, ad: "Ders 1: Giriş & Merhaba Dünya", aciklama: suankiDilAdi + " temel giriş dersi" },
+    { no: 2, ad: "Ders 2: Değişkenler", aciklama: suankiDilAdi + " değişken tanımlama ve veri tipleri" },
+    { no: 3, ad: "Ders 3: Şartlar (Koşullar)", aciklama: suankiDilAdi + " karar yapıları ve koşul blokları" },
+    { no: 4, ad: "Ders 4: Döngüler", aciklama: suankiDilAdi + " tekrarlayan işlemler ve döngü mantığı" },
+    { no: 5, ad: "Ders 5: Bölüm Final Sınavı", aciklama: suankiDilAdi + " bölüm sonu değerlendirme testi" }
+  ];
+
+  var bulunanlar = [];
+
+  // 1. Secili dildeki ders adimlarini kontrol et
+  for (var i = 0; i < dersListesi.length; i++) {
+    var ders = dersListesi[i];
+    var durum = dersDurumunuGetir(ders.no);
+    var durumUyuyor = (aktif_durum_filtresi === "tumu" || durum === aktif_durum_filtresi);
+    var metinUyuyor = (
+      aranan === "" ||
+      ders.ad.toLocaleLowerCase("tr-TR").indexOf(aranan) !== -1 ||
+      ders.aciklama.toLocaleLowerCase("tr-TR").indexOf(aranan) !== -1
+    );
+
+    if (durumUyuyor && metinUyuyor) {
+      bulunanlar.push({
+        dilKodu: secili_dil,
+        dilAdi: suankiDilAdi,
+        dersNo: ders.no,
+        baslik: ders.ad,
+        aciklama: ders.aciklama,
+        durum: durum
+      });
+    }
+  }
+
+  // 2. Arama metni varsa diger dillerdeki konu ve sorulari da ara
+  if (aranan !== "") {
+    var dilKodlari = Object.keys(dilVerileri);
+    for (var k = 0; k < dilKodlari.length; k++) {
+      var kod = dilKodlari[k];
+      if (kod === secili_dil) continue;
+
+      var veri = dilVerileri[kod];
+      var dilMetni = (veri.isim + " " + veri.bolumBaslik + " " + veri.bolumAciklama).toLocaleLowerCase("tr-TR");
+      var soruMetni = "";
+      for (var s = 0; s < veri.sorular.length; s++) {
+        soruMetni += " " + veri.sorular[s].kategori + " " + veri.sorular[s].soru;
+      }
+      soruMetni = soruMetni.toLocaleLowerCase("tr-TR");
+
+      if (dilMetni.indexOf(aranan) !== -1 || soruMetni.indexOf(aranan) !== -1) {
+        if (aktif_durum_filtresi === "tumu" || aktif_durum_filtresi === "acik") {
+          bulunanlar.push({
+            dilKodu: kod,
+            dilAdi: veri.isim,
+            dersNo: 2,
+            baslik: veri.isim + " - " + veri.bolumBaslik,
+            aciklama: veri.bolumAciklama,
+            durum: "acik"
+          });
+        }
+      }
+    }
+  }
+
+  if (bulunanlar.length === 0) {
+    sonucAlani.innerHTML = '<div class="arama-bos-durum">Aramanıza veya seçili filtreye uygun ders bulunamadı.</div>';
+    return;
+  }
+
+  var durumEtiketleri = {
+    tamamlandi: "Tamamlandı",
+    acik: "Açık",
+    kilitli: "Kilitli"
+  };
+
+  for (var b = 0; b < bulunanlar.length; b++) {
+    var oge = bulunanlar[b];
+    var kart = document.createElement("div");
+    kart.className = "sonuc-karti";
+
+    var sol = document.createElement("div");
+    sol.className = "sonuc-sol";
+
+    var ustEtiket = document.createElement("div");
+    ustEtiket.className = "sonuc-ust-etiket";
+
+    var dilRozet = document.createElement("span");
+    dilRozet.className = "sonuc-dil-rozeti";
+    dilRozet.innerText = oge.dilAdi;
+
+    var durumRozet = document.createElement("span");
+    durumRozet.className = "sonuc-durum-rozeti " + oge.durum;
+    durumRozet.innerText = durumEtiketleri[oge.durum];
+
+    ustEtiket.appendChild(dilRozet);
+    ustEtiket.appendChild(durumRozet);
+
+    var baslik = document.createElement("div");
+    baslik.className = "sonuc-baslik";
+    baslik.innerText = oge.baslik;
+
+    var aciklama = document.createElement("div");
+    aciklama.className = "sonuc-aciklama";
+    aciklama.innerText = oge.aciklama;
+
+    sol.appendChild(ustEtiket);
+    sol.appendChild(baslik);
+    sol.appendChild(aciklama);
+
+    var gitBtn = document.createElement("button");
+    if (oge.durum === "kilitli") {
+      gitBtn.className = "sonuc-git-btn kilitli-btn";
+      gitBtn.innerText = "Kilitli";
+      gitBtn.onclick = function() {
+        kilitliDersUyarisi();
+      };
+    } else {
+      gitBtn.className = "sonuc-git-btn";
+      gitBtn.innerText = oge.durum === "tamamlandi" ? "Tekrar Et" : "Başla";
+      gitBtn.onclick = (function(hedefDil, hedefDers) {
+        return function() {
+          if (hedefDil !== secili_dil) {
+            dilSec(hedefDil, true);
+          }
+          dersBaslat(hedefDers);
+        };
+      })(oge.dilKodu, oge.dersNo);
+    }
+
+    kart.appendChild(sol);
+    kart.appendChild(gitBtn);
+    sonucAlani.appendChild(kart);
+  }
+}
+
+// ===================================================================
+// LIDERLIK TABLOSU SIRALAMA VE FILTRELEME
+// ===================================================================
+function liderlikTablosunuCiz() {
+  var kutu = document.getElementById("liderlik-kutusu");
+  if (!kutu) return;
+
+  // Bizim kullanici verisini guncelle
+  for (var i = 0; i < liderlikKullanicilari.length; i++) {
+    if (liderlikKullanicilari[i].bizMi) {
+      liderlikKullanicilari[i].tp = toplam_tp;
+      liderlikKullanicilari[i].dil = dilVerileri[secili_dil].isim;
+      liderlikKullanicilari[i].etiket = dilVerileri[secili_dil].isim + " Kursu";
+    }
+  }
+
+  // Sag paneldeki gercek sirayi guncelle (her zaman TP'ye gore)
+  var genelSirali = liderlikKullanicilari.slice().sort(function(a, b) {
+    return b.tp - a.tp;
+  });
+  for (var g = 0; g < genelSirali.length; g++) {
+    if (genelSirali[g].bizMi) {
+      var sagSiraEl = document.getElementById("sag-lig-sirasi");
+      if (sagSiraEl) {
+        sagSiraEl.innerText = "İlk 3 terfi eder (Şu an " + (g + 1) + ". sıradasın)";
+      }
+      break;
+    }
+  }
+
+  var siralaSecim = document.getElementById("liderlik-sirala");
+  var filtreSecim = document.getElementById("liderlik-filtre");
+  var siralamaTipi = siralaSecim ? siralaSecim.value : "tp-azalan";
+  var secilenDilFiltre = filtreSecim ? filtreSecim.value : "tumu";
+
+  // Filtreleme
+  var liste = liderlikKullanicilari.filter(function(k) {
+    if (secilenDilFiltre === "tumu") return true;
+    return k.dil === secilenDilFiltre;
+  });
+
+  // Siralama
+  liste.sort(function(a, b) {
+    if (siralamaTipi === "tp-artan") {
+      return a.tp - b.tp;
+    } else if (siralamaTipi === "isim-az") {
+      return a.ad.localeCompare(b.ad, "tr");
+    }
+    return b.tp - a.tp;
+  });
+
+  kutu.innerHTML = "";
+
+  if (liste.length === 0) {
+    kutu.innerHTML = '<div class="arama-bos-durum">Bu dil filtresine uygun kullanıcı bulunamadı.</div>';
+    return;
+  }
+
+  for (var idx = 0; idx < liste.length; idx++) {
+    var kisi = liste[idx];
+    var satir = document.createElement("div");
+    var ekstraSinif = "";
+    if (kisi.bizMi) {
+      ekstraSinif = " biz-satiri";
+    } else if (idx === 0 && siralamaTipi === "tp-azalan") {
+      ekstraSinif = " derece-1";
+    } else if (idx === 1 && siralamaTipi === "tp-azalan") {
+      ekstraSinif = " derece-2";
+    } else if (idx === 2 && siralamaTipi === "tp-azalan") {
+      ekstraSinif = " derece-3";
+    }
+
+    satir.className = "lider-satir" + ekstraSinif;
+    satir.innerHTML =
+      '<span class="sira-no">' + (idx + 1) + '</span>' +
+      '<span class="kullanici-avatar ' + kisi.rozet + '">' + kisi.avatar + '</span>' +
+      '<div class="kullanici-bilgi">' +
+        '<span class="kullanici-ad">' + kisi.ad + '</span>' +
+        '<span class="kullanici-dil">' + kisi.etiket + '</span>' +
+      '</div>' +
+      '<span class="kullanici-xp">' + kisi.tp + ' TP</span>';
+
+    kutu.appendChild(satir);
+  }
+}
+
+// ===================================================================
 // SAYFA ILK ACILDIGINDA CALISAN KODLAR
 // ===================================================================
 window.addEventListener("DOMContentLoaded", function() {
   console.log("KodLingo Web Projesi Basariyla Yuklendi! :)");
   dilSec("python", true);
+  liderlikTablosunuCiz();
 });

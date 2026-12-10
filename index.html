@@ -245,6 +245,29 @@
             </button>
           </div>
 
+          <!-- DERS ARAMA VE DURUM FILTRELEME CUBUGU -->
+          <div class="ogren-arac-cubugu">
+            <div class="arama-kapsayici">
+              <span class="arama-ikon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </span>
+              <input type="text" id="ders-arama-kutusu" class="arama-input" placeholder="Ders, konu veya dil ara... (ör. Python, Döngü, Flex)" oninput="dersAraVeFiltrele()">
+              <button class="arama-temizle-btn gizli" id="arama-temizle-btn" onclick="aramayiTemizle()" title="Aramayı Temizle">&times;</button>
+            </div>
+            <div class="filtre-butonlari" id="ders-filtre-butonlari">
+              <button class="filtre-btn aktif" onclick="dersDurumuFiltrele('tumu', this)">Tümü</button>
+              <button class="filtre-btn" onclick="dersDurumuFiltrele('acik', this)">Açık</button>
+              <button class="filtre-btn" onclick="dersDurumuFiltrele('tamamlandi', this)">Tamamlanan</button>
+              <button class="filtre-btn" onclick="dersDurumuFiltrele('kilitli', this)">Kilitli</button>
+            </div>
+          </div>
+
+          <!-- ARAMA / FILTRE SONUC LISTESI -->
+          <div class="arama-sonuc-alani gizli" id="arama-sonuc-alani"></div>
+
           <!-- YOL HARITASI / DUOLINGO STEPPING STONES -->
           <div class="yol-haritasi-kutusu" id="yol-haritasi-kutusu">
             
@@ -359,6 +382,27 @@
             </span>
             <h2>Bronz Lig Sıralaması</h2>
             <p>Haftalık sıralamada ilk 3'e girerek Gümüş Lig'e yüksel!</p>
+          </div>
+
+          <div class="liderlik-kontroller">
+            <div class="kontrol-grubu">
+              <label for="liderlik-sirala">Sırala:</label>
+              <select id="liderlik-sirala" class="kontrol-secim" onchange="liderlikTablosunuCiz()">
+                <option value="tp-azalan">Puana Göre (Yüksekten Düşüğe)</option>
+                <option value="tp-artan">Puana Göre (Düşükten Yükseğe)</option>
+                <option value="isim-az">İsme Göre (A-Z)</option>
+              </select>
+            </div>
+            <div class="kontrol-grubu">
+              <label for="liderlik-filtre">Dil Filtresi:</label>
+              <select id="liderlik-filtre" class="kontrol-secim" onchange="liderlikTablosunuCiz()">
+                <option value="tumu">Tüm Diller</option>
+                <option value="Python">Python</option>
+                <option value="Rust">Rust</option>
+                <option value="Java">Java</option>
+                <option value="HTML & CSS">HTML & CSS</option>
+              </select>
+            </div>
           </div>
 
           <div class="liderlik-listesi" id="liderlik-kutusu">

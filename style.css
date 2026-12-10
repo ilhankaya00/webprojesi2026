@@ -1507,6 +1507,258 @@ body {
 /* ========================================================== */
 /* RESPONSIVE AYARLAR                                         */
 /* ========================================================== */
+/* ========================================================== */
+/* ARAMA, FILTRELEME VE SIRALAMA KONTROLLERI                  */
+/* ========================================================== */
+
+.ogren-arac-cubugu {
+  background-color: #ffffff;
+  border: 2px solid #e5e5e5;
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.arama-kapsayici {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.arama-ikon {
+  position: absolute;
+  left: 14px;
+  color: #afafaf;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.arama-input {
+  width: 100%;
+  padding: 11px 38px 11px 42px;
+  border: 2px solid #e5e5e5;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #4b4b4b;
+  background-color: #f7f7f7;
+  outline: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.arama-input:focus {
+  border-color: #1cb0f6;
+  background-color: #ffffff;
+}
+
+.arama-temizle-btn {
+  position: absolute;
+  right: 10px;
+  background: #e5e5e5;
+  border: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 16px;
+  font-weight: 800;
+  color: #777777;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.arama-temizle-btn:hover {
+  background: #d0d0d0;
+  color: #4b4b4b;
+}
+
+.filtre-butonlari {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filtre-btn {
+  padding: 7px 14px;
+  border-radius: 12px;
+  border: 2px solid #e5e5e5;
+  border-bottom: 4px solid #e5e5e5;
+  background-color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  color: #777777;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.filtre-btn:hover {
+  background-color: #f7f7f7;
+}
+
+.filtre-btn.aktif {
+  background-color: #ddf4ff;
+  color: #1cb0f6;
+  border-color: #84d8ff;
+  border-bottom-color: #1cb0f6;
+}
+
+.arama-sonuc-alani {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.sonuc-karti {
+  background-color: #ffffff;
+  border: 2px solid #e5e5e5;
+  border-bottom: 4px solid #e5e5e5;
+  border-radius: 16px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.sonuc-sol {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sonuc-ust-etiket {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sonuc-dil-rozeti {
+  background-color: #ddf4ff;
+  color: #1899d6;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 8px;
+}
+
+.sonuc-durum-rozeti {
+  font-size: 12px;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 8px;
+}
+
+.sonuc-durum-rozeti.tamamlandi {
+  background-color: #d7ffb8;
+  color: #58a700;
+}
+
+.sonuc-durum-rozeti.acik {
+  background-color: #fff4d6;
+  color: #e59400;
+}
+
+.sonuc-durum-rozeti.kilitli {
+  background-color: #f0f0f0;
+  color: #777777;
+}
+
+.sonuc-baslik {
+  font-size: 16px;
+  font-weight: 800;
+  color: #3c3c3c;
+}
+
+.sonuc-aciklama {
+  font-size: 13px;
+  color: #777777;
+}
+
+.sonuc-git-btn {
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: none;
+  border-bottom: 4px solid #46a302;
+  background-color: #58cc02;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.sonuc-git-btn:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+.sonuc-git-btn.kilitli-btn {
+  background-color: #e5e5e5;
+  border-bottom-color: #c4c4c4;
+  color: #777777;
+}
+
+.arama-bos-durum {
+  background-color: #ffffff;
+  border: 2px dashed #e5e5e5;
+  border-radius: 16px;
+  padding: 28px 20px;
+  text-align: center;
+  color: #777777;
+  font-weight: 700;
+}
+
+/* Liderlik Tablosu Siralama & Filtreleme */
+.liderlik-kontroller {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+  background-color: #ffffff;
+  border: 2px solid #e5e5e5;
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.kontrol-grubu {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 190px;
+}
+
+.kontrol-grubu label {
+  font-size: 13px;
+  font-weight: 800;
+  color: #777777;
+  white-space: nowrap;
+}
+
+.kontrol-secim {
+  width: 100%;
+  padding: 8px 10px;
+  border: 2px solid #e5e5e5;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #4b4b4b;
+  background-color: #f7f7f7;
+  outline: none;
+  cursor: pointer;
+}
+
+.kontrol-secim:focus {
+  border-color: #1cb0f6;
+}
+
 @media (max-width: 1024px) {
   .sayfa-icerik-sarma {
     padding: 20px 16px 60px 16px;
