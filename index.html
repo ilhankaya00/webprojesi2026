@@ -221,6 +221,7 @@
             </span>
             <span class="stat-deger" id="stat-can">5</span>
           </div>
+        </div>
       </header>
 
       <!-- ORTA VE SAG ALANIN YAN YANA DURDUGU SARMALAYICI -->
@@ -245,11 +246,11 @@
           </div>
 
           <!-- YOL HARITASI / DUOLINGO STEPPING STONES -->
-          <div class="yol-haritasi-kutusu">
+          <div class="yol-haritasi-kutusu" id="yol-haritasi-kutusu">
             
             <!-- Adim 1: Tamamlanmis Ders (Star SVG) -->
-            <div class="adim-satiri adim-orta">
-              <button class="adim-butonu tamamlandi" onclick="dersBaslat(1)" title="Ders 1: Merhaba Dünya (Tekrar Et)">
+            <div class="adim-satiri adim-orta" data-ders-no="1" data-durum="tamamlandi" data-baslik="Giriş Merhaba Dünya">
+              <button class="adim-butonu tamamlandi" id="adim-btn-1" onclick="dersBaslat(1)" title="Ders 1: Merhaba Dünya (Tekrar Et)">
                 <span class="adim-yildiz">
                   <svg width="28" height="28" viewBox="0 0 24 24" fill="#ffffff">
                     <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/>
@@ -260,9 +261,9 @@
             </div>
 
             <!-- Adim 2: Su anki aktif ders (Kod Ekrani SVG) -->
-            <div class="adim-satiri adim-sol">
-              <div class="aktif-halka-efekti">
-                <button class="adim-butonu aktif" onclick="dersBaslat(2)" title="Ders 2: Değişkenler (TIKLA BAŞLA)">
+            <div class="adim-satiri adim-sol" data-ders-no="2" data-durum="aktif" data-baslik="Değişkenler">
+              <div class="aktif-halka-efekti" id="adim-halka-2">
+                <button class="adim-butonu aktif" id="adim-btn-2" onclick="dersBaslat(2)" title="Ders 2: Değişkenler (TIKLA BAŞLA)">
                   <span class="adim-ikon">
                     <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                       <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
@@ -278,8 +279,8 @@
             </div>
 
             <!-- Adim 3: Kilitli Ders (Kilit SVG) -->
-            <div class="adim-satiri adim-sol-orta">
-              <button class="adim-butonu kilitli" onclick="kilitliDersUyarisi()" title="Ders 3: Koşullar (Kilitli)">
+            <div class="adim-satiri adim-sol-orta" data-ders-no="3" data-durum="kilitli" data-baslik="Şartlar Koşullar">
+              <button class="adim-butonu kilitli" id="adim-btn-3" onclick="adimTikla(3)" title="Ders 3: Koşullar (Kilitli)">
                 <span class="adim-ikon">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a0a0a0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
@@ -291,8 +292,8 @@
             </div>
 
             <!-- Adim 4: Hazine Sandigi (Bonus) (Sandik SVG) -->
-            <div class="adim-satiri adim-orta">
-              <button class="adim-butonu sandik" onclick="sandikAc()" title="Bonus Hazine Sandığı">
+            <div class="adim-satiri adim-orta" data-ders-no="sandik" data-durum="aktif" data-baslik="Bonus Hazine Sandığı Elmas">
+              <button class="adim-butonu sandik" id="adim-btn-sandik" onclick="sandikAc()" title="Bonus Hazine Sandığı">
                 <span class="adim-ikon">
                   <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M3 8a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v2H3V8z"/>
@@ -305,8 +306,8 @@
             </div>
 
             <!-- Adim 5: Kilitli Ders -->
-            <div class="adim-satiri adim-sag">
-              <button class="adim-butonu kilitli" onclick="kilitliDersUyarisi()" title="Ders 4: Döngüler (Kilitli)">
+            <div class="adim-satiri adim-sag" data-ders-no="4" data-durum="kilitli" data-baslik="Döngüler">
+              <button class="adim-butonu kilitli" id="adim-btn-4" onclick="adimTikla(4)" title="Ders 4: Döngüler (Kilitli)">
                 <span class="adim-ikon">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a0a0a0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
@@ -318,8 +319,8 @@
             </div>
 
             <!-- Adim 6: Final Sinavi / Kupa -->
-            <div class="adim-satiri adim-orta">
-              <button class="adim-butonu kupa kilitli" onclick="kilitliDersUyarisi()" title="Bölüm Finali (Kilitli)">
+            <div class="adim-satiri adim-orta" data-ders-no="5" data-durum="kilitli" data-baslik="Final Sınavı">
+              <button class="adim-butonu kupa kilitli" id="adim-btn-5" onclick="adimTikla(5)" title="Bölüm Finali (Kilitli)">
                 <span class="adim-ikon">
                   <svg width="28" height="28" viewBox="0 0 24 24" fill="#ffffff">
                     <path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V19H8v2h8v-2h-3v-3.1c1.83-.43 3.24-1.87 3.61-3.96C19.08 11.63 21 9.55 21 7V5c0-1.1-.9-2-2-2zm-14 3V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/>
@@ -441,11 +442,11 @@
               <div class="gorev-detay">
                 <h4>30 Deneyim Puanı (TP) Kazan</h4>
                 <div class="gorev-bar-arkaplan">
-                  <div class="gorev-bar-dolu" style="width: 80%;"></div>
+                  <div class="gorev-bar-dolu" id="gorev-tp-bar" style="width: 80%;"></div>
                 </div>
-                <span class="gorev-sayac">24 / 30 TP</span>
+                <span class="gorev-sayac" id="gorev-tp-yazi">24 / 30 TP</span>
               </div>
-              <div class="gorev-odul">
+              <div class="gorev-odul" id="gorev-tp-odul">
                 <span>+10 Elmas</span>
               </div>
             </div>
@@ -478,11 +479,11 @@
               <div class="gorev-detay">
                 <h4>Rust veya C ile 1 Demo Testi Çöz</h4>
                 <div class="gorev-bar-arkaplan">
-                  <div class="gorev-bar-dolu" style="width: 0%;"></div>
+                  <div class="gorev-bar-dolu" id="gorev-rust-bar" style="width: 0%;"></div>
                 </div>
-                <span class="gorev-sayac">0 / 1 Tamamlandı</span>
+                <span class="gorev-sayac" id="gorev-rust-yazi">0 / 1 Tamamlandı</span>
               </div>
-              <div class="gorev-odul">
+              <div class="gorev-odul" id="gorev-rust-odul">
                 <span>+25 Elmas</span>
               </div>
             </div>
@@ -668,7 +669,7 @@
             </span>
             <div>
               <strong>Bronz Lig</strong>
-              <div class="kucuk-yazi">İlk 3 terfi eder (Şu an 4. sıradasın)</div>
+              <div class="kucuk-yazi" id="sag-lig-sirasi">İlk 3 terfi eder (Şu an 4. sıradasın)</div>
             </div>
           </div>
         </div>
@@ -676,8 +677,7 @@
       </aside>
     </div> <!-- sayfa-icerik-sarma bitis -->
 
-  </div> <!-- govde-alani bitis -->
-  </div>
+  </div> <!-- ana-kapsayici bitis -->
 
   <!-- ======================================================== -->
   <!-- DUOLINGO QUIZ / DERS MODALI (Tam Ekran Soru Cozme)       -->
@@ -773,12 +773,12 @@
       
       <div class="tebrik-oduller">
         <div class="odul-kutu">
-          <span class="odul-baslik">TOPLAM TP</span>
-          <span class="odul-deger">+15 TP</span>
+          <span class="odul-baslik">KAZANILAN TP</span>
+          <span class="odul-deger" id="tebrik-tp-deger">+15 TP</span>
         </div>
         <div class="odul-kutu">
           <span class="odul-baslik">GÜNLÜK SERİ</span>
-          <span class="odul-deger">3 Gün</span>
+          <span class="odul-deger" id="tebrik-seri-deger">3 Gün</span>
         </div>
       </div>
 

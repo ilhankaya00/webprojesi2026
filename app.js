@@ -9,6 +9,17 @@ var kullanici_elmas = 150;
 var gun_serisi = 3;
 var toplam_tp = 145;
 var gunluk_ders_sayisi = 1;
+var gunluk_hedef = 2;
+
+// Oyun ici durum takibi
+var suanki_ders_no = 2;
+var acik_en_yuksek_ders = 2;
+var tamamlanan_dersler = [1];
+var sandik_acildi_mi = false;
+var iksir_aktif_mi = false;
+var gunluk_tp_sayaci = 24;
+var tp_gorev_odulu_alindi = false;
+var rust_c_gorev_alindi = false;
 
 // Suanki quiz durumu icin degiskenler
 var aktif_soru_listesi = [];
@@ -370,8 +381,10 @@ var dilVerileri = {
 // ===================================================================
 // SAYFA DEGISIKLIGI / MENU GECISLERI (Sekmeler arasi gecis)
 // ===================================================================
-function sayfaDegistir(sayfaAdi) {
-  sesCal("tik");
+function sayfaDegistir(sayfaAdi, sessiz) {
+  if (!sessiz) {
+    sesCal("tik");
+  }
   console.log("Menu tiklandi, gidilen sayfa: " + sayfaAdi);
 
   var sayfalar = document.querySelectorAll(".sayfa-bolumu");
@@ -422,8 +435,10 @@ document.addEventListener("click", function(event) {
   }
 });
 
-function dilSec(dilKodu) {
-  sesCal("tik");
+function dilSec(dilKodu, sessiz) {
+  if (!sessiz) {
+    sesCal("tik");
+  }
   secili_dil = dilKodu;
 
   var secilenBilgi = dilVerileri[dilKodu];
@@ -447,7 +462,7 @@ function dilSec(dilKodu) {
   }
 
   // Ogren sayfasina gecirelim
-  sayfaDegistir("ogren");
+  sayfaDegistir("ogren", true);
 }
 
 // ===================================================================
@@ -455,6 +470,7 @@ function dilSec(dilKodu) {
 // ===================================================================
 function dersBaslat(dersNo) {
   sesCal("tik");
+  suanki_ders_no = dersNo;
 
   if (kullanici_can <= 0) {
     siteModalAc({
@@ -515,7 +531,16 @@ function soruyuEkranaBas() {
     var btn = document.createElement("button");
     btn.className = "secenek-butonu";
     btn.setAttribute("onclick", "secenekSec(" + i + ")");
-    btn.innerHTML = "<span class='secenek-no'>" + (i + 1) + "</span><span>" + secenekMetin + "</span>";
+
+    var noSpan = document.createElement("span");
+    noSpan.className = "secenek-no";
+    noSpan.innerText = i + 1;
+
+    var metinSpan = document.createElement("span");
+    metinSpan.innerText = secenekMetin;
+
+    btn.appendChild(noSpan);
+    btn.appendChild(metinSpan);
     secenekKutusu.appendChild(btn);
   }
 }
@@ -638,28 +663,131 @@ function dersiBitir() {
   document.getElementById("quiz-modali").classList.add("gizli");
   document.getElementById("tebrik-modali").classList.remove("gizli");
 
-  toplam_tp += 15;
+  var kazanilanTp = iksir_aktif_mi ? 30 : 15;
+  toplam_tp += kazanilanTp;
   kullanici_elmas += 10;
-  gunluk_ders_sayisi = 2;
+  gunluk_ders_sayisi += 1;
+
+  document.getElementById("tebrik-tp-deger").innerText = "+" + kazanilanTp + " TP";
+  document.getElementById("tebrik-seri-deger").innerText = gun_serisi + " Gün";
 
   document.getElementById("stat-elmas").innerText = kullanici_elmas;
-  document.getElementById("gunluk-hedef-yazisi").innerText = "2 / 2 Ders (Tamamlandı!)";
-  document.getElementById("gunluk-hedef-bari").style.width = "100%";
-  document.getElementById("gunluk-hedef-bari").style.backgroundColor = "#58cc02";
-  
+  gunlukHedefCubugunuGuncelle();
+  gorevleriGuncelle(kazanilanTp);
+  profilGuncelle();
+
   if (document.getElementById("liderlik-bizim-xp")) {
     document.getElementById("liderlik-bizim-xp").innerText = toplam_tp + " TP";
+  }
+}
+
+function gunlukHedefCubugunuGuncelle() {
+  var hedefYazisi = document.getElementById("gunluk-hedef-yazisi");
+  var hedefBari = document.getElementById("gunluk-hedef-bari");
+  var yuzde = Math.min(100, Math.round((gunluk_ders_sayisi / gunluk_hedef) * 100));
+
+  if (gunluk_ders_sayisi >= gunluk_hedef) {
+    hedefYazisi.innerText = gunluk_ders_sayisi + " / " + gunluk_hedef + " Ders (Tamamlandı!)";
+    hedefBari.style.backgroundColor = "#58cc02";
+  } else {
+    hedefYazisi.innerText = gunluk_ders_sayisi + " / " + gunluk_hedef + " Ders";
+    hedefBari.style.backgroundColor = "#ffc800";
+  }
+  hedefBari.style.width = yuzde + "%";
+}
+
+function gorevleriGuncelle(kazanilanTp) {
+  gunluk_tp_sayaci += kazanilanTp;
+  var tpYuzde = Math.min(100, Math.round((gunluk_tp_sayaci / 30) * 100));
+  var tpBar = document.getElementById("gorev-tp-bar");
+  var tpYazi = document.getElementById("gorev-tp-yazi");
+  var tpOdul = document.getElementById("gorev-tp-odul");
+
+  if (tpBar && tpYazi && tpOdul) {
+    tpBar.style.width = tpYuzde + "%";
+    if (gunluk_tp_sayaci >= 30) {
+      tpBar.style.backgroundColor = "#58cc02";
+      tpYazi.innerText = "Tamamlandı!";
+      tpOdul.className = "gorev-odul tamamlandi-odul";
+      tpOdul.innerHTML = "<span>Alındı</span>";
+      if (!tp_gorev_odulu_alindi) {
+        tp_gorev_odulu_alindi = true;
+        kullanici_elmas += 10;
+        document.getElementById("stat-elmas").innerText = kullanici_elmas;
+      }
+    } else {
+      tpYazi.innerText = gunluk_tp_sayaci + " / 30 TP";
+    }
+  }
+
+  if (secili_dil === "rust" || secili_dil === "c_cpp") {
+    var rustBar = document.getElementById("gorev-rust-bar");
+    var rustYazi = document.getElementById("gorev-rust-yazi");
+    var rustOdul = document.getElementById("gorev-rust-odul");
+    if (rustBar && rustYazi && rustOdul) {
+      rustBar.style.width = "100%";
+      rustBar.style.backgroundColor = "#58cc02";
+      rustYazi.innerText = "1 / 1 Tamamlandı!";
+      rustOdul.className = "gorev-odul tamamlandi-odul";
+      rustOdul.innerHTML = "<span>Alındı</span>";
+      if (!rust_c_gorev_alindi) {
+        rust_c_gorev_alindi = true;
+        kullanici_elmas += 25;
+        document.getElementById("stat-elmas").innerText = kullanici_elmas;
+      }
+    }
   }
 }
 
 function tebrikKapat() {
   sesCal("tik");
   document.getElementById("tebrik-modali").classList.add("gizli");
-  
-  var adim2 = document.querySelector(".adim-butonu.aktif");
-  if (adim2) {
-    adim2.className = "adim-butonu tamamlandi";
-    adim2.innerHTML = '<span class="adim-yildiz"><svg width="28" height="28" viewBox="0 0 24 24" fill="#ffffff"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg></span><span class="adim-etiket">Bitti</span>';
+
+  if (tamamlanan_dersler.indexOf(suanki_ders_no) === -1) {
+    tamamlanan_dersler.push(suanki_ders_no);
+  }
+  if (suanki_ders_no >= acik_en_yuksek_ders && acik_en_yuksek_ders < 5) {
+    acik_en_yuksek_ders = suanki_ders_no + 1;
+  }
+  yolHaritasiniGuncelle();
+}
+
+function adimTikla(dersNo) {
+  if (dersNo <= acik_en_yuksek_ders) {
+    dersBaslat(dersNo);
+  } else {
+    kilitliDersUyarisi();
+  }
+}
+
+function yolHaritasiniGuncelle() {
+  var dersAdlari = {
+    1: "Giriş",
+    2: "Değişkenler",
+    3: "Şartlar",
+    4: "Döngüler",
+    5: "Final Sınavı"
+  };
+
+  var yildizSvg = '<span class="adim-yildiz"><svg width="28" height="28" viewBox="0 0 24 24" fill="#ffffff"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg></span>';
+  var aktifIkonSvg = '<span class="adim-ikon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line><polyline points="7 8 10 10 7 12"></polyline><line x1="12" y1="12" x2="15" y2="12"></line></svg></span>';
+
+  for (var no = 1; no <= 5; no++) {
+    var btn = document.getElementById("adim-btn-" + no);
+    if (!btn) continue;
+    var satir = btn.closest(".adim-satiri");
+
+    if (tamamlanan_dersler.indexOf(no) !== -1) {
+      btn.className = "adim-butonu tamamlandi";
+      btn.setAttribute("onclick", "dersBaslat(" + no + ")");
+      btn.innerHTML = yildizSvg + '<span class="adim-etiket">' + dersAdlari[no] + '</span>';
+      if (satir) satir.setAttribute("data-durum", "tamamlandi");
+    } else if (no === acik_en_yuksek_ders) {
+      btn.className = "adim-butonu aktif";
+      btn.setAttribute("onclick", "dersBaslat(" + no + ")");
+      btn.innerHTML = aktifIkonSvg + '<div class="basla-baloncugu">BAŞLA</div>';
+      if (satir) satir.setAttribute("data-durum", "aktif");
+    }
   }
 }
 
@@ -667,9 +795,27 @@ function tebrikKapat() {
 // BONUS SANDIK VE KILITLI ADIMLAR (Site Modali ile)
 // ===================================================================
 function sandikAc() {
+  if (sandik_acildi_mi) {
+    sesCal("tik");
+    siteModalAc({
+      baslik: "Sandık Zaten Açıldı",
+      mesaj: "Bugünkü bonus hazine sandığından ödülünü zaten aldın. Yarın tekrar kontrol et!",
+      tip: "bilgi",
+      butonMetni: "TAMAM"
+    });
+    return;
+  }
+
+  sandik_acildi_mi = true;
   sesCal("odul");
   kullanici_elmas += 20;
   document.getElementById("stat-elmas").innerText = kullanici_elmas;
+
+  var sandikBtn = document.getElementById("adim-btn-sandik");
+  if (sandikBtn) {
+    sandikBtn.classList.add("tamamlandi");
+    sandikBtn.querySelector(".adim-etiket").innerText = "Alındı";
+  }
 
   siteModalAc({
     baslik: "Hazine Sandığı Açıldı!",
@@ -738,6 +884,7 @@ function urunAl(urunKodu, fiyat) {
     });
   }
   else if (urunKodu === "iksir") {
+    iksir_aktif_mi = true;
     siteModalAc({
       baslik: "2 Kat TP İksiri Aktif!",
       mesaj: "Önümüzdeki 15 dakika boyunca tamamlayacağın her dersten 2 kat fazla deneyim puanı kazanacaksın.",
@@ -761,5 +908,5 @@ function profilGuncelle() {
 // ===================================================================
 window.addEventListener("DOMContentLoaded", function() {
   console.log("KodLingo Web Projesi Basariyla Yuklendi! :)");
-  dilSec("python");
+  dilSec("python", true);
 });
