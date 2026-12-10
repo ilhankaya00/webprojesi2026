@@ -37,6 +37,8 @@ var suanki_soru_index = 0;
 var secilen_secenek_index = null;
 var kontrol_edildi_mi = false;
 var ipucu_kullanildi_mi = false;
+var konu_anlatimi_modu = false;
+var konu_tekrar_bakiliyor = false;
 
 // Modal onay fonksiyonu icin gecici degisken
 var modal_onay_callback = null;
@@ -231,6 +233,54 @@ function siteModalKapat() {
   var overlay = document.getElementById("site-bilgi-modali");
   overlay.classList.add("gizli");
 }
+
+// ===================================================================
+// DILLERE GORE KONU ANLATIMI (OGRETIM ASAMASI)
+// ===================================================================
+var konuAnlatimlari = {
+  python: {
+    baslik: "Python Temelleri: print(), Değişkenler ve Veri Tipleri",
+    aciklama: "Python'da ekrana yazı yazdırmak için print() fonksiyonu kullanılır. Değişken tanımlarken tip belirtmeye gerek yoktur; sayı, metin veya True/False (bool) değerlerini doğrudan atayabiliriz.",
+    kod: "isim = \"KodLingo\"\nsayi1 = 10\nsayi2 = 5\naktif_mi = True\n\nprint(isim)\nprint(sayi1 + sayi2)\nprint(type(aktif_mi))",
+    cikti: "KodLingo | 15 | <class 'bool'>",
+    not: "True ve False değerlerinin baş harfi Python'da her zaman büyük yazılır ve bool (Boolean) veri tipindedir."
+  },
+  java: {
+    baslik: "Java Temelleri: main Metodu ve System.out.println",
+    aciklama: "Java nesne yönelimli bir dildir ve her program bir sınıf (class) içinde başlar. Kodun çalışmaya başladığı ana giriş kapısı public static void main metodudur. Konsola satır yazdırmak için System.out.println() kullanılır.",
+    kod: "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"KodLingo\");\n    }\n}",
+    cikti: "KodLingo",
+    not: "Java'da her komut satırının sonuna noktalı virgül (;) koymayı unutmamalısın."
+  },
+  rust: {
+    baslik: "Rust Temelleri: let Değişkenleri ve println! Makrosu",
+    aciklama: "Rust bellek güvenliği odaklı bir dildir. 'let' ile tanımlanan değişkenler varsayılan olarak değiştirilemez (immutable) olur; değerini değiştirmek istersen 'let mut' yazmalısın. Ekrana yazı yazmak için sonu ünlem (!) ile biten println! makrosu kullanılır.",
+    kod: "fn main() {\n    let mut puan = 10;\n    puan = 20;\n    println!(\"Puan: {}\", puan);\n}",
+    cikti: "Puan: 20",
+    not: "Rust'ta sonu '!' ile biten ifadeler normal fonksiyon değil, makro (macro) olarak adlandırılır."
+  },
+  c_cpp: {
+    baslik: "C / C++ Temelleri: stdio.h ve Pointer (İşaretçi)",
+    aciklama: "C dilinde ekrana printf ile yazı yazdırabilmek için dosyanın en üstüne <stdio.h> kütüphanesini eklememiz gerekir. Ayrıca başka bir değişkenin bellekteki adresini tutan özel değişkenlere Pointer (İşaretçi) denir.",
+    kod: "#include <stdio.h>\n\nint main() {\n    int sayi = 42;\n    int *ptr = &sayi;\n    printf(\"Sayi: %d\", *ptr);\n    return 0;\n}",
+    cikti: "Sayi: 42",
+    not: "'&' işareti değişkenin bellek adresini alır, '*' işareti ise o adresteki değeri gösterir."
+  },
+  flutter: {
+    baslik: "Flutter (Dart) Temelleri: Widget Mantığı ve build()",
+    aciklama: "Flutter'da ekranda gördüğün buton, yazı, boşluk ve hatta sayfanın kendisi birer Widget'tır ('Everything is a widget'). Sabit görünümlü bir StatelessWidget oluştururken arayüzü çizmek için build() metodunu override etmek zorunludur.",
+    kod: "class MerhabaWidget extends StatelessWidget {\n  @override\n  Widget build(BuildContext context) {\n    return Text(\"Selam Flutter!\");\n  }\n}",
+    cikti: "Ekranda 'Selam Flutter!' yazısı görünür",
+    not: "build(BuildContext context) metodu her zaman ekrana çizilecek bir Widget döndürmelidir."
+  },
+  html_css: {
+    baslik: "HTML & CSS Temelleri: Başlık Etiketleri ve Flexbox",
+    aciklama: "HTML web sayfasının iskeletini oluşturur; en büyük ve en önemli ana başlık için <h1> etiketi kullanılır. CSS ise tasarımı yapar ve elemanları yan yana esnek biçimde hizalamak için 'display: flex;' özelliği kullanılır.",
+    kod: "<h1>KodLingo'ya Hoş Geldin</h1>\n\n/* CSS tarafı */\n.kutu {\n    display: flex;\n    justify-content: center;\n}",
+    cikti: "Ortalanmış büyük bir ana başlık görünür",
+    not: "Başlık etiketleri <h1>'den <h6>'ya doğru küçülür; sayfa ana başlığı için <h1> tercih edilir."
+  }
+};
 
 // ===================================================================
 // DILLERE GORE SORU VE DERS VERILERI
@@ -505,17 +555,84 @@ function dersBaslat(dersNo) {
   suanki_soru_index = 0;
   secilen_secenek_index = null;
   kontrol_edildi_mi = false;
+  konu_tekrar_bakiliyor = false;
 
   var modal = document.getElementById("quiz-modali");
   modal.classList.remove("gizli");
 
+  konuAnlatiminiGoster();
+}
+
+function konuAnlatiminiGoster() {
+  konu_anlatimi_modu = true;
+  var dil = dilVerileri[secili_dil];
+  var konu = konuAnlatimlari[secili_dil];
+
+  document.getElementById("konu-anlatim-alani").classList.remove("gizli");
+  document.getElementById("soru-kart-alani").classList.add("gizli");
+  document.getElementById("btn-konuya-don").classList.add("gizli");
+
+  document.getElementById("konu-dil-rozet").innerText = dil.isim + " • Konu Anlatımı";
+  document.getElementById("konu-basligi").innerText = konu.baslik;
+  document.getElementById("konu-aciklamasi").innerText = konu.aciklama;
+  document.getElementById("konu-ornek-kod").innerText = konu.kod;
+  document.getElementById("konu-ornek-cikti").innerText = konu.cikti;
+  document.getElementById("konu-onemli-not").innerText = konu.not;
+  document.getElementById("ornek-kopyala-btn").innerText = "Kopyala";
+
+  document.getElementById("quiz-can-sayi").innerText = kullanici_can;
+  if (!konu_tekrar_bakiliyor) {
+    document.getElementById("quiz-ilerleme-cubugu").style.width = "0%";
+  }
+
+  document.getElementById("quiz-alt-paneli").className = "quiz-alt-bar normal-durum";
+  document.getElementById("quiz-bildirim-alani").classList.add("gizli");
+  document.getElementById("btn-atla").classList.add("gizli");
+  document.getElementById("btn-ipucu").classList.add("gizli");
+
+  var kontrolBtn = document.getElementById("btn-kontrol");
+  kontrolBtn.className = "kontrol-btn";
+  kontrolBtn.innerText = konu_tekrar_bakiliyor ? "TESTE DÖN" : "ANLADIM, TESTE BAŞLA";
+}
+
+function konuAnlatiminiTekrarAc() {
+  sesCal("tik");
+  konu_tekrar_bakiliyor = true;
+  konuAnlatiminiGoster();
+}
+
+function ornekKoduKopyala() {
+  var kodEl = document.getElementById("konu-ornek-kod");
+  var btn = document.getElementById("ornek-kopyala-btn");
+  if (!kodEl || !btn) return;
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(kodEl.innerText);
+  }
+  sesCal("tik");
+  btn.innerText = "Kopyalandı!";
+  setTimeout(function() {
+    btn.innerText = "Kopyala";
+  }, 1500);
+}
+
+function testiBaslat() {
+  konu_anlatimi_modu = false;
+  konu_tekrar_bakiliyor = false;
+  document.getElementById("konu-anlatim-alani").classList.add("gizli");
+  document.getElementById("soru-kart-alani").classList.remove("gizli");
+  document.getElementById("btn-konuya-don").classList.remove("gizli");
   soruyuEkranaBas();
 }
 
 function soruyuEkranaBas() {
+  konu_anlatimi_modu = false;
   kontrol_edildi_mi = false;
   secilen_secenek_index = null;
   ipucu_kullanildi_mi = false;
+  document.getElementById("konu-anlatim-alani").classList.add("gizli");
+  document.getElementById("soru-kart-alani").classList.remove("gizli");
+  document.getElementById("btn-konuya-don").classList.remove("gizli");
 
   var soruObj = aktif_soru_listesi[suanki_soru_index];
   var toplamSoru = aktif_soru_listesi.length;
@@ -593,6 +710,12 @@ function secenekSec(index) {
 }
 
 function cevabiKontrolEt() {
+  if (konu_anlatimi_modu) {
+    sesCal("tik");
+    testiBaslat();
+    return;
+  }
+
   var soruObj = aktif_soru_listesi[suanki_soru_index];
   var altBar = document.getElementById("quiz-alt-paneli");
   var bildirimAlani = document.getElementById("quiz-bildirim-alani");
@@ -1319,7 +1442,7 @@ document.addEventListener("keydown", function(event) {
       secenekSec(idx);
     }
   } else if (event.key === "Enter") {
-    if (kontrol_edildi_mi || secilen_secenek_index !== null) {
+    if (konu_anlatimi_modu || kontrol_edildi_mi || secilen_secenek_index !== null) {
       cevabiKontrolEt();
     }
   } else if (event.key === "Escape") {

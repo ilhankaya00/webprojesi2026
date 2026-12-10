@@ -1880,6 +1880,134 @@ body {
   text-decoration: line-through;
 }
 
+/* ========================================================== */
+/* KONU ANLATIMI (OGRETIM ASAMASI)                            */
+/* ========================================================== */
+
+.konu-not-btn {
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 2px solid #84d8ff;
+  background-color: #ddf4ff;
+  color: #1899d6;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.konu-not-btn:hover {
+  background-color: #c7ecff;
+}
+
+.konu-anlatim-kutusu {
+  width: 100%;
+  max-width: 640px;
+  background-color: #ffffff;
+  border: 2px solid #e5e5e5;
+  border-radius: 20px;
+  padding: 26px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.konu-rozet {
+  align-self: flex-start;
+  background-color: #d7ffb8;
+  color: #58a700;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 10px;
+  text-transform: uppercase;
+}
+
+.konu-baslik {
+  font-size: 24px;
+  font-weight: 900;
+  color: #3c3c3c;
+}
+
+.konu-aciklama {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #4b4b4b;
+}
+
+.konu-ornek-kutu {
+  background-color: #1e293b;
+  color: #f8fafc;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid #334155;
+}
+
+.konu-ornek-ust {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 14px;
+  background-color: #0f172a;
+  font-size: 12px;
+  font-weight: 800;
+  color: #94a3b8;
+}
+
+.ornek-kopyala-btn {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ornek-kopyala-btn:hover {
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+.konu-ornek-kutu pre {
+  padding: 14px 16px;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-x: auto;
+}
+
+.konu-cikti-alani {
+  background-color: #0f172a;
+  padding: 10px 14px;
+  border-top: 1px solid #334155;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.konu-cikti-etiket {
+  color: #94a3b8;
+  font-weight: 700;
+}
+
+.konu-cikti-alani code {
+  color: #58cc02;
+  font-family: Consolas, Monaco, monospace;
+  font-weight: 700;
+}
+
+.konu-ipucu-kutu {
+  background-color: #fff8db;
+  border: 2px solid #ffe082;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 14px;
+  color: #6b4e00;
+  line-height: 1.5;
+}
+
 @media (max-width: 1024px) {
   .sayfa-icerik-sarma {
     padding: 20px 16px 60px 16px;

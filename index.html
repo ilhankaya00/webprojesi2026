@@ -752,6 +752,9 @@
           <div class="quiz-progress-dolu" id="quiz-ilerleme-cubugu" style="width: 25%;"></div>
         </div>
 
+        <!-- Konu Anlatimi / Notlar Butonu (Test sirasinda tekrar bakmak icin) -->
+        <button class="konu-not-btn gizli" id="btn-konuya-don" onclick="konuAnlatiminiTekrarAc()" title="Konu Anlatımını Gör">Konu Notu</button>
+
         <!-- Modal icindeki can sayisi SVG -->
         <div class="quiz-can-gostergesi">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="#ff4b4b">
@@ -763,8 +766,32 @@
 
       <!-- Quiz Soru Alani -->
       <div class="quiz-govde">
+
+        <!-- 1. ASAMA: KONU ANLATIMI (OGRETIM EKRANI) -->
+        <div class="konu-anlatim-kutusu gizli" id="konu-anlatim-alani">
+          <span class="konu-rozet" id="konu-dil-rozet">Python • Konu Anlatımı</span>
+          <h2 class="konu-baslik" id="konu-basligi">Değişkenler ve Ekrana Yazdırma</h2>
+          <p class="konu-aciklama" id="konu-aciklamasi">Burada dersin kısa ve anlaşılır özeti yer alacak.</p>
+
+          <div class="konu-ornek-kutu">
+            <div class="konu-ornek-ust">
+              <span>Örnek Kod</span>
+              <button class="ornek-kopyala-btn" id="ornek-kopyala-btn" onclick="ornekKoduKopyala()">Kopyala</button>
+            </div>
+            <pre><code id="konu-ornek-kod">print("Merhaba")</code></pre>
+            <div class="konu-cikti-alani">
+              <span class="konu-cikti-etiket">Beklenen Çıktı:</span>
+              <code id="konu-ornek-cikti">Merhaba</code>
+            </div>
+          </div>
+
+          <div class="konu-ipucu-kutu">
+            <strong>Önemli Not:</strong>
+            <span id="konu-onemli-not">İpucu buraya gelir.</span>
+          </div>
+        </div>
         
-        <div class="soru-kart-kutusu">
+        <div class="soru-kart-kutusu" id="soru-kart-alani">
           <span class="soru-etiket" id="soru-kategori-etiket">Python Alıştırması</span>
           <h2 class="soru-metni" id="soru-basligi">Aşağıdaki kodun çıktısı ne olur?</h2>
           
