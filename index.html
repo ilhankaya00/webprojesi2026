@@ -43,8 +43,13 @@
 
         <button class="menu-btn" id="btn-liderlik" onclick="sayfaDegistir('liderlik')">
           <span class="btn-ikon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V19H8v2h8v-2h-3v-3.1c1.83-.43 3.24-1.87 3.61-3.96C19.08 11.63 21 9.55 21 7V5c0-1.1-.9-2-2-2zm-14 3V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+              <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+              <path d="M4 22h16"></path>
+              <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+              <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+              <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
             </svg>
           </span>
           <span class="btn-metin">SIRALAMA</span>
@@ -201,8 +206,9 @@
         <div class="istatistik-bar">
           <div class="stat-oge ates-oge" title="Günlük Çalışma Serin">
             <span class="stat-ikon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="#ff9600">
-                <path d="M12 2c-.3 0-.6.1-.8.4-2 2.7-4.2 6.1-4.2 9.6 0 4.2 3.4 7.6 7.6 7.6s7.6-3.4 7.6-7.6c0-4.8-4.2-9-7.2-10.2-.4-.2-.8-.1-1.1.2zm-.1 14.8c-1.8 0-3.3-1.5-3.3-3.3 0-1.5 1.1-2.9 2.2-4.1.3-.3.8-.3 1.1 0 1.2 1.3 2.5 2.8 2.5 4.1 0 1.8-1.5 3.3-3.3 3.3z"/>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M12.5 2C12.5 2 18 6.8 18 12.2C18 16.3 15.2 20 12 20C8.8 20 6 16.3 6 12.2C6 9.4 7.5 6.8 9 5.2C9 7.2 10.2 8.2 10.2 8.2C10.2 5.4 12.5 2 12.5 2Z" fill="#FF9600"/>
+                <path d="M12 19C10.1 19 8.8 17.4 8.8 15.3C8.8 13.7 10.1 12.1 11.7 10.9C13.3 12.1 14.6 13.7 14.6 15.3C14.6 17.4 13.5 19 12 19Z" fill="#FFC800"/>
               </svg>
             </span>
             <span class="stat-deger" id="stat-ates">3</span>
@@ -210,8 +216,12 @@
 
           <div class="stat-oge elmas-oge" title="Kod Taşı / Elmasların">
             <span class="stat-ikon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="#1cb0f6">
-                <polygon points="6,2 18,2 23,8 12,22 1,8" stroke="#1899d6" stroke-width="1.5"/>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <polygon points="6,3 18,3 22,9 12,21 2,9" fill="#1CB0F6"/>
+                <polygon points="6,3 18,3 15,9 9,9" fill="#67D4FF"/>
+                <polygon points="2,9 9,9 12,21" fill="#1899D6"/>
+                <polygon points="22,9 15,9 12,21" fill="#1484BD"/>
+                <polygon points="9,9 15,9 12,21" fill="#38BDF8"/>
               </svg>
             </span>
             <span class="stat-deger" id="stat-elmas">150</span>
@@ -219,8 +229,9 @@
 
           <div class="stat-oge can-oge" title="Kalan Canın">
             <span class="stat-ikon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="#ff4b4b">
-                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#FF4B4B"/>
+                <path d="M6.5 6.5C5.6 7.1 5 8.1 5 9.2" stroke="#FF9B9B" stroke-width="1.8" stroke-linecap="round"/>
               </svg>
             </span>
             <span class="stat-deger" id="stat-can">5</span>
@@ -501,8 +512,9 @@
 
             <div class="gorev-karti">
               <div class="gorev-ikon-alani">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="#ff9600">
-                  <path d="M12 2c-.3 0-.6.1-.8.4-2 2.7-4.2 6.1-4.2 9.6 0 4.2 3.4 7.6 7.6 7.6s7.6-3.4 7.6-7.6c0-4.8-4.2-9-7.2-10.2-.4-.2-.8-.1-1.1.2zm-.1 14.8c-1.8 0-3.3-1.5-3.3-3.3 0-1.5 1.1-2.9 2.2-4.1.3-.3.8-.3 1.1 0 1.2 1.3 2.5 2.8 2.5 4.1 0 1.8-1.5 3.3-3.3 3.3z"/>
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+                  <path d="M12.5 2C12.5 2 18 6.8 18 12.2C18 16.3 15.2 20 12 20C8.8 20 6 16.3 6 12.2C6 9.4 7.5 6.8 9 5.2C9 7.2 10.2 8.2 10.2 8.2C10.2 5.4 12.5 2 12.5 2Z" fill="#FF9600"/>
+                  <path d="M12 19C10.1 19 8.8 17.4 8.8 15.3C8.8 13.7 10.1 12.1 11.7 10.9C13.3 12.1 14.6 13.7 14.6 15.3C14.6 17.4 13.5 19 12 19Z" fill="#FFC800"/>
                 </svg>
               </div>
               <div class="gorev-detay">
@@ -545,8 +557,12 @@
         <section class="sayfa-bolumu" id="sayfa-magaza">
           <div class="sayfa-baslik-karti">
             <span class="kupa-buyuk">
-              <svg width="52" height="52" viewBox="0 0 24 24" fill="#1cb0f6">
-                <polygon points="6,2 18,2 23,8 12,22 1,8" stroke="#1899d6" stroke-width="1.5"/>
+              <svg width="52" height="52" viewBox="0 0 24 24" fill="none">
+                <polygon points="6,3 18,3 22,9 12,21 2,9" fill="#1CB0F6"/>
+                <polygon points="6,3 18,3 15,9 9,9" fill="#67D4FF"/>
+                <polygon points="2,9 9,9 12,21" fill="#1899D6"/>
+                <polygon points="22,9 15,9 12,21" fill="#1484BD"/>
+                <polygon points="9,9 15,9 12,21" fill="#38BDF8"/>
               </svg>
             </span>
             <h2>KodLingo Mağazası</h2>
@@ -633,8 +649,9 @@
             <div class="profil-istatistikler">
               <div class="p-stat">
                 <span class="p-ikon">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="#ff9600">
-                    <path d="M12 2c-.3 0-.6.1-.8.4-2 2.7-4.2 6.1-4.2 9.6 0 4.2 3.4 7.6 7.6 7.6s7.6-3.4 7.6-7.6c0-4.8-4.2-9-7.2-10.2-.4-.2-.8-.1-1.1.2zm-.1 14.8c-1.8 0-3.3-1.5-3.3-3.3 0-1.5 1.1-2.9 2.2-4.1.3-.3.8-.3 1.1 0 1.2 1.3 2.5 2.8 2.5 4.1 0 1.8-1.5 3.3-3.3 3.3z"/>
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                    <path d="M12.5 2C12.5 2 18 6.8 18 12.2C18 16.3 15.2 20 12 20C8.8 20 6 16.3 6 12.2C6 9.4 7.5 6.8 9 5.2C9 7.2 10.2 8.2 10.2 8.2C10.2 5.4 12.5 2 12.5 2Z" fill="#FF9600"/>
+                    <path d="M12 19C10.1 19 8.8 17.4 8.8 15.3C8.8 13.7 10.1 12.1 11.7 10.9C13.3 12.1 14.6 13.7 14.6 15.3C14.6 17.4 13.5 19 12 19Z" fill="#FFC800"/>
                   </svg>
                 </span>
                 <span class="p-sayi" id="profil-seri">3</span>
