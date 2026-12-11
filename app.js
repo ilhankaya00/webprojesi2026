@@ -4,7 +4,12 @@
 
 // Global degiskenler (Gercek Kullanici Durumu - localStorage ile kaydedilir)
 var KAYIT_ANAHTARI = "kodlingo_gercek_veri_v1";
-var kullanici_ad = "Öğrenci Kodcu";
+var HESAPLAR_ANAHTARI = "kodlingo_hesaplar_v1";
+var AKTIF_OTURUM_ANAHTARI = "kodlingo_aktif_kullanici_v1";
+var aktif_kullanici_anahtari = "misafir";
+var giris_modali_sekme = "giris";
+
+var kullanici_ad = "Misafir Öğrenci";
 var secili_dil = "python";
 var kullanici_can = 5;
 var kullanici_elmas = 50;
@@ -34,14 +39,66 @@ var tp_gorev_odulu_alindi = false;
 var rust_c_gorev_alindi = false;
 var aktif_durum_filtresi = "tumu";
 
-// Liderlik tablosu verileri
-var liderlikKullanicilari = [
-  { ad: "İlhan K.", avatar: "İK", rozet: "rozet-1", dil: "Python", etiket: "Python Uzmanı", tp: 420, bizMi: false },
-  { ad: "Süleyman E.", avatar: "SE", rozet: "rozet-2", dil: "Rust", etiket: "Rust Öğreniyor", tp: 385, bizMi: false },
-  { ad: "Zeynep K.", avatar: "ZK", rozet: "rozet-3", dil: "Java", etiket: "Java Sevdalısı", tp: 310, bizMi: false },
-  { ad: "Öğrenci Kodcu", avatar: "SEN", rozet: "rozet-sen", dil: "Python", etiket: "Python Kursu", tp: 0, bizMi: true },
-  { ad: "Emirhan B.", avatar: "EB", rozet: "rozet-diger", dil: "HTML & CSS", etiket: "HTML & CSS", tp: 120, bizMi: false }
-];
+function hesaplariGetir() {
+  try {
+    var ham = localStorage.getItem(HESAPLAR_ANAHTARI);
+    return ham ? JSON.parse(ham) : {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function hesaplariKaydet(hesaplar) {
+  try {
+    localStorage.setItem(HESAPLAR_ANAHTARI, JSON.stringify(hesaplar));
+  } catch (e) {
+    console.log("Hesap kayit hatasi:", e);
+  }
+}
+
+function varsayilanKullaniciVerisi(ad, baslangicDili, sifre) {
+  return {
+    ad: ad,
+    sifre: sifre || "",
+    secili_dil: baslangicDili || "python",
+    kullanici_can: 5,
+    kullanici_elmas: 50,
+    gun_serisi: 1,
+    toplam_tp: 0,
+    gunluk_ders_sayisi: 0,
+    gunluk_hedef: 2,
+    sandik_acildi_mi: false,
+    iksir_aktif_mi: false,
+    gunluk_tp_sayaci: 0,
+    tp_gorev_odulu_alindi: false,
+    rust_c_gorev_alindi: false,
+    dil_ilerlemeleri: {
+      python: { acik: 1, tamamlanan: [] },
+      java: { acik: 1, tamamlanan: [] },
+      rust: { acik: 1, tamamlanan: [] },
+      c_cpp: { acik: 1, tamamlanan: [] },
+      flutter: { acik: 1, tamamlanan: [] },
+      html_css: { acik: 1, tamamlanan: [] }
+    }
+  };
+}
+
+function paketiDegiskenlereYukle(paket) {
+  kullanici_ad = paket.ad || paket.kullanici_ad || "Misafir Öğrenci";
+  secili_dil = paket.secili_dil || "python";
+  kullanici_can = typeof paket.kullanici_can === "number" ? paket.kullanici_can : 5;
+  kullanici_elmas = typeof paket.kullanici_elmas === "number" ? paket.kullanici_elmas : 50;
+  gun_serisi = typeof paket.gun_serisi === "number" ? paket.gun_serisi : 1;
+  toplam_tp = typeof paket.toplam_tp === "number" ? paket.toplam_tp : 0;
+  gunluk_ders_sayisi = typeof paket.gunluk_ders_sayisi === "number" ? paket.gunluk_ders_sayisi : 0;
+  gunluk_hedef = typeof paket.gunluk_hedef === "number" ? paket.gunluk_hedef : 2;
+  sandik_acildi_mi = !!paket.sandik_acildi_mi;
+  iksir_aktif_mi = !!paket.iksir_aktif_mi;
+  gunluk_tp_sayaci = typeof paket.gunluk_tp_sayaci === "number" ? paket.gunluk_tp_sayaci : 0;
+  tp_gorev_odulu_alindi = !!paket.tp_gorev_odulu_alindi;
+  rust_c_gorev_alindi = !!paket.rust_c_gorev_alindi;
+  dil_ilerlemeleri = paket.dil_ilerlemeleri || varsayilanKullaniciVerisi(kullanici_ad).dil_ilerlemeleri;
+}
 
 function verileriKaydet() {
   try {
@@ -49,23 +106,42 @@ function verileriKaydet() {
       acik: acik_en_yuksek_ders,
       tamamlanan: tamamlanan_dersler.slice()
     };
-    var paket = {
-      kullanici_ad: kullanici_ad,
-      secili_dil: secili_dil,
-      kullanici_can: kullanici_can,
-      kullanici_elmas: kullanici_elmas,
-      gun_serisi: gun_serisi,
-      toplam_tp: toplam_tp,
-      gunluk_ders_sayisi: gunluk_ders_sayisi,
-      gunluk_hedef: gunluk_hedef,
-      sandik_acildi_mi: sandik_acildi_mi,
-      iksir_aktif_mi: iksir_aktif_mi,
-      gunluk_tp_sayaci: gunluk_tp_sayaci,
-      tp_gorev_odulu_alindi: tp_gorev_odulu_alindi,
-      rust_c_gorev_alindi: rust_c_gorev_alindi,
-      dil_ilerlemeleri: dil_ilerlemeleri
-    };
-    localStorage.setItem(KAYIT_ANAHTARI, JSON.stringify(paket));
+
+    if (aktif_kullanici_anahtari && aktif_kullanici_anahtari !== "misafir") {
+      var hesaplar = hesaplariGetir();
+      var mevcut = hesaplar[aktif_kullanici_anahtari] || {};
+      mevcut.ad = kullanici_ad;
+      mevcut.secili_dil = secili_dil;
+      mevcut.kullanici_can = kullanici_can;
+      mevcut.kullanici_elmas = kullanici_elmas;
+      mevcut.gun_serisi = gun_serisi;
+      mevcut.toplam_tp = toplam_tp;
+      mevcut.gunluk_ders_sayisi = gunluk_ders_sayisi;
+      mevcut.gunluk_hedef = gunluk_hedef;
+      mevcut.sandik_acildi_mi = sandik_acildi_mi;
+      mevcut.iksir_aktif_mi = iksir_aktif_mi;
+      mevcut.gunluk_tp_sayaci = gunluk_tp_sayaci;
+      mevcut.tp_gorev_odulu_alindi = tp_gorev_odulu_alindi;
+      mevcut.rust_c_gorev_alindi = rust_c_gorev_alindi;
+      mevcut.dil_ilerlemeleri = dil_ilerlemeleri;
+      hesaplar[aktif_kullanici_anahtari] = mevcut;
+      hesaplariKaydet(hesaplar);
+    } else {
+      var misafirPaket = varsayilanKullaniciVerisi(kullanici_ad, secili_dil);
+      misafirPaket.kullanici_can = kullanici_can;
+      misafirPaket.kullanici_elmas = kullanici_elmas;
+      misafirPaket.gun_serisi = gun_serisi;
+      misafirPaket.toplam_tp = toplam_tp;
+      misafirPaket.gunluk_ders_sayisi = gunluk_ders_sayisi;
+      misafirPaket.gunluk_hedef = gunluk_hedef;
+      misafirPaket.sandik_acildi_mi = sandik_acildi_mi;
+      misafirPaket.iksir_aktif_mi = iksir_aktif_mi;
+      misafirPaket.gunluk_tp_sayaci = gunluk_tp_sayaci;
+      misafirPaket.tp_gorev_odulu_alindi = tp_gorev_odulu_alindi;
+      misafirPaket.rust_c_gorev_alindi = rust_c_gorev_alindi;
+      misafirPaket.dil_ilerlemeleri = dil_ilerlemeleri;
+      localStorage.setItem(KAYIT_ANAHTARI, JSON.stringify(misafirPaket));
+    }
   } catch (e) {
     console.log("Kayit hatasi:", e);
   }
@@ -73,25 +149,29 @@ function verileriKaydet() {
 
 function verileriYukle() {
   try {
-    var ham = localStorage.getItem(KAYIT_ANAHTARI);
-    if (!ham) return;
-    var paket = JSON.parse(ham);
-    if (paket.kullanici_ad) kullanici_ad = paket.kullanici_ad;
-    if (paket.secili_dil) secili_dil = paket.secili_dil;
-    if (typeof paket.kullanici_can === "number") kullanici_can = paket.kullanici_can;
-    if (typeof paket.kullanici_elmas === "number") kullanici_elmas = paket.kullanici_elmas;
-    if (typeof paket.gun_serisi === "number") gun_serisi = paket.gun_serisi;
-    if (typeof paket.toplam_tp === "number") toplam_tp = paket.toplam_tp;
-    if (typeof paket.gunluk_ders_sayisi === "number") gunluk_ders_sayisi = paket.gunluk_ders_sayisi;
-    if (typeof paket.gunluk_hedef === "number") gunluk_hedef = paket.gunluk_hedef;
-    if (typeof paket.sandik_acildi_mi === "boolean") sandik_acildi_mi = paket.sandik_acildi_mi;
-    if (typeof paket.iksir_aktif_mi === "boolean") iksir_aktif_mi = paket.iksir_aktif_mi;
-    if (typeof paket.gunluk_tp_sayaci === "number") gunluk_tp_sayaci = paket.gunluk_tp_sayaci;
-    if (typeof paket.tp_gorev_odulu_alindi === "boolean") tp_gorev_odulu_alindi = paket.tp_gorev_odulu_alindi;
-    if (typeof paket.rust_c_gorev_alindi === "boolean") rust_c_gorev_alindi = paket.rust_c_gorev_alindi;
-    if (paket.dil_ilerlemeleri) dil_ilerlemeleri = paket.dil_ilerlemeleri;
+    var oturum = localStorage.getItem(AKTIF_OTURUM_ANAHTARI);
+    if (oturum && oturum !== "misafir") {
+      var hesaplar = hesaplariGetir();
+      if (hesaplar[oturum]) {
+        aktif_kullanici_anahtari = oturum;
+        paketiDegiskenlereYukle(hesaplar[oturum]);
+        return true;
+      }
+    }
+    if (oturum === "misafir") {
+      aktif_kullanici_anahtari = "misafir";
+      var ham = localStorage.getItem(KAYIT_ANAHTARI);
+      if (ham) {
+        paketiDegiskenlereYukle(JSON.parse(ham));
+      } else {
+        paketiDegiskenlereYukle(varsayilanKullaniciVerisi("Misafir Öğrenci", "python"));
+      }
+      return true;
+    }
+    return false;
   } catch (e) {
     console.log("Yukleme hatasi:", e);
+    return false;
   }
 }
 
@@ -1533,10 +1613,10 @@ function profilGuncelle() {
 
 function profilAdiDegistir() {
   sesCal("tik");
-  var yeniAd = prompt("Yeni kullanıcı adını yaz:", kullanici_ad);
+  var yeniAd = prompt("Yeni görünen adını yaz:", kullanici_ad);
   if (yeniAd && yeniAd.trim().length > 0) {
     kullanici_ad = yeniAd.trim();
-    profilGuncelle();
+    tumArayuzuSenkronizeEt();
     liderlikTablosunuCiz();
     verileriKaydet();
   }
@@ -1546,12 +1626,19 @@ function ilerlemeyiSifirlaOnay() {
   sesCal("tik");
   siteModalAc({
     baslik: "İlerlemeyi Sıfırla?",
-    mesaj: "Tüm ders ilerlemen, puanların ve elmasların başlangıç durumuna döndürülecek. Emin misin?",
+    mesaj: "Bu hesaptaki ders ilerlemen, puanların ve elmasların başlangıç durumuna döndürülecek. Emin misin?",
     tip: "uyari",
     iptalMetni: "VAZGEÇ",
     butonMetni: "EVET, SIFIRLA",
     onayCallback: function() {
-      localStorage.removeItem(KAYIT_ANAHTARI);
+      if (aktif_kullanici_anahtari && aktif_kullanici_anahtari !== "misafir") {
+        var hesaplar = hesaplariGetir();
+        var sifre = hesaplar[aktif_kullanici_anahtari] ? hesaplar[aktif_kullanici_anahtari].sifre : "";
+        hesaplar[aktif_kullanici_anahtari] = varsayilanKullaniciVerisi(kullanici_ad, "python", sifre);
+        hesaplariKaydet(hesaplar);
+      } else {
+        localStorage.removeItem(KAYIT_ANAHTARI);
+      }
       location.reload();
     }
   });
@@ -1760,31 +1847,64 @@ function dersAraVeFiltrele() {
 }
 
 // ===================================================================
-// LIDERLIK TABLOSU SIRALAMA VE FILTRELEME
+// GERCEK LIDERLIK TABLOSU (KAYITLI KULLANICILARDAN OLUSTURULUR)
 // ===================================================================
+function avatarHarfleriAl(isim) {
+  var parcalar = (isim || "KL").trim().split(/\s+/);
+  if (parcalar.length >= 2) {
+    return (parcalar[0][0] + parcalar[1][0]).toUpperCase();
+  }
+  return isim.slice(0, 2).toUpperCase();
+}
+
 function liderlikTablosunuCiz() {
   var kutu = document.getElementById("liderlik-kutusu");
   if (!kutu) return;
 
-  // Bizim kullanici verisini guncelle
-  for (var i = 0; i < liderlikKullanicilari.length; i++) {
-    if (liderlikKullanicilari[i].bizMi) {
-      liderlikKullanicilari[i].ad = kullanici_ad + " (Sen)";
-      liderlikKullanicilari[i].tp = toplam_tp;
-      liderlikKullanicilari[i].dil = dilVerileri[secili_dil].isim;
-      liderlikKullanicilari[i].etiket = dilVerileri[secili_dil].isim + " Kursu";
-    }
+  var hesaplar = hesaplariGetir();
+  var gercekListe = [];
+  var anahtarlar = Object.keys(hesaplar);
+
+  for (var i = 0; i < anahtarlar.length; i++) {
+    var k = anahtarlar[i];
+    var h = hesaplar[k];
+    var bizMi = (k === aktif_kullanici_anahtari);
+    var dilAdi = (dilVerileri[h.secili_dil] ? dilVerileri[h.secili_dil].isim : "Python");
+
+    gercekListe.push({
+      ad: bizMi ? (h.ad + " (Sen)") : h.ad,
+      avatar: bizMi ? "SEN" : avatarHarfleriAl(h.ad),
+      rozet: bizMi ? "rozet-sen" : "rozet-diger",
+      dil: dilAdi,
+      etiket: dilAdi + " Kursu",
+      tp: bizMi ? toplam_tp : (h.toplam_tp || 0),
+      bizMi: bizMi
+    });
+  }
+
+  // Eger misafir modundaysak veya hic kayit yoksa misafir kullaniciyi da ekle
+  if (aktif_kullanici_anahtari === "misafir") {
+    var aktifDilAdi = dilVerileri[secili_dil] ? dilVerileri[secili_dil].isim : "Python";
+    gercekListe.push({
+      ad: kullanici_ad + " (Sen)",
+      avatar: "SEN",
+      rozet: "rozet-sen",
+      dil: aktifDilAdi,
+      etiket: aktifDilAdi + " Kursu",
+      tp: toplam_tp,
+      bizMi: true
+    });
   }
 
   // Sag paneldeki gercek sirayi guncelle (her zaman TP'ye gore)
-  var genelSirali = liderlikKullanicilari.slice().sort(function(a, b) {
+  var genelSirali = gercekListe.slice().sort(function(a, b) {
     return b.tp - a.tp;
   });
   for (var g = 0; g < genelSirali.length; g++) {
     if (genelSirali[g].bizMi) {
       var sagSiraEl = document.getElementById("sag-lig-sirasi");
       if (sagSiraEl) {
-        sagSiraEl.innerText = "İlk 3 terfi eder (Şu an " + (g + 1) + ". sıradasın)";
+        sagSiraEl.innerText = "Toplam " + genelSirali.length + " kullanıcı arasında " + (g + 1) + ". sıradasın";
       }
       break;
     }
@@ -1796,7 +1916,7 @@ function liderlikTablosunuCiz() {
   var secilenDilFiltre = filtreSecim ? filtreSecim.value : "tumu";
 
   // Filtreleme
-  var liste = liderlikKullanicilari.filter(function(k) {
+  var liste = gercekListe.filter(function(k) {
     if (secilenDilFiltre === "tumu") return true;
     return k.dil === secilenDilFiltre;
   });
@@ -1814,7 +1934,7 @@ function liderlikTablosunuCiz() {
   kutu.innerHTML = "";
 
   if (liste.length === 0) {
-    kutu.innerHTML = '<div class="arama-bos-durum">Bu dil filtresine uygun kullanıcı bulunamadı.</div>';
+    kutu.innerHTML = '<div class="arama-bos-durum">Bu dil filtresine uygun kayıtlı kullanıcı bulunamadı.</div>';
     return;
   }
 
@@ -1954,6 +2074,142 @@ document.addEventListener("keydown", function(event) {
 });
 
 // ===================================================================
+// GIRIS YAP / KAYIT OL / CIKIS SISTEMI
+// ===================================================================
+function girisModalAc() {
+  var modal = document.getElementById("giris-modali");
+  var hataEl = document.getElementById("giris-hata-mesaji");
+  if (hataEl) {
+    hataEl.classList.add("gizli");
+    hataEl.innerText = "";
+  }
+  if (modal) {
+    modal.classList.remove("gizli");
+    document.documentElement.classList.add("modal-acik");
+    document.body.classList.add("modal-acik");
+  }
+}
+
+function girisModalKapat() {
+  var modal = document.getElementById("giris-modali");
+  if (modal) {
+    modal.classList.add("gizli");
+    document.documentElement.classList.remove("modal-acik");
+    document.body.classList.remove("modal-acik");
+  }
+}
+
+function girisSekmesiDegistir(sekme) {
+  sesCal("tik");
+  giris_modali_sekme = sekme;
+
+  var girisBtn = document.getElementById("sekme-giris-btn");
+  var kayitBtn = document.getElementById("sekme-kayit-btn");
+  var dilGrubu = document.getElementById("kayit-dil-grubu");
+  var submitBtn = document.getElementById("giris-submit-btn");
+  var hataEl = document.getElementById("giris-hata-mesaji");
+
+  if (hataEl) {
+    hataEl.classList.add("gizli");
+    hataEl.innerText = "";
+  }
+
+  if (sekme === "kayit") {
+    girisBtn.classList.remove("aktif");
+    kayitBtn.classList.add("aktif");
+    dilGrubu.classList.remove("gizli");
+    submitBtn.innerText = "KAYIT OL VE BAŞLA";
+  } else {
+    kayitBtn.classList.remove("aktif");
+    girisBtn.classList.add("aktif");
+    dilGrubu.classList.add("gizli");
+    submitBtn.innerText = "GİRİŞ YAP";
+  }
+}
+
+function girisHataGoster(mesaj) {
+  var hataEl = document.getElementById("giris-hata-mesaji");
+  if (hataEl) {
+    hataEl.innerText = mesaj;
+    hataEl.classList.remove("gizli");
+  }
+}
+
+function girisFormuGonder(event) {
+  event.preventDefault();
+  var adInput = document.getElementById("giris-kullanici-adi");
+  var sifreInput = document.getElementById("giris-sifre");
+  var dilInput = document.getElementById("kayit-baslangic-dili");
+
+  var girilenAd = adInput ? adInput.value.trim() : "";
+  var sifre = sifreInput ? sifreInput.value : "";
+  var anahtar = girilenAd.toLocaleLowerCase("tr-TR");
+
+  if (girilenAd.length < 2) {
+    girisHataGoster("Kullanıcı adı en az 2 karakter olmalıdır.");
+    return;
+  }
+  if (sifre.length < 4) {
+    girisHataGoster("Şifre en az 4 karakter olmalıdır.");
+    return;
+  }
+
+  var hesaplar = hesaplariGetir();
+
+  if (giris_modali_sekme === "kayit") {
+    if (hesaplar[anahtar]) {
+      girisHataGoster("Bu kullanıcı adı zaten alınmış. Başka bir ad seç veya giriş yap.");
+      return;
+    }
+    var baslangicDili = dilInput ? dilInput.value : "python";
+    hesaplar[anahtar] = varsayilanKullaniciVerisi(girilenAd, baslangicDili, sifre);
+    hesaplariKaydet(hesaplar);
+  } else {
+    if (!hesaplar[anahtar] || hesaplar[anahtar].sifre !== sifre) {
+      girisHataGoster("Kullanıcı adı veya şifre hatalı!");
+      return;
+    }
+  }
+
+  sesCal("dogru");
+  aktif_kullanici_anahtari = anahtar;
+  localStorage.setItem(AKTIF_OTURUM_ANAHTARI, anahtar);
+  paketiDegiskenlereYukle(hesaplar[anahtar]);
+
+  girisModalKapat();
+  if (adInput) adInput.value = "";
+  if (sifreInput) sifreInput.value = "";
+
+  dilSec(secili_dil, true);
+  tumArayuzuSenkronizeEt();
+  liderlikTablosunuCiz();
+}
+
+function misafirDevamEt() {
+  sesCal("tik");
+  aktif_kullanici_anahtari = "misafir";
+  localStorage.setItem(AKTIF_OTURUM_ANAHTARI, "misafir");
+  verileriYukle();
+  girisModalKapat();
+  dilSec(secili_dil, true);
+  tumArayuzuSenkronizeEt();
+  liderlikTablosunuCiz();
+}
+
+function cikisYap() {
+  sesCal("tik");
+  verileriKaydet();
+  localStorage.removeItem(AKTIF_OTURUM_ANAHTARI);
+  aktif_kullanici_anahtari = "misafir";
+  paketiDegiskenlereYukle(varsayilanKullaniciVerisi("Misafir Öğrenci", "python"));
+  dilSec("python", true);
+  tumArayuzuSenkronizeEt();
+  liderlikTablosunuCiz();
+  girisSekmesiDegistir("giris");
+  girisModalAc();
+}
+
+// ===================================================================
 // SAYFA ILK ACILDIGINDA CALISAN KODLAR
 // ===================================================================
 function tumArayuzuSenkronizeEt() {
@@ -1961,11 +2217,21 @@ function tumArayuzuSenkronizeEt() {
   document.getElementById("stat-elmas").innerText = kullanici_elmas;
   document.getElementById("stat-can").innerText = kullanici_can;
 
-  if (sandik_acildi_mi) {
-    var sandikBtn = document.getElementById("adim-btn-sandik");
-    if (sandikBtn) {
+  var solAdEl = document.getElementById("sol-aktif-kullanici");
+  var solBtnEl = document.getElementById("sol-hesap-btn");
+  if (solAdEl && solBtnEl) {
+    solAdEl.innerText = kullanici_ad;
+    solBtnEl.innerText = (aktif_kullanici_anahtari === "misafir") ? "Giriş / Kayıt" : "Hesap";
+  }
+
+  var sandikBtn = document.getElementById("adim-btn-sandik");
+  if (sandikBtn) {
+    if (sandik_acildi_mi) {
       sandikBtn.classList.add("tamamlandi");
       sandikBtn.querySelector(".adim-etiket").innerText = "Alındı";
+    } else {
+      sandikBtn.classList.remove("tamamlandi");
+      sandikBtn.querySelector(".adim-etiket").innerText = "+20 Elmas";
     }
   }
 
@@ -1984,8 +2250,13 @@ function tumArayuzuSenkronizeEt() {
 
 window.addEventListener("DOMContentLoaded", function() {
   console.log("KodLingo Web Projesi Basariyla Yuklendi! :)");
-  verileriYukle();
+  var oturumVar = verileriYukle();
   dilSec(secili_dil, true);
   tumArayuzuSenkronizeEt();
   liderlikTablosunuCiz();
+
+  if (!oturumVar) {
+    girisSekmesiDegistir("giris");
+    girisModalAc();
+  }
 });

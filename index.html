@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   
   <link rel="icon" type="image/png" href="logo.png">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -83,8 +83,12 @@
         </button>
       </nav>
 
-      <!-- Alt kisimda platform etiketi -->
+      <!-- Alt kisimda aktif kullanici ve hesap butonu -->
       <div class="sol-menu-alt">
+        <div class="sol-hesap-kutusu">
+          <span class="sol-hesap-ad" id="sol-aktif-kullanici">Misafir</span>
+          <button class="sol-hesap-btn" id="sol-hesap-btn" onclick="girisModalAc()">Giriş / Kayıt</button>
+        </div>
         <div class="ogrenci-etiket">
           <span>KodLingo Öğrenme Platformu</span>
         </div>
@@ -679,6 +683,7 @@
             </div>
 
             <div class="profil-sifirla-alani">
+              <button class="profil-cikis-btn" onclick="cikisYap()">Çıkış Yap</button>
               <button class="profil-sifirla-btn" onclick="ilerlemeyiSifirlaOnay()">İlerlemeyi Sıfırla</button>
             </div>
           </div>
@@ -902,7 +907,55 @@
     </div>
   </div>
 
+  <!-- ======================================================== -->
+  <!-- GIRIS YAP / KAYIT OL MODALI                              -->
+  <!-- ======================================================== -->
+  <div class="site-modal-overlay gizli" id="giris-modali">
+    <div class="giris-modal-kutu">
+      <div class="giris-ust">
+        <img src="logo.png" alt="KodLingo" width="48" height="48">
+        <h2>KodLingo Hesabı</h2>
+        <p>İlerlemeni kaydetmek ve gerçek sıralamada yerini almak için giriş yap.</p>
+      </div>
+
+      <div class="giris-sekmeler">
+        <button class="giris-sekme-btn aktif" id="sekme-giris-btn" onclick="girisSekmesiDegistir('giris')">Giriş Yap</button>
+        <button class="giris-sekme-btn" id="sekme-kayit-btn" onclick="girisSekmesiDegistir('kayit')">Kayıt Ol</button>
+      </div>
+
+      <div class="giris-hata gizli" id="giris-hata-mesaji"></div>
+
+      <form class="giris-form" id="giris-formu" onsubmit="girisFormuGonder(event)">
+        <div class="form-grup">
+          <label for="giris-kullanici-adi">Kullanıcı Adı</label>
+          <input type="text" id="giris-kullanici-adi" placeholder="ör. ahmet123" autocomplete="username" required>
+        </div>
+
+        <div class="form-grup">
+          <label for="giris-sifre">Şifre</label>
+          <input type="password" id="giris-sifre" placeholder="En az 4 karakter" autocomplete="current-password" required>
+        </div>
+
+        <div class="form-grup gizli" id="kayit-dil-grubu">
+          <label for="kayit-baslangic-dili">Başlangıç Dili</label>
+          <select id="kayit-baslangic-dili">
+            <option value="python">Python</option>
+            <option value="java">Java</option>
+            <option value="rust">Rust</option>
+            <option value="c_cpp">C / C++</option>
+            <option value="flutter">Flutter (Dart)</option>
+            <option value="html_css">HTML & CSS</option>
+          </select>
+        </div>
+
+        <button type="submit" class="giris-gonder-btn" id="giris-submit-btn">GİRİŞ YAP</button>
+      </form>
+
+      <button type="button" class="giris-misafir-btn" onclick="misafirDevamEt()">Misafir Olarak Devam Et</button>
+    </div>
+  </div>
+
   <!-- Javascript dosyamiz -->
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

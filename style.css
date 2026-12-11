@@ -2162,6 +2162,202 @@ body.modal-acik {
   border-top: 2px solid #f0f0f0;
   display: flex;
   justify-content: flex-end;
+  gap: 10px;
+}
+
+.profil-cikis-btn {
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 2px solid #84d8ff;
+  background-color: #ddf4ff;
+  color: #1899d6;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.profil-cikis-btn:hover {
+  background-color: #c7ecff;
+}
+
+.sol-hesap-kutusu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 8px 10px;
+  background-color: #f7f7f7;
+  border-radius: 12px;
+  border: 2px solid #e5e5e5;
+}
+
+.sol-hesap-ad {
+  font-size: 13px;
+  font-weight: 800;
+  color: #4b4b4b;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sol-hesap-btn {
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: none;
+  background-color: #1cb0f6;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.sol-hesap-btn:hover {
+  background-color: #1899d6;
+}
+
+/* ========================================================== */
+/* GIRIS / KAYIT MODALI                                       */
+/* ========================================================== */
+
+.giris-modal-kutu {
+  background-color: #ffffff;
+  border-radius: 24px;
+  padding: 28px 30px;
+  width: 100%;
+  max-width: 420px;
+  border: 2px solid #e5e5e5;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.giris-ust {
+  text-align: center;
+}
+
+.giris-ust img {
+  border-radius: 12px;
+  margin-bottom: 6px;
+}
+
+.giris-ust h2 {
+  font-size: 22px;
+  font-weight: 900;
+  color: #3c3c3c;
+}
+
+.giris-ust p {
+  font-size: 13px;
+  color: #777777;
+  margin-top: 4px;
+}
+
+.giris-sekmeler {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  background-color: #f7f7f7;
+  padding: 5px;
+  border-radius: 14px;
+}
+
+.giris-sekme-btn {
+  padding: 9px 12px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 800;
+  color: #777777;
+  cursor: pointer;
+}
+
+.giris-sekme-btn.aktif {
+  background-color: #ffffff;
+  color: #1cb0f6;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.giris-hata {
+  background-color: #ffdfe0;
+  color: #ea2b2b;
+  border: 2px solid #ffc1c1;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.giris-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-grup {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.form-grup label {
+  font-size: 13px;
+  font-weight: 800;
+  color: #4b4b4b;
+}
+
+.form-grup input,
+.form-grup select {
+  padding: 11px 14px;
+  border: 2px solid #e5e5e5;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #3c3c3c;
+  background-color: #f7f7f7;
+  outline: none;
+}
+
+.form-grup input:focus,
+.form-grup select:focus {
+  border-color: #1cb0f6;
+  background-color: #ffffff;
+}
+
+.giris-gonder-btn {
+  margin-top: 4px;
+  padding: 13px;
+  border: none;
+  border-radius: 14px;
+  border-bottom: 4px solid #46a302;
+  background-color: #58cc02;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.giris-gonder-btn:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+.giris-misafir-btn {
+  background: none;
+  border: none;
+  color: #777777;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 6px;
+}
+
+.giris-misafir-btn:hover {
+  color: #1cb0f6;
 }
 
 .profil-sifirla-btn {
