@@ -1,7 +1,7 @@
 # Yapay Zeka Destek ve Geliştirme Raporu (AI Log)
 
 **Proje Adı:** KodLingo - Gamified Kodlama Öğrenme Platformu  
-**Geliştiriciler:** İlhan Kaya, Süleyman E.  
+**Geliştiriciler:** İlhan Kaya 
 **Ders:** Web Programlama / Proje Çalışması  
 
 ---
