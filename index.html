@@ -83,10 +83,10 @@
         </button>
       </nav>
 
-      <!-- Alt kisimda ogrenci etiketi -->
+      <!-- Alt kisimda platform etiketi -->
       <div class="sol-menu-alt">
         <div class="ogrenci-etiket">
-          <span>Web Projesi Demo v2</span>
+          <span>KodLingo Öğrenme Platformu</span>
         </div>
       </div>
     </aside>
@@ -521,7 +521,7 @@
                 </svg>
               </div>
               <div class="gorev-detay">
-                <h4>Rust veya C ile 1 Demo Testi Çöz</h4>
+                <h4>Rust veya C ile 1 Ders Tamamla</h4>
                 <div class="gorev-bar-arkaplan">
                   <div class="gorev-bar-dolu" id="gorev-rust-bar" style="width: 0%;"></div>
                 </div>
@@ -615,8 +615,11 @@
                 </svg>
               </div>
               <div class="profil-isimler">
-                <h3 id="profil-ad">Öğrenci Kodcu</h3>
-                <span class="profil-katilim">Ekim 2026'da katıldı</span>
+                <div class="profil-ad-satiri">
+                  <h3 id="profil-ad">Öğrenci Kodcu</h3>
+                  <button class="profil-duzenle-btn" onclick="profilAdiDegistir()">Adı Değiştir</button>
+                </div>
+                <span class="profil-katilim">Aktif Öğrenci • İlerleme Kaydediliyor</span>
               </div>
             </div>
 
@@ -673,6 +676,10 @@
               <span class="dil-etiketi">C / C++</span>
               <span class="dil-etiketi">Flutter</span>
               <span class="dil-etiketi">HTML & CSS</span>
+            </div>
+
+            <div class="profil-sifirla-alani">
+              <button class="profil-sifirla-btn" onclick="ilerlemeyiSifirlaOnay()">İlerlemeyi Sıfırla</button>
             </div>
           </div>
         </section>
@@ -801,11 +808,21 @@
             <pre><code id="soru-kod-icerik">print("Merhaba Dünya")</code></pre>
           </div>
 
-          <p class="soru-alt-talimat">Doğru seçeneği tıkla:</p>
+          <p class="soru-alt-talimat" id="soru-alt-talimat">Doğru seçeneği tıkla:</p>
 
           <!-- Siklar (4 adet 3D Duolingo butonu) -->
           <div class="secenekler-grid" id="secenekler-kutusu">
             <!-- JS tarafindan olusturulacak -->
+          </div>
+
+          <!-- Surukle-Birak / Tikla-Diz Kod Olusturma Mini Oyunu -->
+          <div class="kod-dizme-alani gizli" id="kod-dizme-alani">
+            <div class="kod-dizme-hedef" id="kod-dizme-hedef" ondragover="kodSuruklemeUzerinde(event)" ondrop="kodHedefeBirak(event)">
+              <span class="dizme-ipucu" id="dizme-ipucu">Kod bloklarını sırayla buraya sürükle veya tıkla...</span>
+            </div>
+            <div class="kod-dizme-havuz" id="kod-dizme-havuz">
+              <!-- Karisik kod parcalari JS ile eklenir -->
+            </div>
           </div>
         </div>
 

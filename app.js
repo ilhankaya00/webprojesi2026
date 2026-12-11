@@ -2,22 +2,34 @@
 // KODLINGO - WEB UYGULAMASI JAVASCRIPT KODLARI
 // ===================================================================
 
-// Global degiskenler (Kullanici Durumu)
+// Global degiskenler (Gercek Kullanici Durumu - localStorage ile kaydedilir)
+var KAYIT_ANAHTARI = "kodlingo_gercek_veri_v1";
+var kullanici_ad = "Öğrenci Kodcu";
 var secili_dil = "python";
 var kullanici_can = 5;
-var kullanici_elmas = 150;
-var gun_serisi = 3;
-var toplam_tp = 145;
-var gunluk_ders_sayisi = 1;
+var kullanici_elmas = 50;
+var gun_serisi = 1;
+var toplam_tp = 0;
+var gunluk_ders_sayisi = 0;
 var gunluk_hedef = 2;
 
+// Dile ozel ilerleme takibi
+var dil_ilerlemeleri = {
+  python: { acik: 1, tamamlanan: [] },
+  java: { acik: 1, tamamlanan: [] },
+  rust: { acik: 1, tamamlanan: [] },
+  c_cpp: { acik: 1, tamamlanan: [] },
+  flutter: { acik: 1, tamamlanan: [] },
+  html_css: { acik: 1, tamamlanan: [] }
+};
+
 // Oyun ici durum takibi
-var suanki_ders_no = 2;
-var acik_en_yuksek_ders = 2;
-var tamamlanan_dersler = [1];
+var suanki_ders_no = 1;
+var acik_en_yuksek_ders = 1;
+var tamamlanan_dersler = [];
 var sandik_acildi_mi = false;
 var iksir_aktif_mi = false;
-var gunluk_tp_sayaci = 24;
+var gunluk_tp_sayaci = 0;
 var tp_gorev_odulu_alindi = false;
 var rust_c_gorev_alindi = false;
 var aktif_durum_filtresi = "tumu";
@@ -27,9 +39,61 @@ var liderlikKullanicilari = [
   { ad: "İlhan K.", avatar: "İK", rozet: "rozet-1", dil: "Python", etiket: "Python Uzmanı", tp: 420, bizMi: false },
   { ad: "Süleyman E.", avatar: "SE", rozet: "rozet-2", dil: "Rust", etiket: "Rust Öğreniyor", tp: 385, bizMi: false },
   { ad: "Zeynep K.", avatar: "ZK", rozet: "rozet-3", dil: "Java", etiket: "Java Sevdalısı", tp: 310, bizMi: false },
-  { ad: "Sen (Öğrenci)", avatar: "SEN", rozet: "rozet-sen", dil: "Python", etiket: "Python Kursu", tp: 145, bizMi: true },
+  { ad: "Öğrenci Kodcu", avatar: "SEN", rozet: "rozet-sen", dil: "Python", etiket: "Python Kursu", tp: 0, bizMi: true },
   { ad: "Emirhan B.", avatar: "EB", rozet: "rozet-diger", dil: "HTML & CSS", etiket: "HTML & CSS", tp: 120, bizMi: false }
 ];
+
+function verileriKaydet() {
+  try {
+    dil_ilerlemeleri[secili_dil] = {
+      acik: acik_en_yuksek_ders,
+      tamamlanan: tamamlanan_dersler.slice()
+    };
+    var paket = {
+      kullanici_ad: kullanici_ad,
+      secili_dil: secili_dil,
+      kullanici_can: kullanici_can,
+      kullanici_elmas: kullanici_elmas,
+      gun_serisi: gun_serisi,
+      toplam_tp: toplam_tp,
+      gunluk_ders_sayisi: gunluk_ders_sayisi,
+      gunluk_hedef: gunluk_hedef,
+      sandik_acildi_mi: sandik_acildi_mi,
+      iksir_aktif_mi: iksir_aktif_mi,
+      gunluk_tp_sayaci: gunluk_tp_sayaci,
+      tp_gorev_odulu_alindi: tp_gorev_odulu_alindi,
+      rust_c_gorev_alindi: rust_c_gorev_alindi,
+      dil_ilerlemeleri: dil_ilerlemeleri
+    };
+    localStorage.setItem(KAYIT_ANAHTARI, JSON.stringify(paket));
+  } catch (e) {
+    console.log("Kayit hatasi:", e);
+  }
+}
+
+function verileriYukle() {
+  try {
+    var ham = localStorage.getItem(KAYIT_ANAHTARI);
+    if (!ham) return;
+    var paket = JSON.parse(ham);
+    if (paket.kullanici_ad) kullanici_ad = paket.kullanici_ad;
+    if (paket.secili_dil) secili_dil = paket.secili_dil;
+    if (typeof paket.kullanici_can === "number") kullanici_can = paket.kullanici_can;
+    if (typeof paket.kullanici_elmas === "number") kullanici_elmas = paket.kullanici_elmas;
+    if (typeof paket.gun_serisi === "number") gun_serisi = paket.gun_serisi;
+    if (typeof paket.toplam_tp === "number") toplam_tp = paket.toplam_tp;
+    if (typeof paket.gunluk_ders_sayisi === "number") gunluk_ders_sayisi = paket.gunluk_ders_sayisi;
+    if (typeof paket.gunluk_hedef === "number") gunluk_hedef = paket.gunluk_hedef;
+    if (typeof paket.sandik_acildi_mi === "boolean") sandik_acildi_mi = paket.sandik_acildi_mi;
+    if (typeof paket.iksir_aktif_mi === "boolean") iksir_aktif_mi = paket.iksir_aktif_mi;
+    if (typeof paket.gunluk_tp_sayaci === "number") gunluk_tp_sayaci = paket.gunluk_tp_sayaci;
+    if (typeof paket.tp_gorev_odulu_alindi === "boolean") tp_gorev_odulu_alindi = paket.tp_gorev_odulu_alindi;
+    if (typeof paket.rust_c_gorev_alindi === "boolean") rust_c_gorev_alindi = paket.rust_c_gorev_alindi;
+    if (paket.dil_ilerlemeleri) dil_ilerlemeleri = paket.dil_ilerlemeleri;
+  } catch (e) {
+    console.log("Yukleme hatasi:", e);
+  }
+}
 
 // Suanki quiz durumu icin degiskenler
 var aktif_soru_listesi = [];
@@ -235,85 +299,247 @@ function siteModalKapat() {
 }
 
 // ===================================================================
-// DILLERE GORE KONU ANLATIMI (OGRETIM ASAMASI)
+// DILLERE VE DERSLERE GORE KONU ANLATIMI (0'DAN BASLAYANLAR ICIN)
 // ===================================================================
 var konuAnlatimlari = {
   python: {
-    baslik: "Python Temelleri: print(), Değişkenler ve Veri Tipleri",
-    aciklama: "Python'da ekrana yazı yazdırmak için print() fonksiyonu kullanılır. Değişken tanımlarken tip belirtmeye gerek yoktur; sayı, metin veya True/False (bool) değerlerini doğrudan atayabiliriz.",
-    kod: "isim = \"KodLingo\"\nsayi1 = 10\nsayi2 = 5\naktif_mi = True\n\nprint(isim)\nprint(sayi1 + sayi2)\nprint(type(aktif_mi))",
-    cikti: "KodLingo | 15 | <class 'bool'>",
-    not: "True ve False değerlerinin baş harfi Python'da her zaman büyük yazılır ve bool (Boolean) veri tipindedir."
+    1: {
+      baslik: "Ders 1: Bilgisayara İlk Komut (print)",
+      aciklama: "Kodlama, bilgisayara adım adım ne yapacağını söylemektir. Python'da ekrana bir yazı yazdırmak için print() komutunu kullanırız. Yazacağımız metni mutlaka tırnak (\" \") içine alırız.",
+      kod: "print(\"Merhaba Dünya!\")\nprint(\"İlk kodumu yazdım\")",
+      cikti: "Merhaba Dünya! | İlk kodumu yazdım",
+      not: "Metinler her zaman tırnak içinde yazılır, sayılar ise tırnaksız yazılabilir."
+    },
+    2: {
+      baslik: "Ders 2: Değişkenler (Bilgi Kutuları)",
+      aciklama: "Değişkenleri, içinde bilgi sakladığımız etiketli kutular gibi düşünebilirsin. Örneğin 'puan = 10' dediğimizde, 'puan' kutusunun içine 10 sayısını koymuş oluruz. Doğru/Yanlış kararları içinse True ve False kullanılır.",
+      kod: "isim = \"KodLingo\"\npuan = 10\naktif_mi = True\nprint(puan + 5)",
+      cikti: "15",
+      not: "True ve False değerlerinin ilk harfi Python'da her zaman büyük yazılır (bool veri tipi)."
+    },
+    3: {
+      baslik: "Ders 3: Karar Yapıları (if / else)",
+      aciklama: "Programlar duruma göre karar verebilir. 'Eğer (if) şart doğruysa bunu yap, değilse (else) şunu yap' mantığıyla çalışır. Python'da if satırının sonuna iki nokta (:) konur ve alt satır 4 boşluk içeriden yazılır.",
+      kod: "yas = 20\nif yas >= 18:\n    print(\"Giriş serbest\")\nelse:\n    print(\"Yaşınız küçük\")",
+      cikti: "Giriş serbest",
+      not: "if satırının sonundaki ':' işaretini ve alt satırdaki girintiyi (boşluğu) unutma!"
+    },
+    4: {
+      baslik: "Ders 4: Döngüler (Tekrarlayan İşlemler)",
+      aciklama: "Aynı işi 5 kez alt alta yazmak yerine döngü kullanırız. 'for i in range(3):' yazdığımızda bilgisayar içerideki kodu 3 kez otomatik olarak tekrarlar.",
+      kod: "for sayi in range(3):\n    print(\"KodLingo!\")",
+      cikti: "KodLingo! (3 kez yazdırılır)",
+      not: "range(3) ifadesi 0, 1 ve 2 sayılarını üretir; yani toplam 3 tur döner."
+    },
+    5: {
+      baslik: "Ders 5: Bölüm Finali (Hepsini Birleştir)",
+      aciklama: "Artık ekrana yazdırmayı, değişken oluşturmayı, if ile karar vermeyi ve for ile döngü kurmayı biliyorsun! Final testinde bu öğrendiklerini bir arada kullanacağız.",
+      kod: "puan = 100\nif puan >= 50:\n    print(\"Tebrikler, geçtin!\")",
+      cikti: "Tebrikler, geçtin!",
+      not: "Sıra sende! Öğrendiğin kalıpları kullanarak final sorularını çöz."
+    }
   },
   java: {
-    baslik: "Java Temelleri: main Metodu ve System.out.println",
-    aciklama: "Java nesne yönelimli bir dildir ve her program bir sınıf (class) içinde başlar. Kodun çalışmaya başladığı ana giriş kapısı public static void main metodudur. Konsola satır yazdırmak için System.out.println() kullanılır.",
-    kod: "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"KodLingo\");\n    }\n}",
-    cikti: "KodLingo",
-    not: "Java'da her komut satırının sonuna noktalı virgül (;) koymayı unutmamalısın."
+    1: {
+      baslik: "Java Temelleri: main Metodu ve System.out.println",
+      aciklama: "Java nesne yönelimli bir dildir ve her program bir sınıf (class) içinde başlar. Kodun çalışmaya başladığı ana giriş kapısı public static void main metodudur. Konsola satır yazdırmak için System.out.println() kullanılır.",
+      kod: "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"KodLingo\");\n    }\n}",
+      cikti: "KodLingo",
+      not: "Java'da her komut satırının sonuna noktalı virgül (;) koymayı unutmamalısın."
+    }
   },
   rust: {
-    baslik: "Rust Temelleri: let Değişkenleri ve println! Makrosu",
-    aciklama: "Rust bellek güvenliği odaklı bir dildir. 'let' ile tanımlanan değişkenler varsayılan olarak değiştirilemez (immutable) olur; değerini değiştirmek istersen 'let mut' yazmalısın. Ekrana yazı yazmak için sonu ünlem (!) ile biten println! makrosu kullanılır.",
-    kod: "fn main() {\n    let mut puan = 10;\n    puan = 20;\n    println!(\"Puan: {}\", puan);\n}",
-    cikti: "Puan: 20",
-    not: "Rust'ta sonu '!' ile biten ifadeler normal fonksiyon değil, makro (macro) olarak adlandırılır."
+    1: {
+      baslik: "Rust Temelleri: let Değişkenleri ve println! Makrosu",
+      aciklama: "Rust bellek güvenliği odaklı bir dildir. 'let' ile tanımlanan değişkenler varsayılan olarak değiştirilemez (immutable) olur; değerini değiştirmek istersen 'let mut' yazmalısın. Ekrana yazı yazmak için sonu ünlem (!) ile biten println! makrosu kullanılır.",
+      kod: "fn main() {\n    let mut puan = 10;\n    puan = 20;\n    println!(\"Puan: {}\", puan);\n}",
+      cikti: "Puan: 20",
+      not: "Rust'ta sonu '!' ile biten ifadeler normal fonksiyon değil, makro (macro) olarak adlandırılır."
+    }
   },
   c_cpp: {
-    baslik: "C / C++ Temelleri: stdio.h ve Pointer (İşaretçi)",
-    aciklama: "C dilinde ekrana printf ile yazı yazdırabilmek için dosyanın en üstüne <stdio.h> kütüphanesini eklememiz gerekir. Ayrıca başka bir değişkenin bellekteki adresini tutan özel değişkenlere Pointer (İşaretçi) denir.",
-    kod: "#include <stdio.h>\n\nint main() {\n    int sayi = 42;\n    int *ptr = &sayi;\n    printf(\"Sayi: %d\", *ptr);\n    return 0;\n}",
-    cikti: "Sayi: 42",
-    not: "'&' işareti değişkenin bellek adresini alır, '*' işareti ise o adresteki değeri gösterir."
+    1: {
+      baslik: "C / C++ Temelleri: stdio.h ve Pointer (İşaretçi)",
+      aciklama: "C dilinde ekrana printf ile yazı yazdırabilmek için dosyanın en üstüne <stdio.h> kütüphanesini eklememiz gerekir. Ayrıca başka bir değişkenin bellekteki adresini tutan özel değişkenlere Pointer (İşaretçi) denir.",
+      kod: "#include <stdio.h>\n\nint main() {\n    int sayi = 42;\n    int *ptr = &sayi;\n    printf(\"Sayi: %d\", *ptr);\n    return 0;\n}",
+      cikti: "Sayi: 42",
+      not: "'&' işareti değişkenin bellek adresini alır, '*' işareti ise o adresteki değeri gösterir."
+    }
   },
   flutter: {
-    baslik: "Flutter (Dart) Temelleri: Widget Mantığı ve build()",
-    aciklama: "Flutter'da ekranda gördüğün buton, yazı, boşluk ve hatta sayfanın kendisi birer Widget'tır ('Everything is a widget'). Sabit görünümlü bir StatelessWidget oluştururken arayüzü çizmek için build() metodunu override etmek zorunludur.",
-    kod: "class MerhabaWidget extends StatelessWidget {\n  @override\n  Widget build(BuildContext context) {\n    return Text(\"Selam Flutter!\");\n  }\n}",
-    cikti: "Ekranda 'Selam Flutter!' yazısı görünür",
-    not: "build(BuildContext context) metodu her zaman ekrana çizilecek bir Widget döndürmelidir."
+    1: {
+      baslik: "Flutter (Dart) Temelleri: Widget Mantığı ve build()",
+      aciklama: "Flutter'da ekranda gördüğün buton, yazı, boşluk ve hatta sayfanın kendisi birer Widget'tır ('Everything is a widget'). Sabit görünümlü bir StatelessWidget oluştururken arayüzü çizmek için build() metodunu override etmek zorunludur.",
+      kod: "class MerhabaWidget extends StatelessWidget {\n  @override\n  Widget build(BuildContext context) {\n    return Text(\"Selam Flutter!\");\n  }\n}",
+      cikti: "Ekranda 'Selam Flutter!' yazısı görünür",
+      not: "build(BuildContext context) metodu her zaman ekrana çizilecek bir Widget döndürmelidir."
+    }
   },
   html_css: {
-    baslik: "HTML & CSS Temelleri: Başlık Etiketleri ve Flexbox",
-    aciklama: "HTML web sayfasının iskeletini oluşturur; en büyük ve en önemli ana başlık için <h1> etiketi kullanılır. CSS ise tasarımı yapar ve elemanları yan yana esnek biçimde hizalamak için 'display: flex;' özelliği kullanılır.",
-    kod: "<h1>KodLingo'ya Hoş Geldin</h1>\n\n/* CSS tarafı */\n.kutu {\n    display: flex;\n    justify-content: center;\n}",
-    cikti: "Ortalanmış büyük bir ana başlık görünür",
-    not: "Başlık etiketleri <h1>'den <h6>'ya doğru küçülür; sayfa ana başlığı için <h1> tercih edilir."
+    1: {
+      baslik: "HTML & CSS Temelleri: Başlık Etiketleri ve Flexbox",
+      aciklama: "HTML web sayfasının iskeletini oluşturur; en büyük ve en önemli ana başlık için <h1> etiketi kullanılır. CSS ise tasarımı yapar ve elemanları yan yana esnek biçimde hizalamak için 'display: flex;' özelliği kullanılır.",
+      kod: "<h1>KodLingo'ya Hoş Geldin</h1>\n\n/* CSS tarafı */\n.kutu {\n    display: flex;\n    justify-content: center;\n}",
+      cikti: "Ortalanmış büyük bir ana başlık görünür",
+      not: "Başlık etiketleri <h1>'den <h6>'ya doğru küçülür; sayfa ana başlığı için <h1> tercih edilir."
+    }
   }
 };
 
 // ===================================================================
-// DILLERE GORE SORU VE DERS VERILERI
+// DILLERE GORE GERCEK DERS VE MINI OYUN VERILERI
 // ===================================================================
 var dilVerileri = {
   python: {
     isim: "Python",
     bolumBaslik: "Temel Sözdizimi & İlk Kodlar",
-    bolumAciklama: "Ekrana yazdırma, değişken tanımlama ve temel mantık",
+    bolumAciklama: "Sıfırdan başlayarak ekrana yazdırma, değişkenler, koşullar ve döngüler",
+    dersler: {
+      1: [
+        {
+          tip: "coktan_secmeli",
+          kategori: "Python Giriş",
+          soru: "Python'da ekrana yazı bastırmak için hangi fonksiyon kullanılır?",
+          kod: "# Ekrana 'Selam Dünya' yazdırmak istiyoruz:\n???(\"Selam Dünya\")",
+          secenekler: ["print()", "echo()", "console.log()", "System.out.println()"],
+          dogru: 0,
+          aciklama: "Python'da konsola yazı print() fonksiyonu ile yazdırılır."
+        },
+        {
+          tip: "bosluk",
+          kategori: "Kalıp Tamamlama",
+          soru: "Boşluğu doğru kodla doldurarak ekrana 'Merhaba' yazdır:",
+          kod: "___(\"Merhaba\")",
+          secenekler: ["print", "yaz", "show", "input"],
+          dogru: 0,
+          aciklama: "print komutu parantez içindeki metni ekrana basar."
+        },
+        {
+          tip: "sirala",
+          kategori: "Kod Dizme Mini Oyunu",
+          soru: "Ekrana 'KodLingo' yazdıran Python kodunu doğru sıraya diz:",
+          parcalar: ["print(", "\"KodLingo\"", ")"],
+          aciklama: "Önce fonksiyon adı ve açılış parantezi 'print(', sonra tırnaklı metin, en son ')' gelir."
+        }
+      ],
+      2: [
+        {
+          tip: "coktan_secmeli",
+          kategori: "Python Değişkenleri",
+          soru: "Aşağıdaki kod çalıştırıldığında ekranda ne yazar?",
+          kod: "sayi1 = 10\nsayi2 = 5\nsonuc = sayi1 + sayi2\nprint(sonuc)",
+          secenekler: ["105", "15", "sayi1 + sayi2", "Hata verir"],
+          dogru: 1,
+          aciklama: "10 ile 5 sayısal olarak toplanınca sonuç 15 olur."
+        },
+        {
+          tip: "bosluk",
+          kategori: "Kalıp Tamamlama",
+          soru: "Değişkenin değerini 'True' (Doğru) yapmak için boşluğa ne gelmelidir?",
+          kod: "aktif_mi = ___\nprint(type(aktif_mi))",
+          secenekler: ["True", "true", "evet", "1.5"],
+          dogru: 0,
+          aciklama: "Python'da mantıksal Boolean değerleri büyük harfle True veya False yazılır."
+        },
+        {
+          tip: "sirala",
+          kategori: "Kod Dizme Mini Oyunu",
+          soru: "'puan' adında bir değişken oluşturup değerini 50 yap:",
+          parcalar: ["puan", " = ", "50"],
+          aciklama: "Değişken oluştururken önce isim, sonra '=' işareti, sonra değer yazılır."
+        }
+      ],
+      3: [
+        {
+          tip: "bosluk",
+          kategori: "Kalıp Tamamlama",
+          soru: "Yaş 18 veya büyükse ekrana yazdırmak için şart kalıbını tamamla:",
+          kod: "yas = 20\n___ yas >= 18:\n    print(\"Giriş serbest\")",
+          secenekler: ["if", "for", "else", "def"],
+          dogru: 0,
+          aciklama: "Koşul belirtmek için 'if' (eğer) anahtar kelimesi kullanılır."
+        },
+        {
+          tip: "coktan_secmeli",
+          kategori: "Karar Yapıları",
+          soru: "Bu kod çalıştırıldığında ekranda ne görünür?",
+          kod: "puan = 40\nif puan >= 50:\n    print(\"Geçti\")\nelse:\n    print(\"Kaldı\")",
+          secenekler: ["Geçti", "Kaldı", "40", "Hiçbir şey"],
+          dogru: 1,
+          aciklama: "40 sayısı 50'den büyük olmadığı için 'else' bloğu çalışır ve 'Kaldı' yazar."
+        },
+        {
+          tip: "sirala",
+          kategori: "Kod Dizme Mini Oyunu",
+          soru: "'x == 5' şartını kontrol eden if satırını sıraya diz:",
+          parcalar: ["if ", "x == 5", ":"],
+          aciklama: "Python'da if satırı mutlaka iki nokta üst üste (:) ile biter."
+        }
+      ],
+      4: [
+        {
+          tip: "bosluk",
+          kategori: "Kalıp Tamamlama",
+          soru: "Kodun 3 kez tekrarlanması için döngü kalıbını tamamla:",
+          kod: "___ i in range(3):\n    print(\"Merhaba\")",
+          secenekler: ["for", "if", "print", "let"],
+          dogru: 0,
+          aciklama: "Belirli sayıda tekrar için 'for' döngüsü kullanılır."
+        },
+        {
+          tip: "coktan_secmeli",
+          kategori: "Döngüler",
+          soru: "Aşağıdaki döngü ekrana kaç tane yıldız (*) yazar?",
+          kod: "for i in range(4):\n    print(\"*\")",
+          secenekler: ["1", "3", "4", "5"],
+          dogru: 2,
+          aciklama: "range(4) döngüyü 4 kez çalıştırır, dolayısıyla 4 yıldız yazdırılır."
+        },
+        {
+          tip: "sirala",
+          kategori: "Kod Dizme Mini Oyunu",
+          soru: "5 kez dönen bir for döngüsü başlığını sıraya diz:",
+          parcalar: ["for ", "i in ", "range(5)", ":"],
+          aciklama: "Doğru kalıp: 'for i in range(5):' şeklindedir."
+        }
+      ],
+      5: [
+        {
+          tip: "sirala",
+          kategori: "Final: Kod Dizme",
+          soru: "Ekrana 100 sayısını yazdıran komutu oluştur:",
+          parcalar: ["print(", "100", ")"],
+          aciklama: "Sayılar print() içine tırnaksız yazılabilir."
+        },
+        {
+          tip: "bosluk",
+          kategori: "Final: Kalıp Tamamlama",
+          soru: "Şart doğru değilse çalışacak bloğu tamamla:",
+          kod: "if sicaklik > 30:\n    print(\"Sıcak\")\n___:\n    print(\"Normal\")",
+          secenekler: ["else", "for", "print", "true"],
+          dogru: 0,
+          aciklama: "if koşulu sağlanmadığında 'else:' bloğu çalışır."
+        },
+        {
+          tip: "coktan_secmeli",
+          kategori: "Final Değerlendirme",
+          soru: "Bu programın çıktısı ne olur?",
+          kod: "toplam = 0\nfor i in range(3):\n    toplam = toplam + 2\nprint(toplam)",
+          secenekler: ["2", "4", "6", "0"],
+          dogru: 2,
+          aciklama: "Döngü 3 tur döner ve her turda toplama 2 ekler: 2 + 2 + 2 = 6."
+        }
+      ]
+    },
     sorular: [
       {
+        tip: "coktan_secmeli",
         kategori: "Python Temelleri",
         soru: "Python'da ekrana yazı bastırmak için hangi fonksiyon kullanılır?",
         kod: "# Ekrana 'Selam Dünya' yazdırmak istiyoruz:\n???(\"Selam Dünya\")",
         secenekler: ["print()", "echo()", "console.log()", "System.out.println()"],
         dogru: 0,
         aciklama: "Python'da konsola yazı print() fonksiyonu ile yazdırılır."
-      },
-      {
-        kategori: "Python Değişkenleri",
-        soru: "Aşağıdaki kod çalıştırıldığında çıktı ne olur?",
-        kod: "sayi1 = 10\nsayi2 = 5\nsonuc = sayi1 + sayi2\nprint(sonuc)",
-        secenekler: ["105", "15", "sayi1 + sayi2", "Hata verir"],
-        dogru: 1,
-        aciklama: "10 ile 5 toplanınca sonuç 15 olur."
-      },
-      {
-        kategori: "Python Veri Tipleri",
-        soru: "Python'da 'True' veya 'False' değerleri hangi veri tipidir?",
-        kod: "aktif_mi = True\nprint(type(aktif_mi))",
-        secenekler: ["string", "int", "bool (Boolean)", "float"],
-        dogru: 2,
-        aciklama: "True ve False mantıksal Boolean veri tipidir."
       }
     ]
   },
@@ -324,20 +550,29 @@ var dilVerileri = {
     bolumAciklama: "Main metodu, class yapıları ve tip tanımları",
     sorular: [
       {
+        tip: "bosluk",
         kategori: "Java Giriş",
-        soru: "Bir Java programının başlangıç noktası hangi metottur?",
-        kod: "public class Main {\n    public static void ???(String[] args) {\n        // Kod burda başlar\n    }\n}",
-        secenekler: ["start()", "main", "run()", "init()"],
-        dogru: 1,
+        soru: "Bir Java programının başlangıç noktası olan metodu tamamla:",
+        kod: "public class Main {\n    public static void ___(String[] args) {\n        // Kod burda başlar\n    }\n}",
+        secenekler: ["main", "start", "run", "init"],
+        dogru: 0,
         aciklama: "Java uygulamaları 'public static void main' metoduyla çalışmaya başlar."
       },
       {
+        tip: "coktan_secmeli",
         kategori: "Java Konsol",
         soru: "Java'da konsola satır yazdırmak için ne yazılır?",
         kod: "public static void main(String[] args) {\n    ???.println(\"KodLingo\");\n}",
         secenekler: ["System.out", "Console.write", "print", "echo"],
         dogru: 0,
         aciklama: "Java'da konsola çıktı System.out.println() ile verilir."
+      },
+      {
+        tip: "sirala",
+        kategori: "Kod Dizme Mini Oyunu",
+        soru: "Java'da 'int sayi = 10;' satırını sıraya diz:",
+        parcalar: ["int ", "sayi", " = 10", ";"],
+        aciklama: "Java'da değişken tipi (int) başa, noktalı virgül (;) sona gelir."
       }
     ]
   },
@@ -348,20 +583,29 @@ var dilVerileri = {
     bolumAciklama: "fn main, mut anahtar kelimesi ve sahiplik (ownership)",
     sorular: [
       {
+        tip: "coktan_secmeli",
         kategori: "Rust Değişkenleri",
         soru: "Rust'ta değişkenler varsayılan olarak nasıldır?",
         kod: "fn main() {\n    let x = 5;\n    x = 6; // Hata verir mi?\n}",
         secenekler: ["Değiştirilemez (Immutable)", "Her zaman değiştirilebilir", "Sadece string olabilir", "Globaldir"],
         dogru: 0,
-        aciklama: "Rust'ta 'let' ile tanımlanan değişkenler varsayılan olarak immutable (değiştirilemez) olur. Değiştirmek için 'let mut' gerekir."
+        aciklama: "Rust'ta 'let' ile tanımlanan değişkenler varsayılan olarak immutable (değiştirilemez) olur."
       },
       {
+        tip: "bosluk",
         kategori: "Rust Makroları",
-        soru: "Rust'ta konsola yazdırmak için sonuna '!' alan makro hangisidir?",
-        kod: "fn main() {\n    ???(\"Merhaba Rustaceans!\");\n}",
-        secenekler: ["println!", "print_line", "echo!", "write!"],
+        soru: "Rust'ta konsola yazdırmak için boşluğa hangi makro gelmelidir?",
+        kod: "fn main() {\n    ___(\"Merhaba Rustaceans!\");\n}",
+        secenekler: ["println!", "print_line", "echo!", "write"],
         dogru: 0,
         aciklama: "Rust'ta ekrana yazdırmak için println! makrosu kullanılır."
+      },
+      {
+        tip: "sirala",
+        kategori: "Kod Dizme Mini Oyunu",
+        soru: "Değiştirilebilir (mutable) bir değişken tanımla:",
+        parcalar: ["let ", "mut ", "x = 5", ";"],
+        aciklama: "Değiştirilebilir değişkenler için 'let mut' kalıbı kullanılır."
       }
     ]
   },
@@ -372,20 +616,29 @@ var dilVerileri = {
     bolumAciklama: "#include kütüphaneleri, printf ve işaretçi mantığı",
     sorular: [
       {
+        tip: "bosluk",
         kategori: "C Dili Temelleri",
         soru: "C dilinde standart giriş/çıkış için hangi başlık dosyası dahil edilir?",
-        kod: "#include <???.h>\n\nint main() {\n    printf(\"Selam C\");\n    return 0;\n}",
+        kod: "#include <___.h>\n\nint main() {\n    printf(\"Selam C\");\n    return 0;\n}",
         secenekler: ["stdio", "iostream", "math", "windows"],
         dogru: 0,
         aciklama: "printf ve scanf için <stdio.h> (Standard Input Output) gereklidir."
       },
       {
+        tip: "coktan_secmeli",
         kategori: "C Dili İşaretçiler",
         soru: "Bir değişkenin bellek adresini tutan özel değişken tipine ne ad verilir?",
         kod: "int sayi = 42;\nint *ptr = &sayi; // ptr nedir?",
         secenekler: ["Pointer (İşaretçi)", "Array", "Float", "Macro"],
         dogru: 0,
         aciklama: "* ile tanımlanan ve & ile adres alan değişkenler pointer'dır."
+      },
+      {
+        tip: "sirala",
+        kategori: "Kod Dizme Mini Oyunu",
+        soru: "C'de ekrana yazı basan printf satırını sıraya diz:",
+        parcalar: ["printf(", "\"Selam\"", ");"],
+        aciklama: "C dilinde her ifade noktalı virgül (;) ile biter."
       }
     ]
   },
@@ -396,6 +649,7 @@ var dilVerileri = {
     bolumAciklama: "Stateless/Stateful widgetlar ve mobil sayfa yapısı",
     sorular: [
       {
+        tip: "coktan_secmeli",
         kategori: "Flutter Felsefesi",
         soru: "Flutter'da arayüzdeki hemen hemen her şey bir nedir?",
         kod: "// Buton, metin, padding hatta sayfanın kendisi bile...\nclass MyWidget extends StatelessWidget { ... }",
@@ -404,12 +658,20 @@ var dilVerileri = {
         aciklama: "Flutter'ın mottosu 'Everything is a widget' yani her şey bir widget'tır."
       },
       {
+        tip: "bosluk",
         kategori: "Flutter Metotları",
-        soru: "Bir StatelessWidget oluştururken hangi metodu override etmek zorundayız?",
-        kod: "class KodLingoApp extends StatelessWidget {\n  @override\n  Widget ???(BuildContext context) {\n    return Container();\n  }\n}",
+        soru: "StatelessWidget oluştururken override edilmesi gereken metodu tamamla:",
+        kod: "class KodLingoApp extends StatelessWidget {\n  @override\n  Widget ___(BuildContext context) {\n    return Container();\n  }\n}",
         secenekler: ["build", "render", "create", "start"],
         dogru: 0,
         aciklama: "Tüm widgetlar çizilmek için 'Widget build(BuildContext context)' metoduna ihtiyaç duyar."
+      },
+      {
+        tip: "sirala",
+        kategori: "Kod Dizme Mini Oyunu",
+        soru: "Ekrana yazı yazan bir Text widget'ı oluştur:",
+        parcalar: ["Text(", "\"Merhaba\"", ")"],
+        aciklama: "Flutter'da metin göstermek için Text(\"...\") widget'ı kullanılır."
       }
     ]
   },
@@ -420,6 +682,7 @@ var dilVerileri = {
     bolumAciklama: "Etiketler, flexbox ve sayfa yerleşimleri",
     sorular: [
       {
+        tip: "coktan_secmeli",
         kategori: "HTML Temelleri",
         soru: "Bir sayfadaki en önemli ve en büyük başlık için hangi HTML etiketi kullanılır?",
         kod: "<???>Sitemize Hoş Geldiniz</???>",
@@ -428,12 +691,20 @@ var dilVerileri = {
         aciklama: "En büyük ve ana başlık etiketi <h1>'dir."
       },
       {
+        tip: "bosluk",
         kategori: "CSS Hizalama",
-        soru: "CSS'te elemanları kolayca yan yana dizmek ve esnek kutu yapmak için ne kullanılır?",
-        kod: ".kutu-alani {\n    display: ???;\n    justify-content: center;\n}",
+        soru: "CSS'te elemanları esnek kutu (flexbox) olarak dizmek için kalıbı tamamla:",
+        kod: ".kutu-alani {\n    display: ___;\n    justify-content: center;\n}",
         secenekler: ["flex", "inline", "fixed", "hidden"],
         dogru: 0,
         aciklama: "Modern web tasarımında esnek kutu modeli için 'display: flex;' kullanılır."
+      },
+      {
+        tip: "sirala",
+        kategori: "Kod Dizme Mini Oyunu",
+        soru: "HTML'de geçerli bir ana başlık etiketini sıraya diz:",
+        parcalar: ["<h1>", "KodLingo", "</h1>"],
+        aciklama: "HTML etiketleri açılır (<tag>) ve eğik çizgi ile kapanır (</tag>)."
       }
     ]
   }
@@ -508,6 +779,11 @@ function dilSec(dilKodu, sessiz) {
   var secilenBilgi = dilVerileri[dilKodu];
   if (!secilenBilgi) return;
 
+  // Secilen dilin kayitli ilerlemesini yukle
+  var dilKaydi = dil_ilerlemeleri[dilKodu] || { acik: 1, tamamlanan: [] };
+  acik_en_yuksek_ders = dilKaydi.acik || 1;
+  tamamlanan_dersler = (dilKaydi.tamamlanan || []).slice();
+
   // Ust bardaki dil logosu (SVG) ve adi guncellenir
   var svgKodu = dilSvgLogolari[dilKodu] || "";
   document.getElementById("aktif-dil-ikonu").innerHTML = svgKodu;
@@ -520,11 +796,13 @@ function dilSec(dilKodu, sessiz) {
   // Dropdown'u kapat
   document.getElementById("dil-dropdown-menu").classList.add("gizli");
 
-  // Liderlik tablosundaki aktif dil yazisi
+  yolHaritasiniGuncelle();
   liderlikTablosunuCiz();
-
-  // Arama/filtre aktifse sonuclari guncelle
   dersAraVeFiltrele();
+
+  if (!sessiz) {
+    verileriKaydet();
+  }
 
   // Ogren sayfasina gecirelim
   sayfaDegistir("ogren", true);
@@ -551,7 +829,11 @@ function dersBaslat(dersNo) {
   }
 
   var dil = dilVerileri[secili_dil];
-  aktif_soru_listesi = dil.sorular;
+  if (dil.dersler && dil.dersler[dersNo]) {
+    aktif_soru_listesi = dil.dersler[dersNo];
+  } else {
+    aktif_soru_listesi = dil.sorular;
+  }
   suanki_soru_index = 0;
   secilen_secenek_index = null;
   kontrol_edildi_mi = false;
@@ -566,7 +848,8 @@ function dersBaslat(dersNo) {
 function konuAnlatiminiGoster() {
   konu_anlatimi_modu = true;
   var dil = dilVerileri[secili_dil];
-  var konu = konuAnlatimlari[secili_dil];
+  var dilKonulari = konuAnlatimlari[secili_dil];
+  var konu = (dilKonulari && dilKonulari[suanki_ders_no]) ? dilKonulari[suanki_ders_no] : dilKonulari[1];
 
   document.getElementById("konu-anlatim-alani").classList.remove("gizli");
   document.getElementById("soru-kart-alani").classList.add("gizli");
@@ -644,7 +927,6 @@ function soruyuEkranaBas() {
 
   document.getElementById("soru-kategori-etiket").innerText = soruObj.kategori;
   document.getElementById("soru-basligi").innerText = soruObj.soru;
-  document.getElementById("soru-kod-icerik").innerText = soruObj.kod;
 
   var altBar = document.getElementById("quiz-alt-paneli");
   altBar.className = "quiz-alt-bar normal-durum";
@@ -655,12 +937,6 @@ function soruyuEkranaBas() {
   kontrolBtn.className = "kontrol-btn pasif";
 
   document.getElementById("btn-atla").classList.remove("gizli");
-  var ipucuBtn = document.getElementById("btn-ipucu");
-  if (ipucuBtn) {
-    ipucuBtn.classList.remove("gizli");
-    ipucuBtn.classList.remove("kullanildi");
-    ipucuBtn.disabled = false;
-  }
 
   var kopyalaBtn = document.getElementById("kod-kopyala-btn");
   if (kopyalaBtn) {
@@ -668,25 +944,151 @@ function soruyuEkranaBas() {
     kopyalaBtn.classList.remove("kopyalandi");
   }
 
+  var kodAlani = document.getElementById("soru-kod-alani");
   var secenekKutusu = document.getElementById("secenekler-kutusu");
+  var dizmeAlani = document.getElementById("kod-dizme-alani");
+  var talimatEl = document.getElementById("soru-alt-talimat");
+  var ipucuBtn = document.getElementById("btn-ipucu");
+
   secenekKutusu.innerHTML = "";
 
-  for (var i = 0; i < soruObj.secenekler.length; i++) {
-    var secenekMetin = soruObj.secenekler[i];
-    var btn = document.createElement("button");
-    btn.className = "secenek-butonu";
-    btn.setAttribute("onclick", "secenekSec(" + i + ")");
+  if (soruObj.tip === "sirala") {
+    // 1. KOD DIZME MINI OYUNU (SURUKLE-BIRAK & TIKLA)
+    kodAlani.classList.add("gizli");
+    secenekKutusu.classList.add("gizli");
+    dizmeAlani.classList.remove("gizli");
+    if (ipucuBtn) ipucuBtn.classList.add("gizli");
+    if (talimatEl) talimatEl.innerText = "Kod bloklarını sürükleyerek veya tıklayarak sıraya diz:";
 
-    var noSpan = document.createElement("span");
-    noSpan.className = "secenek-no";
-    noSpan.innerText = i + 1;
+    kodDizmeOyununuKur(soruObj.parcalar);
+  } else {
+    // 2. COKTAN SECMELI VEYA KALIP BOSLUK DOLDURMA
+    kodAlani.classList.remove("gizli");
+    secenekKutusu.classList.remove("gizli");
+    dizmeAlani.classList.add("gizli");
+    if (ipucuBtn) {
+      ipucuBtn.classList.remove("gizli");
+      ipucuBtn.classList.remove("kullanildi");
+      ipucuBtn.disabled = false;
+    }
 
-    var metinSpan = document.createElement("span");
-    metinSpan.innerText = secenekMetin;
+    var kodIcerikEl = document.getElementById("soru-kod-icerik");
+    if (soruObj.tip === "bosluk") {
+      if (talimatEl) talimatEl.innerText = "Boşluğa gelecek doğru kodu seç:";
+      var guvenliKod = soruObj.kod
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+      kodIcerikEl.innerHTML = guvenliKod.replace("___", '<span class="kod-bosluk" id="aktif-kod-bosluk">___</span>');
+    } else {
+      if (talimatEl) talimatEl.innerText = "Doğru seçeneği tıkla:";
+      kodIcerikEl.innerText = soruObj.kod;
+    }
 
-    btn.appendChild(noSpan);
-    btn.appendChild(metinSpan);
-    secenekKutusu.appendChild(btn);
+    for (var i = 0; i < soruObj.secenekler.length; i++) {
+      var secenekMetin = soruObj.secenekler[i];
+      var btn = document.createElement("button");
+      btn.className = "secenek-butonu";
+      btn.setAttribute("onclick", "secenekSec(" + i + ")");
+
+      var noSpan = document.createElement("span");
+      noSpan.className = "secenek-no";
+      noSpan.innerText = i + 1;
+
+      var metinSpan = document.createElement("span");
+      metinSpan.innerText = secenekMetin;
+
+      btn.appendChild(noSpan);
+      btn.appendChild(metinSpan);
+      secenekKutusu.appendChild(btn);
+    }
+  }
+}
+
+function kodDizmeOyununuKur(parcalar) {
+  var hedef = document.getElementById("kod-dizme-hedef");
+  var havuz = document.getElementById("kod-dizme-havuz");
+  hedef.innerHTML = '<span class="dizme-ipucu" id="dizme-ipucu">Kod bloklarını sırayla buraya sürükle veya tıkla...</span>';
+  havuz.innerHTML = "";
+
+  // Parcalari karistir
+  var karisik = parcalar.slice();
+  for (var i = karisik.length - 1; i > 0; i--) {
+    var r = Math.floor(Math.random() * (i + 1));
+    var gecici = karisik[i];
+    karisik[i] = karisik[r];
+    karisik[r] = gecici;
+  }
+  if (karisik.length > 1 && karisik.join("") === parcalar.join("")) {
+    var ilk = karisik.shift();
+    karisik.push(ilk);
+  }
+
+  for (var j = 0; j < karisik.length; j++) {
+    var blok = document.createElement("button");
+    blok.className = "kod-blok-btn";
+    blok.id = "kod-blok-" + j;
+    blok.innerText = karisik[j];
+    blok.setAttribute("draggable", "true");
+    blok.setAttribute("ondragstart", "kodSurukleBasla(event)");
+    blok.setAttribute("onclick", "kodBlokTikla(this)");
+    havuz.appendChild(blok);
+  }
+}
+
+function kodBlokTikla(blokEl) {
+  if (kontrol_edildi_mi) return;
+  sesCal("tik");
+  var hedef = document.getElementById("kod-dizme-hedef");
+  var havuz = document.getElementById("kod-dizme-havuz");
+
+  if (blokEl.parentElement === havuz) {
+    blokEl.classList.add("secildi-blok");
+    hedef.appendChild(blokEl);
+  } else {
+    blokEl.classList.remove("secildi-blok");
+    havuz.appendChild(blokEl);
+  }
+  kodDizmeDurumGuncelle();
+}
+
+function kodSurukleBasla(event) {
+  event.dataTransfer.setData("text/plain", event.target.id);
+}
+
+function kodSuruklemeUzerinde(event) {
+  event.preventDefault();
+  document.getElementById("kod-dizme-hedef").classList.add("uzerinde");
+}
+
+function kodHedefeBirak(event) {
+  event.preventDefault();
+  var hedef = document.getElementById("kod-dizme-hedef");
+  hedef.classList.remove("uzerinde");
+  if (kontrol_edildi_mi) return;
+
+  var id = event.dataTransfer.getData("text/plain");
+  var blokEl = document.getElementById(id);
+  if (blokEl) {
+    sesCal("tik");
+    blokEl.classList.add("secildi-blok");
+    hedef.appendChild(blokEl);
+    kodDizmeDurumGuncelle();
+  }
+}
+
+function kodDizmeDurumGuncelle() {
+  var hedef = document.getElementById("kod-dizme-hedef");
+  var ipucu = document.getElementById("dizme-ipucu");
+  var bloklar = hedef.querySelectorAll(".kod-blok-btn");
+  var kontrolBtn = document.getElementById("btn-kontrol");
+
+  if (bloklar.length > 0) {
+    if (ipucu) ipucu.classList.add("gizli");
+    kontrolBtn.classList.remove("pasif");
+  } else {
+    if (ipucu) ipucu.classList.remove("gizli");
+    kontrolBtn.classList.add("pasif");
   }
 }
 
@@ -707,6 +1109,15 @@ function secenekSec(index) {
 
   var kontrolBtn = document.getElementById("btn-kontrol");
   kontrolBtn.classList.remove("pasif");
+
+  var soruObj = aktif_soru_listesi[suanki_soru_index];
+  if (soruObj && soruObj.tip === "bosluk") {
+    var boslukEl = document.getElementById("aktif-kod-bosluk");
+    if (boslukEl) {
+      boslukEl.innerText = soruObj.secenekler[index];
+      boslukEl.classList.add("dolu");
+    }
+  }
 }
 
 function cevabiKontrolEt() {
@@ -733,6 +1144,53 @@ function cevabiKontrolEt() {
       dersiBitir();
     } else {
       soruyuEkranaBas();
+    }
+    return;
+  }
+
+  if (soruObj.tip === "sirala") {
+    var hedef = document.getElementById("kod-dizme-hedef");
+    var secilenBloklar = hedef.querySelectorAll(".kod-blok-btn");
+    if (secilenBloklar.length === 0) {
+      siteModalAc({
+        baslik: "Kod Bloklarını Diz",
+        mesaj: "Devam edebilmek için lütfen kod bloklarını yukarıdaki alana sıraya diz.",
+        tip: "uyari",
+        butonMetni: "ANLADIM"
+      });
+      return;
+    }
+
+    kontrol_edildi_mi = true;
+    atlaBtn.classList.add("gizli");
+    bildirimAlani.classList.remove("gizli");
+
+    var kullaniciKodu = "";
+    for (var b = 0; b < secilenBloklar.length; b++) {
+      kullaniciKodu += secilenBloklar[b].innerText;
+    }
+    var dogruKod = soruObj.parcalar.join("");
+
+    if (kullaniciKodu === dogruKod) {
+      sesCal("dogru");
+      altBar.className = "quiz-alt-bar dogru-durum";
+      ikonAlani.innerHTML = '<svg width="40" height="40" viewBox="0 0 24 24" fill="#58cc02"><circle cx="12" cy="12" r="10" fill="#ffffff"/><path d="M9 12l2 2 4-4" stroke="#58cc02" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      bildirimBaslik.innerText = "Harikasın! Kodu Doğru Dizdin!";
+      bildirimAciklama.innerText = soruObj.aciklama;
+      kontrolBtn.innerText = "DEVAM ET";
+    } else {
+      sesCal("yanlis");
+      altBar.className = "quiz-alt-bar yanlis-durum";
+      ikonAlani.innerHTML = '<svg width="40" height="40" viewBox="0 0 24 24" fill="#ff4b4b"><circle cx="12" cy="12" r="10" fill="#ffffff"/><line x1="15" y1="9" x2="9" y2="15" stroke="#ea2b2b" stroke-width="2.5" stroke-linecap="round"/><line x1="9" y1="9" x2="15" y2="15" stroke="#ea2b2b" stroke-width="2.5" stroke-linecap="round"/></svg>';
+      bildirimBaslik.innerText = "Doğru Sıra: " + dogruKod;
+      bildirimAciklama.innerText = soruObj.aciklama;
+      kontrolBtn.innerText = "ANLADIM";
+
+      kullanici_can--;
+      if (kullanici_can < 0) kullanici_can = 0;
+      document.getElementById("stat-can").innerText = kullanici_can;
+      document.getElementById("quiz-can-sayi").innerText = kullanici_can;
+      verileriKaydet();
     }
     return;
   }
@@ -831,6 +1289,7 @@ function dersiBitir() {
   gorevleriGuncelle(kazanilanTp);
   profilGuncelle();
   liderlikTablosunuCiz();
+  verileriKaydet();
 }
 
 function gunlukHedefCubugunuGuncelle() {
@@ -903,6 +1362,7 @@ function tebrikKapat() {
   }
   yolHaritasiniGuncelle();
   dersAraVeFiltrele();
+  verileriKaydet();
 }
 
 function adimTikla(dersNo) {
@@ -924,6 +1384,7 @@ function yolHaritasiniGuncelle() {
 
   var yildizSvg = '<span class="adim-yildiz"><svg width="28" height="28" viewBox="0 0 24 24" fill="#ffffff"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg></span>';
   var aktifIkonSvg = '<span class="adim-ikon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line><polyline points="7 8 10 10 7 12"></polyline><line x1="12" y1="12" x2="15" y2="12"></line></svg></span>';
+  var kilitIkonSvg = '<span class="adim-ikon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a0a0a0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></span>';
 
   for (var no = 1; no <= 5; no++) {
     var btn = document.getElementById("adim-btn-" + no);
@@ -940,6 +1401,11 @@ function yolHaritasiniGuncelle() {
       btn.setAttribute("onclick", "dersBaslat(" + no + ")");
       btn.innerHTML = aktifIkonSvg + '<div class="basla-baloncugu">BAŞLA</div>';
       if (satir) satir.setAttribute("data-durum", "aktif");
+    } else {
+      btn.className = (no === 5) ? "adim-butonu kupa kilitli" : "adim-butonu kilitli";
+      btn.setAttribute("onclick", "adimTikla(" + no + ")");
+      btn.innerHTML = kilitIkonSvg + '<span class="adim-etiket">' + dersAdlari[no] + '</span>';
+      if (satir) satir.setAttribute("data-durum", "kilitli");
     }
   }
 }
@@ -963,6 +1429,7 @@ function sandikAc() {
   sesCal("odul");
   kullanici_elmas += 20;
   document.getElementById("stat-elmas").innerText = kullanici_elmas;
+  verileriKaydet();
 
   var sandikBtn = document.getElementById("adim-btn-sandik");
   if (sandikBtn) {
@@ -1045,15 +1512,43 @@ function urunAl(urunKodu, fiyat) {
       butonMetni: "BAŞLA"
     });
   }
+  verileriKaydet();
 }
 
 // ===================================================================
-// PROFIL SAYFASINI GUNCELLEME
+// PROFIL SAYFASINI GUNCELLEME, AD DEGISTIRME VE SIFIRLAMA
 // ===================================================================
 function profilGuncelle() {
+  document.getElementById("profil-ad").innerText = kullanici_ad;
   document.getElementById("profil-seri").innerText = gun_serisi;
   document.getElementById("profil-toplam-xp").innerText = toplam_tp;
   document.getElementById("profil-can-stat").innerText = kullanici_can;
+}
+
+function profilAdiDegistir() {
+  sesCal("tik");
+  var yeniAd = prompt("Yeni kullanıcı adını yaz:", kullanici_ad);
+  if (yeniAd && yeniAd.trim().length > 0) {
+    kullanici_ad = yeniAd.trim();
+    profilGuncelle();
+    liderlikTablosunuCiz();
+    verileriKaydet();
+  }
+}
+
+function ilerlemeyiSifirlaOnay() {
+  sesCal("tik");
+  siteModalAc({
+    baslik: "İlerlemeyi Sıfırla?",
+    mesaj: "Tüm ders ilerlemen, puanların ve elmasların başlangıç durumuna döndürülecek. Emin misin?",
+    tip: "uyari",
+    iptalMetni: "VAZGEÇ",
+    butonMetni: "EVET, SIFIRLA",
+    onayCallback: function() {
+      localStorage.removeItem(KAYIT_ANAHTARI);
+      location.reload();
+    }
+  });
 }
 
 // ===================================================================
@@ -1268,6 +1763,7 @@ function liderlikTablosunuCiz() {
   // Bizim kullanici verisini guncelle
   for (var i = 0; i < liderlikKullanicilari.length; i++) {
     if (liderlikKullanicilari[i].bizMi) {
+      liderlikKullanicilari[i].ad = kullanici_ad + " (Sen)";
       liderlikKullanicilari[i].tp = toplam_tp;
       liderlikKullanicilari[i].dil = dilVerileri[secili_dil].isim;
       liderlikKullanicilari[i].etiket = dilVerileri[secili_dil].isim + " Kursu";
@@ -1423,6 +1919,7 @@ function gunlukHedefAyarla(yeniHedef) {
   }
 
   gunlukHedefCubugunuGuncelle();
+  verileriKaydet();
   var panel = document.getElementById("gunluk-hedef-secici");
   if (panel) {
     panel.classList.add("gizli");
@@ -1453,8 +1950,36 @@ document.addEventListener("keydown", function(event) {
 // ===================================================================
 // SAYFA ILK ACILDIGINDA CALISAN KODLAR
 // ===================================================================
+function tumArayuzuSenkronizeEt() {
+  document.getElementById("stat-ates").innerText = gun_serisi;
+  document.getElementById("stat-elmas").innerText = kullanici_elmas;
+  document.getElementById("stat-can").innerText = kullanici_can;
+
+  if (sandik_acildi_mi) {
+    var sandikBtn = document.getElementById("adim-btn-sandik");
+    if (sandikBtn) {
+      sandikBtn.classList.add("tamamlandi");
+      sandikBtn.querySelector(".adim-etiket").innerText = "Alındı";
+    }
+  }
+
+  var hedefBtnler = document.querySelectorAll(".hedef-secenek-btn");
+  for (var i = 0; i < hedefBtnler.length; i++) {
+    hedefBtnler[i].classList.remove("aktif");
+    if (parseInt(hedefBtnler[i].innerText, 10) === gunluk_hedef) {
+      hedefBtnler[i].classList.add("aktif");
+    }
+  }
+
+  gunlukHedefCubugunuGuncelle();
+  gorevleriGuncelle(0);
+  profilGuncelle();
+}
+
 window.addEventListener("DOMContentLoaded", function() {
   console.log("KodLingo Web Projesi Basariyla Yuklendi! :)");
-  dilSec("python", true);
+  verileriYukle();
+  dilSec(secili_dil, true);
+  tumArayuzuSenkronizeEt();
   liderlikTablosunuCiz();
 });
