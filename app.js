@@ -841,6 +841,8 @@ function dersBaslat(dersNo) {
 
   var modal = document.getElementById("quiz-modali");
   modal.classList.remove("gizli");
+  document.documentElement.classList.add("modal-acik");
+  document.body.classList.add("modal-acik");
 
   konuAnlatiminiGoster();
 }
@@ -1263,10 +1265,12 @@ function dersiKapatOnay() {
     baslik: "Dersten Çıkmak İstiyor musun?",
     mesaj: "Şimdi çıkarsan bu dersteki ilerlemen kaydedilmeyecek ve başa döneceksin.",
     tip: "uyari",
-    iptalMetni: "ÇALIŞMAYA DEVAM ET",
+    iptalMetni: "DEVAM ET",
     butonMetni: "EVET, ÇIK",
     onayCallback: function() {
       document.getElementById("quiz-modali").classList.add("gizli");
+      document.documentElement.classList.remove("modal-acik");
+      document.body.classList.remove("modal-acik");
     }
   });
 }
@@ -1353,6 +1357,8 @@ function gorevleriGuncelle(kazanilanTp) {
 function tebrikKapat() {
   sesCal("tik");
   document.getElementById("tebrik-modali").classList.add("gizli");
+  document.documentElement.classList.remove("modal-acik");
+  document.body.classList.remove("modal-acik");
 
   if (tamamlanan_dersler.indexOf(suanki_ders_no) === -1) {
     tamamlanan_dersler.push(suanki_ders_no);
