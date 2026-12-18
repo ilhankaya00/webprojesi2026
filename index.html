@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   
   <link rel="icon" type="image/png" href="logo.png">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
@@ -86,6 +86,18 @@
           </span>
           <span class="btn-metin">PROFİL</span>
         </button>
+
+        <a class="menu-btn" href="admin.html" style="text-decoration: none;">
+          <span class="btn-ikon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            </svg>
+          </span>
+          <span class="btn-metin">YÖNETİM PANELİ</span>
+        </a>
       </nav>
 
       <!-- Alt kisimda aktif kullanici ve hesap butonu -->
@@ -945,12 +957,12 @@
       <form class="giris-form" id="giris-formu" onsubmit="girisFormuGonder(event)">
         <div class="form-grup">
           <label for="giris-kullanici-adi">Kullanıcı Adı</label>
-          <input type="text" id="giris-kullanici-adi" placeholder="ör. ahmet123" autocomplete="username" required>
+          <input type="text" id="giris-kullanici-adi" placeholder="Örnek: demo" autocomplete="username" required>
         </div>
 
         <div class="form-grup">
           <label for="giris-sifre">Şifre</label>
-          <input type="password" id="giris-sifre" placeholder="En az 4 karakter" autocomplete="current-password" required>
+          <input type="password" id="giris-sifre" placeholder="Örnek: 1234" autocomplete="current-password" required>
         </div>
 
         <div class="form-grup gizli" id="kayit-dil-grubu">
@@ -973,6 +985,6 @@
   </div>
 
   <!-- Javascript dosyamiz -->
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

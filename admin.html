@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KodLingo - Yönetim Paneli (Admin)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="admin.css?v=1">
+</head>
+<body>
+  <div class="admin-kapsayici">
+
+    <!-- SOL DIKEY NAVIGASYON MENUSU -->
+    <aside class="admin-sidebar">
+      <div class="admin-logo">
+        <img src="logo.png" alt="KodLingo" width="36" height="36">
+        <div>
+          <span class="admin-logo-yazi">kodlingo</span>
+          <span class="admin-logo-alt">Yönetim Paneli</span>
+        </div>
+      </div>
+
+      <nav class="admin-nav">
+        <button class="admin-nav-btn aktif" id="nav-dashboard" onclick="panelBolumuAc('dashboard')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+          <span>Dashboard</span>
+        </button>
+
+        <button class="admin-nav-btn" id="nav-liste" onclick="panelBolumuAc('liste')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="8" y1="6" x2="21" y2="6"></line>
+            <line x1="8" y1="12" x2="21" y2="12"></line>
+            <line x1="8" y1="18" x2="21" y2="18"></line>
+            <line x1="3" y1="6" x2="3.01" y2="6"></line>
+            <line x1="3" y1="12" x2="3.01" y2="12"></line>
+            <line x1="3" y1="18" x2="3.01" y2="18"></line>
+          </svg>
+          <span>Kayıt Listesi</span>
+        </button>
+
+        <button class="admin-nav-btn" id="nav-ekle" onclick="yeniKayitFormunuAc()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="16"></line>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+          </svg>
+          <span>Yeni Kayıt Ekle</span>
+        </button>
+      </nav>
+
+      <div class="admin-sidebar-alt">
+        <a href="index.html" class="ana-site-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>Ana Siteye Dön</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- SAG ANA ICERIK ALANI -->
+    <div class="admin-govde">
+      <header class="admin-ust-bar">
+        <div>
+          <h1 id="sayfa-basligi">Dashboard</h1>
+          <p id="sayfa-alt-basligi">Platform içeriklerini ve ders sorularını buradan yönetebilirsiniz.</p>
+        </div>
+        <a href="index.html" class="ust-site-link">Siteyi Görüntüle</a>
+      </header>
+
+      <main class="admin-icerik">
+
+        <!-- 1. DASHBOARD BOLUMU -->
+        <section class="panel-bolumu aktif" id="bolum-dashboard">
+          <div class="istatistik-grid">
+            <div class="stat-kart">
+              <div class="stat-kart-ikon mavi">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                </svg>
+              </div>
+              <div>
+                <span class="stat-kart-etiket">Toplam Kayıt (Soru)</span>
+                <strong class="stat-kart-deger" id="stat-toplam-kayit">0</strong>
+              </div>
+            </div>
+
+            <div class="stat-kart">
+              <div class="stat-kart-ikon yesil">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <div>
+                <span class="stat-kart-etiket">Aktif Dil Sayısı</span>
+                <strong class="stat-kart-deger" id="stat-dil-sayisi">6</strong>
+              </div>
+            </div>
+
+            <div class="stat-kart">
+              <div class="stat-kart-ikon turuncu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                </svg>
+              </div>
+              <div>
+                <span class="stat-kart-etiket">Kayıtlı Kullanıcı</span>
+                <strong class="stat-kart-deger" id="stat-kullanici-sayisi">0</strong>
+              </div>
+            </div>
+
+            <div class="stat-kart">
+              <div class="stat-kart-ikon mor">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2,9.27 8.91,8.26 12 2"></polygon>
+                </svg>
+              </div>
+              <div>
+                <span class="stat-kart-etiket">En Yoğun Dil</span>
+                <strong class="stat-kart-deger" id="stat-populer-dil">Python</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-karti">
+            <div class="panel-kart-baslik">
+              <h2>Son Eklenen Kayıtlar</h2>
+              <button class="kucuk-aksiyon-btn" onclick="panelBolumuAc('liste')">Tümünü Gör</button>
+            </div>
+            <div class="tablo-sarma">
+              <table class="admin-tablo">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Dil</th>
+                    <th>Kategori</th>
+                    <th>Soru</th>
+                    <th>Doğru Cevap</th>
+                  </tr>
+                </thead>
+                <tbody id="son-kayitlar-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. VERI LISTELEME (READ) BOLUMU -->
+        <section class="panel-bolumu" id="bolum-liste">
+          <div class="panel-karti">
+            <div class="panel-kart-baslik">
+              <h2>Tüm Ders Soruları (<span id="liste-toplam-sayac">0</span>)</h2>
+              <div class="liste-araclar">
+                <input type="text" id="tablo-arama-input" class="tablo-arama" placeholder="ID, dil, kategori veya soru ara..." oninput="tabloyuCiz()">
+                <button class="yesil-btn" onclick="yeniKayitFormunuAc()">+ Yeni Ekle</button>
+              </div>
+            </div>
+
+            <div class="tablo-sarma">
+              <table class="admin-tablo">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Dil</th>
+                    <th>Kategori</th>
+                    <th>Soru Metni</th>
+                    <th>Doğru Cevap</th>
+                    <th>İşlemler</th>
+                  </tr>
+                </thead>
+                <tbody id="tum-kayitlar-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. VERI EKLEME / GUNCELLEME (CREATE & UPDATE) BOLUMU -->
+        <section class="panel-bolumu" id="bolum-ekle">
+          <div class="panel-karti">
+            <div class="panel-kart-baslik">
+              <h2 id="form-baslik">Yeni Soru Kaydı Ekle</h2>
+              <button class="ikincil-btn gizli" id="form-iptal-btn" onclick="formuSifirla()">Düzenlemeyi İptal Et</button>
+            </div>
+
+            <div class="form-uyari gizli" id="form-hata-kutusu"></div>
+
+            <form id="kayit-formu" class="admin-form" onsubmit="kayitFormuGonder(event)">
+              <input type="hidden" id="duzenlenen-id" value="">
+
+              <div class="form-iki-sutun">
+                <div class="form-alan">
+                  <label for="alan-dil">Programlama Dili *</label>
+                  <select id="alan-dil" required>
+                    <option value="">Dil seçiniz...</option>
+                    <option value="python">Python</option>
+                    <option value="java">Java</option>
+                    <option value="rust">Rust</option>
+                    <option value="c_cpp">C / C++</option>
+                    <option value="flutter">Flutter (Dart)</option>
+                    <option value="html_css">HTML & CSS</option>
+                  </select>
+                </div>
+
+                <div class="form-alan">
+                  <label for="alan-kategori">Kategori / Konu *</label>
+                  <input type="text" id="alan-kategori" placeholder="Örnek: Python Döngüler" required>
+                </div>
+              </div>
+
+              <div class="form-alan">
+                <label for="alan-soru">Soru Metni *</label>
+                <input type="text" id="alan-soru" placeholder="Örnek: Python'da listeye eleman eklemek için hangi metot kullanılır?" required>
+              </div>
+
+              <div class="form-alan">
+                <label for="alan-kod">Kod Örneği *</label>
+                <textarea id="alan-kod" rows="3" placeholder="Örnek: sayilar = [1, 2, 3]&#10;sayilar.???(4)" required></textarea>
+              </div>
+
+              <div class="form-iki-sutun">
+                <div class="form-alan">
+                  <label for="alan-secenek-1">1. Seçenek *</label>
+                  <input type="text" id="alan-secenek-1" placeholder="Örnek: append()" required>
+                </div>
+                <div class="form-alan">
+                  <label for="alan-secenek-2">2. Seçenek *</label>
+                  <input type="text" id="alan-secenek-2" placeholder="Örnek: add()" required>
+                </div>
+                <div class="form-alan">
+                  <label for="alan-secenek-3">3. Seçenek *</label>
+                  <input type="text" id="alan-secenek-3" placeholder="Örnek: push()" required>
+                </div>
+                <div class="form-alan">
+                  <label for="alan-secenek-4">4. Seçenek *</label>
+                  <input type="text" id="alan-secenek-4" placeholder="Örnek: insert()" required>
+                </div>
+              </div>
+
+              <div class="form-iki-sutun">
+                <div class="form-alan">
+                  <label for="alan-dogru">Doğru Seçenek *</label>
+                  <select id="alan-dogru" required>
+                    <option value="0">1. Seçenek</option>
+                    <option value="1">2. Seçenek</option>
+                    <option value="2">3. Seçenek</option>
+                    <option value="3">4. Seçenek</option>
+                  </select>
+                </div>
+
+                <div class="form-alan">
+                  <label for="alan-aciklama">Cevap Açıklaması *</label>
+                  <input type="text" id="alan-aciklama" placeholder="Örnek: Python listelerinde sona eleman append() ile eklenir." required>
+                </div>
+              </div>
+
+              <div class="form-alt-butonlar">
+                <button type="submit" class="yesil-btn" id="form-kaydet-btn">Kaydı Ekle</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- SILME ONAY MODALI -->
+  <div class="modal-overlay gizli" id="sil-onay-modali">
+    <div class="modal-kutu">
+      <h3>Kaydı Silmek İstiyor musunuz?</h3>
+      <p id="sil-onay-mesaji">Bu kayıt kalıcı olarak silinecek ve ana siteden de kaldırılacaktır.</p>
+      <div class="modal-butonlar">
+        <button class="ikincil-btn" onclick="silmeModaliniKapat()">Vazgeç</button>
+        <button class="kirmizi-btn" id="sil-onayla-btn">Evet, Sil</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="admin.js?v=1"></script>
+</body>
+</html>

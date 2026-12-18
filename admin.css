@@ -1,0 +1,514 @@
+/* ========================================================== */
+/* KODLINGO ADMIN PANEL - STYLESHEET                          */
+/* ========================================================== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+body {
+  background-color: #f7f7f7;
+  color: #3c3c3c;
+  min-height: 100vh;
+}
+
+.gizli {
+  display: none !important;
+}
+
+.admin-kapsayici {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* SOL DIKEY NAVIGASYON */
+.admin-sidebar {
+  width: 256px;
+  background-color: #ffffff;
+  border-right: 2px solid #e5e5e5;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 16px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  flex-shrink: 0;
+}
+
+.admin-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px 24px 8px;
+  border-bottom: 2px solid #f0f0f0;
+  margin-bottom: 20px;
+}
+
+.admin-logo img {
+  border-radius: 8px;
+}
+
+.admin-logo-yazi {
+  display: block;
+  font-size: 22px;
+  font-weight: 900;
+  color: #58cc02;
+  line-height: 1.1;
+}
+
+.admin-logo-alt {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  color: #777777;
+}
+
+.admin-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-grow: 1;
+}
+
+.admin-nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 2px solid transparent;
+  background: transparent;
+  color: #777777;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s ease;
+}
+
+.admin-nav-btn:hover {
+  background-color: #f0f0f0;
+}
+
+.admin-nav-btn.aktif {
+  background-color: #ddf4ff;
+  color: #1cb0f6;
+  border-color: #84d8ff;
+}
+
+.admin-sidebar-alt {
+  padding-top: 16px;
+  border-top: 2px solid #f0f0f0;
+}
+
+.ana-site-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 2px solid #e5e5e5;
+  border-bottom: 4px solid #e5e5e5;
+  background-color: #ffffff;
+  color: #4b4b4b;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.ana-site-btn:hover {
+  background-color: #f7f7f7;
+}
+
+/* ANA ICERIK ALANI */
+.admin-govde {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.admin-ust-bar {
+  background-color: #ffffff;
+  border-bottom: 2px solid #e5e5e5;
+  padding: 18px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.admin-ust-bar h1 {
+  font-size: 22px;
+  font-weight: 900;
+  color: #3c3c3c;
+}
+
+.admin-ust-bar p {
+  font-size: 13px;
+  color: #777777;
+  font-weight: 700;
+}
+
+.ust-site-link {
+  padding: 9px 16px;
+  border-radius: 12px;
+  background-color: #ddf4ff;
+  border: 2px solid #84d8ff;
+  color: #1899d6;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.admin-icerik {
+  padding: 24px 28px 48px 28px;
+  max-width: 1140px;
+  width: 100%;
+}
+
+.panel-bolumu {
+  display: none;
+}
+
+.panel-bolumu.aktif {
+  display: block;
+}
+
+/* ISTATISTIK KARTLARI */
+.istatistik-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-kart {
+  background-color: #ffffff;
+  border: 2px solid #e5e5e5;
+  border-bottom: 4px solid #e5e5e5;
+  border-radius: 18px;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.stat-kart-ikon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.stat-kart-ikon.mavi { background-color: #ddf4ff; color: #1cb0f6; }
+.stat-kart-ikon.yesil { background-color: #d7ffb8; color: #58cc02; }
+.stat-kart-ikon.turuncu { background-color: #fff4d6; color: #ff9600; }
+.stat-kart-ikon.mor { background-color: #f3e8ff; color: #a55ee0; }
+
+.stat-kart-etiket {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  color: #777777;
+}
+
+.stat-kart-deger {
+  font-size: 24px;
+  font-weight: 900;
+  color: #3c3c3c;
+}
+
+/* KART & TABLO */
+.panel-karti {
+  background-color: #ffffff;
+  border: 2px solid #e5e5e5;
+  border-radius: 20px;
+  padding: 22px 24px;
+}
+
+.panel-kart-baslik {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.panel-kart-baslik h2 {
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.liste-araclar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tablo-arama {
+  padding: 9px 14px;
+  border: 2px solid #e5e5e5;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  background-color: #f7f7f7;
+  min-width: 240px;
+  outline: none;
+}
+
+.tablo-arama:focus {
+  border-color: #1cb0f6;
+  background-color: #ffffff;
+}
+
+.tablo-sarma {
+  overflow-x: auto;
+}
+
+.admin-tablo {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.admin-tablo th,
+.admin-tablo td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 2px solid #f0f0f0;
+  vertical-align: middle;
+}
+
+.admin-tablo th {
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: #777777;
+  background-color: #fafafa;
+}
+
+.dil-rozet {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 8px;
+  background-color: #ddf4ff;
+  color: #1899d6;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.id-rozet {
+  font-family: Consolas, Monaco, monospace;
+  font-weight: 800;
+  color: #777777;
+}
+
+.islem-butonlari {
+  display: flex;
+  gap: 8px;
+}
+
+/* BUTONLAR */
+.yesil-btn {
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: none;
+  border-bottom: 4px solid #46a302;
+  background-color: #58cc02;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.yesil-btn:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+.kucuk-aksiyon-btn,
+.duzenle-btn {
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 2px solid #84d8ff;
+  background-color: #ddf4ff;
+  color: #1899d6;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.sil-btn {
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 2px solid #ffc1c1;
+  background-color: #ffdfe0;
+  color: #ea2b2b;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.ikincil-btn {
+  padding: 9px 16px;
+  border-radius: 12px;
+  border: 2px solid #e5e5e5;
+  border-bottom: 4px solid #e5e5e5;
+  background-color: #ffffff;
+  color: #4b4b4b;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.kirmizi-btn {
+  padding: 9px 18px;
+  border-radius: 12px;
+  border: none;
+  border-bottom: 4px solid #c62828;
+  background-color: #ff4b4b;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* FORM */
+.admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-iki-sutun {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.form-alan {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-alan label {
+  font-size: 13px;
+  font-weight: 800;
+  color: #4b4b4b;
+}
+
+.form-alan input,
+.form-alan select,
+.form-alan textarea {
+  padding: 10px 14px;
+  border: 2px solid #e5e5e5;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  background-color: #f7f7f7;
+  color: #3c3c3c;
+  outline: none;
+}
+
+.form-alan input:focus,
+.form-alan select:focus,
+.form-alan textarea:focus {
+  border-color: #1cb0f6;
+  background-color: #ffffff;
+}
+
+.form-uyari {
+  background-color: #ffdfe0;
+  border: 2px solid #ffc1c1;
+  color: #ea2b2b;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+
+.form-alt-butonlar {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ONAY MODALI */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.45);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-kutu {
+  background-color: #ffffff;
+  border-radius: 20px;
+  padding: 24px 28px;
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+  border: 2px solid #e5e5e5;
+}
+
+.modal-kutu h3 {
+  font-size: 19px;
+  font-weight: 900;
+  margin-bottom: 8px;
+}
+
+.modal-kutu p {
+  font-size: 14px;
+  color: #777777;
+  margin-bottom: 20px;
+}
+
+.modal-butonlar {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+@media (max-width: 1024px) {
+  .istatistik-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-kapsayici {
+    flex-direction: column;
+  }
+  .admin-sidebar {
+    width: 100%;
+    height: auto;
+    position: static;
+    border-right: none;
+    border-bottom: 2px solid #e5e5e5;
+  }
+  .form-iki-sutun,
+  .istatistik-grid {
+    grid-template-columns: 1fr;
+  }
+}
