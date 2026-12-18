@@ -42,7 +42,14 @@ var aktif_durum_filtresi = "tumu";
 function hesaplariGetir() {
   try {
     var ham = localStorage.getItem(HESAPLAR_ANAHTARI);
-    return ham ? JSON.parse(ham) : {};
+    if (!ham) {
+      var ornekHesap = {
+        demo: varsayilanKullaniciVerisi("demo", "python", "1234")
+      };
+      localStorage.setItem(HESAPLAR_ANAHTARI, JSON.stringify(ornekHesap));
+      return ornekHesap;
+    }
+    return JSON.parse(ham);
   } catch (e) {
     return {};
   }
@@ -891,6 +898,67 @@ function dilSec(dilKodu, sessiz) {
 // ===================================================================
 // QUIZ / DERS SISTEMI
 // ===================================================================
+function adminSorulariniBirlestir(dilKodu, dersNo, temelListe) {
+  try {
+    var ham = localStorage.getItem("kodlingo_sorular_v1");
+    if (!ham) return temelListe;
+
+    var kayitliSorular = JSON.parse(ham);
+    var dilSorulari = [];
+    for (var i = 0; i < kayitliSorular.length; i++) {
+      if (kayitliSorular[i].dil === dilKodu) {
+        dilSorulari.push(kayitliSorular[i]);
+      }
+    }
+
+    // Varsayilan coktan_secmeli sorularin ID eslesmesi (Admin'den guncellenen/silinenleri yakalamak icin)
+    var varsayilanIdHaritasi = {
+      "python:1": 101,
+      "python:2": 102,
+      "java:1": 103,
+      "rust:1": 104,
+      "c_cpp:1": 105,
+      "flutter:1": 106,
+      "html_css:1": 107
+    };
+
+    var haritaId = varsayilanIdHaritasi[dilKodu + ":" + dersNo] || varsayilanIdHaritasi[dilKodu + ":1"];
+    var sonuc = [];
+
+    for (var j = 0; j < temelListe.length; j++) {
+      var soru = temelListe[j];
+      if (soru.tip === "coktan_secmeli" && haritaId && j === 0) {
+        // Admin panelinde bu kayit duruyor mu veya guncellendi mi kontrol et
+        var bulunan = null;
+        for (var k = 0; k < dilSorulari.length; k++) {
+          if (dilSorulari[k].id === haritaId) {
+            bulunan = dilSorulari[k];
+            break;
+          }
+        }
+        if (bulunan) {
+          sonuc.push(bulunan);
+        }
+      } else {
+        sonuc.push(soru);
+      }
+    }
+
+    // Admin panelinden yeni eklenen sorulari (id >= 108) derse ekle
+    if (dersNo === 1 || dilKodu !== "python") {
+      for (var m = 0; m < dilSorulari.length; m++) {
+        if (dilSorulari[m].id >= 108) {
+          sonuc.push(dilSorulari[m]);
+        }
+      }
+    }
+
+    return sonuc.length > 0 ? sonuc : temelListe;
+  } catch (e) {
+    return temelListe;
+  }
+}
+
 function dersBaslat(dersNo) {
   sesCal("tik");
   suanki_ders_no = dersNo;
@@ -909,11 +977,8 @@ function dersBaslat(dersNo) {
   }
 
   var dil = dilVerileri[secili_dil];
-  if (dil.dersler && dil.dersler[dersNo]) {
-    aktif_soru_listesi = dil.dersler[dersNo];
-  } else {
-    aktif_soru_listesi = dil.sorular;
-  }
+  var temelListe = (dil.dersler && dil.dersler[dersNo]) ? dil.dersler[dersNo] : dil.sorular;
+  aktif_soru_listesi = adminSorulariniBirlestir(secili_dil, dersNo, temelListe);
   suanki_soru_index = 0;
   secilen_secenek_index = null;
   kontrol_edildi_mi = false;
