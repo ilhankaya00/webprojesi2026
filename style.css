@@ -18,7 +18,7 @@ body {
   background-color: #f7f7f7;
   color: #4b4b4b;
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 html.modal-acik,
@@ -43,11 +43,12 @@ body.modal-acik {
   display: flex;
   flex-direction: column;
   padding: 24px 16px;
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
   height: 100vh;
-  flex-shrink: 0;
-  align-self: flex-start;
+  z-index: 60;
+  overflow-y: auto;
   box-sizing: border-box;
 }
 
@@ -141,8 +142,10 @@ body.modal-acik {
 
 .govde-alani {
   flex-grow: 1;
+  margin-left: 256px;
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 /* UST HEADER BARI */
@@ -2400,6 +2403,10 @@ body.modal-acik {
     border-right: none;
     border-bottom: 2px solid #e5e5e5;
     padding: 12px 16px;
+  }
+
+  .govde-alani {
+    margin-left: 0;
   }
 
   .nav-butonlari {

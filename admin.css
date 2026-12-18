@@ -32,10 +32,12 @@ body {
   display: flex;
   flex-direction: column;
   padding: 24px 16px;
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
   height: 100vh;
-  flex-shrink: 0;
+  z-index: 60;
+  overflow-y: auto;
 }
 
 .admin-logo {
@@ -128,6 +130,7 @@ body {
 /* ANA ICERIK ALANI */
 .admin-govde {
   flex-grow: 1;
+  margin-left: 256px;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -506,6 +509,9 @@ body {
     position: static;
     border-right: none;
     border-bottom: 2px solid #e5e5e5;
+  }
+  .admin-govde {
+    margin-left: 0;
   }
   .form-iki-sutun,
   .istatistik-grid {
