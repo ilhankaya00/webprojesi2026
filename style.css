@@ -1261,26 +1261,28 @@ body.modal-acik {
 .alt-bar-butonlar .kontrol-btn {
   margin-left: auto;
 }
-  gap: 14px;
-  margin-left: auto;
-}
 
 .atla-btn {
-  background: none;
+  background-color: #ffffff;
   border: 2px solid #e5e5e5;
   border-bottom: 4px solid #e5e5e5;
   border-radius: 14px;
-  padding: 12px 24px;
+  padding: 12px 22px;
   font-weight: 900;
-  font-size: 15px;
-  color: #afafaf;
+  font-size: 14px;
+  color: #777777;
   cursor: pointer;
   transition: all 0.1s ease;
 }
 
 .atla-btn:hover {
   background-color: #f7f7f7;
-  color: #777777;
+  color: #4b4b4b;
+}
+
+.atla-btn:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
 }
 
 .kontrol-btn {
