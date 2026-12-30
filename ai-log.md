@@ -56,5 +56,24 @@ Geliştirme sürecinde özellikle teknik olarak daha ileri seviye matematik ve t
 
 ---
 
-## 4. Sonuç
-Yapay zeka bu projede bir "kod yazdırıp bırakma" aracı olarak değil; karmaşık Web Audio sentezi, SVG path matematiği ve animasyon formülleri gibi alanlarda bir **yardımcı ve teknik danışman** olarak kullanılmıştır.
+---
+
+## 5. Final Ödevi: Site İçi Yapay Zekâ Entegrasyonu (KodLingo AI Asistan)
+
+### Kullanılan Yapay Zekâ Aracı ve API
+- **Canlı Yapay Zekâ Servisi:** Pollinations Text AI API (`https://text.pollinations.ai/` — `openai` modeli)
+- **Geliştirme Desteği:** Google Gemini / Antigravity Asistanı (arayüz entegrasyonu, asenkron `fetch` akışı ve yedek yanıt mekanizması tasarımı)
+
+### Eklenen Yapay Zekâ Özellikleri
+1. **AI ASİSTAN Sekmesi (`#sayfa-ai`):**
+   - Sol menüdeki **AI ASİSTAN** sekmesi üzerinden erişilebilen sohbet tabanlı kodlama asistanı eklendi.
+   - Kullanıcılar Python, Java, Rust, C/C++, Flutter veya HTML & CSS hakkında serbestçe soru sorabilir ya da hazır hızlı soru butonlarını (*Python Döngü Örneği*, *if / else Mantığı*, *HTML ve CSS Farkı*, *Pratik Soru Üret*) kullanabilir.
+2. **Ders / Quiz İçi "AI'ya Sor" Özelliği (`quizSoruyuAiIleAcikla`):**
+   - Öğrenciler soru çözerken üst bardaki **AI'ya Sor** butonuna tıklayarak mevcut soruyu ve kod bloğunu yapay zekâya açıklatabilir.
+   - Yapay zekâ doğrudan cevabı vermek yerine konunun mantığını sıfırdan başlayan birine uygun şekilde özetler.
+3. **Kesintisiz Çalışma (Akıllı Yedek Yanıt Motoru):**
+   - Canlı API yanıtı ağ gecikmesi veya bağlantı sorunu nedeniyle zaman aşımına uğrarsa `yerelAiYanitiOlustur()` devreye girerek sitenin canlı ortamda (GitHub Pages) her zaman çalışır kalmasını sağlar.
+
+### Yapay Zekâdan Nasıl Yararlanıldı?
+- Kullanıcının o an çalıştığı programlama dili (`secili_dil`) bağlam olarak sistem mesajına eklendi; böylece yapay zekâ öğrencinin seviyesine ve seçili diline uygun Türkçe kod örnekleri ve açıklamalar üretir.
+- Canlı yayınlanan GitHub Pages sitesinde ek bir sunucu veya gizli API anahtarı gerektirmeden istemci tarafından (`fetch`) doğrudan çalışacak şekilde entegre edildi.

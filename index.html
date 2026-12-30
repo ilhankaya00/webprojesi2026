@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   
   <link rel="icon" type="image/png" href="logo.png">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 
@@ -85,6 +85,16 @@
             </svg>
           </span>
           <span class="btn-metin">PROFİL</span>
+        </button>
+
+        <button class="menu-btn" id="btn-ai" onclick="sayfaDegistir('ai')">
+          <span class="btn-ikon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"></path>
+              <path d="M5 18l.9 2.1L8 21l-2.1.9L5 24l-.9-2.1L2 21l2.1-.9L5 18z"></path>
+            </svg>
+          </span>
+          <span class="btn-metin">AI ASİSTAN</span>
         </button>
 
         <a class="menu-btn" href="admin.html" style="text-decoration: none;">
@@ -718,6 +728,43 @@
           </div>
         </section>
 
+        <!-- ============================================== -->
+        <!-- 6. SEKME: AI KODLAMA ASISTANI                  -->
+        <!-- ============================================== -->
+        <section class="sayfa-bolumu" id="sayfa-ai">
+          <div class="sayfa-baslik-karti ai-baslik-karti">
+            <span class="kupa-buyuk">
+              <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#a55ee0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"></path>
+                <path d="M19 15l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1 1-2.5z"></path>
+              </svg>
+            </span>
+            <h2>KodLingo AI Kodlama Asistanı</h2>
+            <p>Anlamadığın kodları sor, örnek iste veya pratik soru üret. Yapay zekâ anında açıklasın!</p>
+          </div>
+
+          <div class="ai-kapsayici">
+            <div class="ai-hizli-sorular">
+              <button class="ai-chip-btn" onclick="aiHizliSor('Python\'da for döngüsü nasıl çalışır? Kısa örnekle anlat.')">Python Döngü Örneği</button>
+              <button class="ai-chip-btn" onclick="aiHizliSor('if / else mantığını sıfırdan başlayan birine anlat.')">if / else Mantığı</button>
+              <button class="ai-chip-btn" onclick="aiHizliSor('HTML ve CSS arasındaki fark nedir?')">HTML ve CSS Farkı</button>
+              <button class="ai-chip-btn" onclick="aiHizliSor('Bana başlangıç seviyesinde 1 tane kodlama sorusu sor ve cevabını gizle.')">Pratik Soru Üret</button>
+            </div>
+
+            <div class="ai-sohbet-akisi" id="ai-sohbet-akisi">
+              <div class="ai-mesaj ai-gelen">
+                <div class="ai-mesaj-etiket">KodLingo AI</div>
+                <div class="ai-mesaj-balon">Merhaba! Ben KodLingo Yapay Zekâ Asistanı. Python, Java, Rust, C/C++, Flutter veya HTML &amp; CSS ile ilgili takıldığın her şeyi sorabilirsin.</div>
+              </div>
+            </div>
+
+            <form class="ai-mesaj-formu" id="ai-mesaj-formu" onsubmit="aiMesajGonder(event)">
+              <input type="text" id="ai-mesaj-input" class="ai-input" placeholder="Kodlama hakkında bir soru sor... (ör. Python print nedir?)" required>
+              <button type="submit" class="ai-gonder-btn" id="ai-gonder-btn">GÖNDER</button>
+            </form>
+          </div>
+        </section>
+
       </main>
 
       <!-- SAG YAN PANEL (Duolingo Tarzi Mini Widget'lar) -->
@@ -795,6 +842,7 @@
 
         <!-- Konu Anlatimi / Notlar Butonu (Test sirasinda tekrar bakmak icin) -->
         <button class="konu-not-btn gizli" id="btn-konuya-don" onclick="konuAnlatiminiTekrarAc()" title="Konu Anlatımını Gör">Konu Notu</button>
+        <button class="quiz-ai-btn gizli" id="btn-ai-sor" onclick="quizSoruyuAiIleAcikla()" title="Soruyu Yapay Zekâya Açıklat">AI'ya Sor</button>
 
         <!-- Modal icindeki can sayisi SVG -->
         <div class="quiz-can-gostergesi">
@@ -857,6 +905,15 @@
             <div class="kod-dizme-havuz" id="kod-dizme-havuz">
               <!-- Karisik kod parcalari JS ile eklenir -->
             </div>
+          </div>
+
+          <!-- Quiz Icerisindeki AI Aciklama Kutusu -->
+          <div class="quiz-ai-kutusu gizli" id="quiz-ai-kutusu">
+            <div class="quiz-ai-baslik">
+              <span>KodLingo AI Açıklaması</span>
+              <button type="button" class="quiz-ai-kapat" onclick="document.getElementById('quiz-ai-kutusu').classList.add('gizli')">&times;</button>
+            </div>
+            <div class="quiz-ai-icerik" id="quiz-ai-icerik">Açıklama hazırlanıyor...</div>
           </div>
         </div>
 
@@ -985,6 +1042,6 @@
   </div>
 
   <!-- Javascript dosyamiz -->
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>

@@ -1001,6 +1001,8 @@ function konuAnlatiminiGoster() {
   document.getElementById("konu-anlatim-alani").classList.remove("gizli");
   document.getElementById("soru-kart-alani").classList.add("gizli");
   document.getElementById("btn-konuya-don").classList.add("gizli");
+  var aiSorBtn = document.getElementById("btn-ai-sor");
+  if (aiSorBtn) aiSorBtn.classList.add("gizli");
 
   document.getElementById("konu-dil-rozet").innerText = dil.isim + " • Konu Anlatımı";
   document.getElementById("konu-basligi").innerText = konu.baslik;
@@ -1052,6 +1054,10 @@ function testiBaslat() {
   document.getElementById("konu-anlatim-alani").classList.add("gizli");
   document.getElementById("soru-kart-alani").classList.remove("gizli");
   document.getElementById("btn-konuya-don").classList.remove("gizli");
+  var aiSorBtn = document.getElementById("btn-ai-sor");
+  if (aiSorBtn) aiSorBtn.classList.remove("gizli");
+  var aiKutusu = document.getElementById("quiz-ai-kutusu");
+  if (aiKutusu) aiKutusu.classList.add("gizli");
   soruyuEkranaBas();
 }
 
@@ -1063,6 +1069,10 @@ function soruyuEkranaBas() {
   document.getElementById("konu-anlatim-alani").classList.add("gizli");
   document.getElementById("soru-kart-alani").classList.remove("gizli");
   document.getElementById("btn-konuya-don").classList.remove("gizli");
+  var aiSorBtn = document.getElementById("btn-ai-sor");
+  if (aiSorBtn) aiSorBtn.classList.remove("gizli");
+  var aiKutusu = document.getElementById("quiz-ai-kutusu");
+  if (aiKutusu) aiKutusu.classList.add("gizli");
 
   var soruObj = aktif_soru_listesi[suanki_soru_index];
   var toplamSoru = aktif_soru_listesi.length;
@@ -2311,6 +2321,150 @@ function tumArayuzuSenkronizeEt() {
   gunlukHedefCubugunuGuncelle();
   gorevleriGuncelle(0);
   profilGuncelle();
+}
+
+// ===================================================================
+// KODLINGO YAPAY ZEKA ASISTANI (CANLI AI + AKILLI YEDEK MOTOR)
+// ===================================================================
+function yerelAiYanitiOlustur(soruMetni) {
+  var s = soruMetni.toLocaleLowerCase("tr-TR");
+  var aktifDil = dilVerileri[secili_dil] ? dilVerileri[secili_dil].isim : "Python";
+
+  if (s.indexOf("döngü") !== -1 || s.indexOf("for") !== -1) {
+    return "Döngüler aynı işlemi tekrar tekrar yazmadan çalıştırmamızı sağlar.\n\nÖrnek (" + aktifDil + " / Python):\nfor i in range(3):\n    print(\"Merhaba!\")\n\nBu kod ekrana 3 kez 'Merhaba!' yazar.";
+  }
+  if (s.indexOf("if") !== -1 || s.indexOf("else") !== -1 || s.indexOf("şart") !== -1) {
+    return "if / else yapısı karar vermek için kullanılır:\n- 'if' şartı doğruysa ilk blok çalışır.\n- Yanlışsa 'else' bloğu çalışır.\n\nÖrnek:\nyas = 20\nif yas >= 18:\n    print(\"Yetişkin\")\nelse:\n    print(\"Çocuk\")";
+  }
+  if (s.indexOf("html") !== -1 || s.indexOf("css") !== -1) {
+    return "HTML web sayfasının iskeletini (başlık, paragraf, buton) oluşturur. CSS ise bu iskeletin rengini, boyutunu ve yerleşimini (örneğin display: flex) güzelleştirir.";
+  }
+  if (s.indexOf("pratik soru") !== -1 || s.indexOf("soru sor") !== -1) {
+    return "İşte " + aktifDil + " için başlangıç sorusu:\n\nSoru: Ekrana yazı yazdırmak için hangi komut kullanılır?\nÖrnek: ???(\"KodLingo\")\n\n(İpucu: 'print' veya 'println!' gibi çıktı komutlarını düşün!)";
+  }
+  return "Şu an " + aktifDil + " kursundasın! Kod yazarken önce küçük adımlarla başla: değişken tanımla, ekrana yazdır ve if/döngü kalıplarını dene. Belirli bir konu (ör. döngü, if, değişken, HTML) sorarsan örnek kodla açıklayabilirim.";
+}
+
+function yapayZekayaSor(kullaniciSorusu, baglamNotu, callback) {
+  var aktifDil = dilVerileri[secili_dil] ? dilVerileri[secili_dil].isim : "Python";
+  var sistemMesaji = "Sen KodLingo kodlama öğrenme platformunun yapay zekâ asistanısın. " +
+    "Kullanıcı şu an " + aktifDil + " çalışıyor. Kısa, samimi, sıfırdan başlayanların anlayacağı şekilde Türkçe yanıt ver." +
+    (baglamNotu ? " Bağlam: " + baglamNotu : "");
+
+  var bitti = false;
+  var zamanAsimi = setTimeout(function() {
+    if (!bitti) {
+      bitti = true;
+      callback(yerelAiYanitiOlustur(kullaniciSorusu));
+    }
+  }, 9000);
+
+  fetch("https://text.pollinations.ai/", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      model: "openai",
+      messages: [
+        { role: "system", content: sistemMesaji },
+        { role: "user", content: kullaniciSorusu }
+      ]
+    })
+  })
+    .then(function(res) {
+      if (!res.ok) throw new Error("API hatasi");
+      return res.text();
+    })
+    .then(function(yanit) {
+      if (bitti) return;
+      bitti = true;
+      clearTimeout(zamanAsimi);
+      var temiz = (yanit || "").trim();
+      callback(temiz.length > 0 ? temiz : yerelAiYanitiOlustur(kullaniciSorusu));
+    })
+    .catch(function() {
+      if (bitti) return;
+      bitti = true;
+      clearTimeout(zamanAsimi);
+      callback(yerelAiYanitiOlustur(kullaniciSorusu));
+    });
+}
+
+function aiMesajBalonuEkle(gonderenTipi, etiket, metin) {
+  var akis = document.getElementById("ai-sohbet-akisi");
+  if (!akis) return null;
+
+  var kapsayici = document.createElement("div");
+  kapsayici.className = "ai-mesaj " + gonderenTipi;
+
+  var etiketEl = document.createElement("div");
+  etiketEl.className = "ai-mesaj-etiket";
+  etiketEl.innerText = etiket;
+
+  var balonEl = document.createElement("div");
+  balonEl.className = "ai-mesaj-balon";
+  balonEl.innerText = metin;
+
+  kapsayici.appendChild(etiketEl);
+  kapsayici.appendChild(balonEl);
+  akis.appendChild(kapsayici);
+  akis.scrollTop = akis.scrollHeight;
+  return balonEl;
+}
+
+function aiHizliSor(metin) {
+  var input = document.getElementById("ai-mesaj-input");
+  if (input) {
+    input.value = metin;
+  }
+  aiSoruyuGonderMetin(metin);
+}
+
+function aiMesajGonder(event) {
+  event.preventDefault();
+  var input = document.getElementById("ai-mesaj-input");
+  if (!input) return;
+  var soru = input.value.trim();
+  if (!soru) return;
+  input.value = "";
+  aiSoruyuGonderMetin(soru);
+}
+
+function aiSoruyuGonderMetin(soru) {
+  sesCal("tik");
+  var gonderBtn = document.getElementById("ai-gonder-btn");
+  if (gonderBtn) gonderBtn.disabled = true;
+
+  aiMesajBalonuEkle("ai-giden", kullanici_ad, soru);
+  var aiBalon = aiMesajBalonuEkle("ai-gelen", "KodLingo AI", "KodLingo AI düşünüyor...");
+
+  yapayZekayaSor(soru, "", function(yanit) {
+    if (aiBalon) {
+      aiBalon.innerText = yanit;
+      var akis = document.getElementById("ai-sohbet-akisi");
+      if (akis) akis.scrollTop = akis.scrollHeight;
+    }
+    if (gonderBtn) gonderBtn.disabled = false;
+  });
+}
+
+function quizSoruyuAiIleAcikla() {
+  sesCal("tik");
+  var kutu = document.getElementById("quiz-ai-kutusu");
+  var icerik = document.getElementById("quiz-ai-icerik");
+  var soruObj = aktif_soru_listesi[suanki_soru_index];
+  if (!kutu || !icerik || !soruObj) return;
+
+  kutu.classList.remove("gizli");
+  icerik.innerText = "KodLingo AI bu soruyu inceliyor...";
+
+  var soruDetay = "Soru: " + soruObj.soru + (soruObj.kod ? ("\nKod:\n" + soruObj.kod) : "");
+  yapayZekayaSor(
+    "Bu kodlama sorusunun mantığını sıfırdan başlayan birine 2-3 cümleyle açıkla (doğrudan şık harfi söylemeden yol göster):",
+    soruDetay,
+    function(yanit) {
+      icerik.innerText = yanit;
+    }
+  );
 }
 
 window.addEventListener("DOMContentLoaded", function() {

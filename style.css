@@ -2380,6 +2380,199 @@ body.modal-acik {
   background-color: #ffe0e0;
 }
 
+/* ========================================================== */
+/* KODLINGO AI ASISTAN STILLERI                               */
+/* ========================================================== */
+
+.ai-kapsayici {
+  background-color: #ffffff;
+  border: 2px solid #e5e5e5;
+  border-radius: 20px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ai-hizli-sorular {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ai-chip-btn {
+  padding: 7px 12px;
+  border-radius: 12px;
+  border: 2px solid #e5e5e5;
+  border-bottom: 3px solid #e5e5e5;
+  background-color: #f9f5ff;
+  border-color: #e9d5ff;
+  border-bottom-color: #c084fc;
+  color: #7e22ce;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.ai-chip-btn:hover {
+  background-color: #f3e8ff;
+}
+
+.ai-sohbet-akisi {
+  min-height: 300px;
+  max-height: 420px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  background-color: #f8fafc;
+  border: 2px solid #e5e5e5;
+  border-radius: 16px;
+}
+
+.ai-mesaj {
+  display: flex;
+  flex-direction: column;
+  max-width: 85%;
+  gap: 4px;
+}
+
+.ai-mesaj.ai-giden {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.ai-mesaj.ai-gelen {
+  align-self: flex-start;
+  align-items: flex-start;
+}
+
+.ai-mesaj-etiket {
+  font-size: 11px;
+  font-weight: 800;
+  color: #777777;
+  padding: 0 4px;
+}
+
+.ai-mesaj-balon {
+  padding: 11px 14px;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.55;
+  font-weight: 600;
+  white-space: pre-wrap;
+}
+
+.ai-mesaj.ai-giden .ai-mesaj-balon {
+  background-color: #1cb0f6;
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
+}
+
+.ai-mesaj.ai-gelen .ai-mesaj-balon {
+  background-color: #ffffff;
+  color: #3c3c3c;
+  border: 2px solid #e5e5e5;
+  border-bottom-left-radius: 4px;
+}
+
+.ai-mesaj-formu {
+  display: flex;
+  gap: 10px;
+}
+
+.ai-input {
+  flex-grow: 1;
+  padding: 12px 14px;
+  border: 2px solid #e5e5e5;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 700;
+  background-color: #f7f7f7;
+  color: #3c3c3c;
+  outline: none;
+}
+
+.ai-input:focus {
+  border-color: #a55ee0;
+  background-color: #ffffff;
+}
+
+.ai-gonder-btn {
+  padding: 12px 20px;
+  border-radius: 14px;
+  border: none;
+  border-bottom: 4px solid #7e22ce;
+  background-color: #a55ee0;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.ai-gonder-btn:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+.ai-gonder-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Quiz icerisindeki AI'ya Sor butonu ve kutusu */
+.quiz-ai-btn {
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 2px solid #d8b4fe;
+  background-color: #f3e8ff;
+  color: #7e22ce;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.quiz-ai-btn:hover {
+  background-color: #e9d5ff;
+}
+
+.quiz-ai-kutusu {
+  margin-top: 16px;
+  background-color: #faf5ff;
+  border: 2px solid #d8b4fe;
+  border-radius: 16px;
+  padding: 14px 16px;
+}
+
+.quiz-ai-baslik {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 900;
+  color: #7e22ce;
+  margin-bottom: 8px;
+}
+
+.quiz-ai-kapat {
+  background: none;
+  border: none;
+  font-size: 18px;
+  font-weight: 900;
+  color: #7e22ce;
+  cursor: pointer;
+}
+
+.quiz-ai-icerik {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #3c3c3c;
+  white-space: pre-wrap;
+}
+
 @media (max-width: 1024px) {
   .sayfa-icerik-sarma {
     padding: 20px 16px 60px 16px;
