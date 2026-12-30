@@ -525,16 +525,68 @@ body {
   .admin-kapsayici {
     flex-direction: column;
   }
+
   .admin-sidebar {
     width: 100%;
-    height: auto;
-    position: static;
+    height: 70px;
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 90;
     border-right: none;
-    border-bottom: 2px solid #e5e5e5;
+    border-bottom: none;
+    border-top: 2px solid #e5e5e5;
+    padding: 6px 12px;
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
   }
+
+  .admin-logo,
+  .admin-sidebar-alt {
+    display: none;
+  }
+
+  .admin-nav {
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    gap: 10px;
+    height: 100%;
+  }
+
+  .admin-nav-btn {
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 7px 10px;
+    font-size: 11px;
+    text-align: center;
+    white-space: nowrap;
+  }
+
   .admin-govde {
     margin-left: 0;
   }
+
+  .admin-ust-bar {
+    padding: 14px 16px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .admin-icerik {
+    padding: 18px 16px 94px 16px;
+  }
+
+  .tablo-arama {
+    min-width: 0;
+    width: 100%;
+  }
+
   .form-iki-sutun,
   .istatistik-grid {
     grid-template-columns: 1fr;
