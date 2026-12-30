@@ -56,8 +56,6 @@ Geliştirme sürecinde özellikle teknik olarak daha ileri seviye matematik ve t
 
 ---
 
----
-
 ## 5. Final Ödevi: Site İçi Yapay Zekâ Entegrasyonu (KodLingo AI Asistan)
 
 ### Kullanılan Yapay Zekâ Aracı ve API
@@ -65,9 +63,9 @@ Geliştirme sürecinde özellikle teknik olarak daha ileri seviye matematik ve t
 - **Geliştirme Desteği:** Google Gemini / Antigravity Asistanı (arayüz entegrasyonu, asenkron `fetch` akışı ve yedek yanıt mekanizması tasarımı)
 
 ### Eklenen Yapay Zekâ Özellikleri
-1. **AI ASİSTAN Sekmesi (`#sayfa-ai`):**
-   - Sol menüdeki **AI ASİSTAN** sekmesi üzerinden erişilebilen sohbet tabanlı kodlama asistanı eklendi.
-   - Kullanıcılar Python, Java, Rust, C/C++, Flutter veya HTML & CSS hakkında serbestçe soru sorabilir ya da hazır hızlı soru butonlarını (*Python Döngü Örneği*, *if / else Mantığı*, *HTML ve CSS Farkı*, *Pratik Soru Üret*) kullanabilir.
+1. **Yüzen Daire AI Asistan (`#ai-fab-btn` & `#ai-float-pencere`):**
+   - Ekranın sağ alt köşesinde her sekmeden tek tıkla erişilebilen yüzen daire AI butonu ve açılır sohbet penceresi eklendi.
+   - Kullanıcılar Python, Java, Rust, C/C++, Flutter veya HTML & CSS hakkında serbestçe soru sorabilir ya da hazır hızlı soru butonlarını (*Döngü Örneği*, *if / else*, *HTML & CSS*, *Pratik Soru*) kullanabilir.
 2. **Ders / Quiz İçi "AI'ya Sor" Özelliği (`quizSoruyuAiIleAcikla`):**
    - Öğrenciler soru çözerken üst bardaki **AI'ya Sor** butonuna tıklayarak mevcut soruyu ve kod bloğunu yapay zekâya açıklatabilir.
    - Yapay zekâ doğrudan cevabı vermek yerine konunun mantığını sıfırdan başlayan birine uygun şekilde özetler.
