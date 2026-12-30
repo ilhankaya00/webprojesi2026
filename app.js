@@ -198,12 +198,12 @@ var modal_onay_callback = null;
 // DILLERIN SVG LOGOLARI
 // ===================================================================
 var dilSvgLogolari = {
-  python: '<svg width="22" height="22" viewBox="0 0 24 24"><path fill="#3776AB" d="M11.9 2c-3.1 0-2.9 1.3-2.9 1.3l.03 1.4h3v.4H6.2S4 4.8 4 8c0 3.1 1.9 3 1.9 3h1.1V9.5s-.06-1.3 1.3-1.3h5.2s1.25.02 1.25-1.2V4.4S15.3 2 11.9 2zm-1.8 1.1a.7.7 0 1 1 0 1.4.7.7 0 0 1 0-1.4z"/><path fill="#FFD43B" d="M12.1 22c3.1 0 2.9-1.3 2.9-1.3l-.03-1.4h-3v-.4h5.8s2.2.3 2.2-2.9c0-3.1-1.9-3-1.9-3h-1.1v1.5s.06 1.3-1.3 1.3H10.5s-1.25-.02-1.25 1.2v2.6s-.5 2.4 2.85 2.4zm1.8-1.1a.7.7 0 1 1 0-1.4.7.7 0 0 1 0 1.4z"/></svg>',
-  java: '<svg width="22" height="22" viewBox="0 0 24 24" fill="#E76F00"><path d="M4 19h14a2 2 0 0 0 2-2v-1h-2v1H4v-7h14V9H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2zm16-7v2h1a1 1 0 0 0 1-1v0a1 1 0 0 0-1-1h-1zM8 3c0 2-2 3-2 5h2c0-1.5 2-2.5 2-5H8zm5 0c0 2-2 3-2 5h2c0-1.5 2-2.5 2-5h-2z"/></svg>',
-  rust: '<svg width="22" height="22" viewBox="0 0 24 24" fill="#CE422B"><circle cx="12" cy="12" r="9" stroke="#CE422B" stroke-width="2" fill="none"/><path d="M8 8h5a3 3 0 0 1 0 6H8zm2 2v2h3a1 1 0 0 0 0-2zm3 4l3 4h-2.5l-2.5-4z"/></svg>',
-  c_cpp: '<svg width="22" height="22" viewBox="0 0 24 24" fill="#00599C"><path d="M12 2L2 7v10l10 5 10-5V7L12 2zm-2 13a4 4 0 0 1-4-4 4 4 0 0 1 4-4c1.6 0 3 1 3.6 2.3l-1.8.9A2 2 0 0 0 10 9a2 2 0 0 0-2 2 2 2 0 0 0 2 2 2 2 0 0 0 1.8-1.2l1.8.9A4 4 0 0 1 10 15zm8-3h-1.5v1.5h-1V12H14v-1h1.5V9.5h1V11h1.5v1z"/></svg>',
-  flutter: '<svg width="22" height="22" viewBox="0 0 24 24" fill="#02569B"><polygon points="13.5,2 3.5,12 6.5,15 19.5,2"/><polygon points="13.5,13.5 8,19 11,22 16.5,16.5"/><polygon points="16.5,10.5 11,16 14,19 22.5,10.5" fill="#0175C2"/></svg>',
-  html_css: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E44D26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline><line x1="10" y1="21" x2="14" y2="3" stroke="#264DE4"></line></svg>'
+  python: '<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python" width="22" height="22" class="dil-logo-img">',
+  java: '<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="Java" width="22" height="22" class="dil-logo-img">',
+  rust: '<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/rust/rust-original.svg" alt="Rust" width="22" height="22" class="dil-logo-img">',
+  c_cpp: '<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg" alt="C / C++" width="22" height="22" class="dil-logo-img">',
+  flutter: '<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flutter/flutter-original.svg" alt="Flutter" width="22" height="22" class="dil-logo-img">',
+  html_css: '<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="HTML & CSS" width="22" height="22" class="dil-logo-img">'
 };
 
 // ===================================================================

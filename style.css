@@ -2573,6 +2573,11 @@ body.modal-acik {
   white-space: pre-wrap;
 }
 
+.dil-logo-img {
+  display: block;
+  object-fit: contain;
+}
+
 @media (max-width: 1024px) {
   .sayfa-icerik-sarma {
     padding: 20px 16px 60px 16px;
@@ -2595,7 +2600,11 @@ body.modal-acik {
     position: static;
     border-right: none;
     border-bottom: 2px solid #e5e5e5;
-    padding: 12px 16px;
+    padding: 12px 14px;
+  }
+
+  .logo-alani {
+    padding: 0 4px 12px 4px;
   }
 
   .govde-alani {
@@ -2606,6 +2615,7 @@ body.modal-acik {
     flex-direction: row;
     overflow-x: auto;
     padding-bottom: 4px;
+    gap: 6px;
   }
 
   .menu-btn {
@@ -2614,7 +2624,113 @@ body.modal-acik {
     white-space: nowrap;
   }
 
+  .sol-menu-alt {
+    display: none;
+  }
+
+  .ust-bar {
+    padding: 0 14px;
+    height: 62px;
+  }
+
+  .dil-aktif-btn {
+    padding: 6px 10px;
+    gap: 6px;
+  }
+
+  .istatistik-bar {
+    gap: 10px;
+  }
+
+  .stat-oge {
+    font-size: 14px;
+    gap: 4px;
+  }
+
+  .bolum-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px;
+  }
+
+  .banner-baslik {
+    font-size: 20px;
+  }
+
+  .sayfa-icerik-sarma {
+    padding: 16px 12px 48px 12px;
+  }
+
+  .adim-sol,
+  .adim-sol-orta,
+  .adim-sag {
+    transform: none;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .sonuc-karti,
+  .gorev-karti,
+  .magaza-karti {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .satin-al-btn,
+  .sonuc-git-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .profil-istatistikler {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
   .secenekler-grid {
     grid-template-columns: 1fr;
+  }
+
+  .quiz-ust-bar {
+    padding: 14px 16px;
+    gap: 10px;
+  }
+
+  .quiz-alt-bar {
+    padding: 14px 16px;
+  }
+
+  .alt-bar-ic {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .alt-bar-butonlar {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .alt-bar-butonlar .kontrol-btn {
+    flex-grow: 1;
+    margin-left: 0;
+  }
+
+  .konu-anlatim-kutusu {
+    padding: 18px 16px;
+  }
+
+  .giris-modal-kutu,
+  .site-modal-kutu,
+  .tebrik-kutu {
+    max-width: 94vw;
+    padding: 22px 18px;
+  }
+
+  .ai-mesaj {
+    max-width: 95%;
+  }
+
+  .ai-gonder-btn {
+    padding: 12px 14px;
   }
 }
