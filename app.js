@@ -824,6 +824,9 @@ function sayfaDegistir(sayfaAdi, sessiz) {
   }
   if (hedefButon) {
     hedefButon.classList.add("aktif");
+  } else if (sayfaAdi === "gorevler" || sayfaAdi === "magaza") {
+    var profilBtn = document.getElementById("btn-profil");
+    if (profilBtn) profilBtn.classList.add("aktif");
   }
 
   if (sayfaAdi === "profil") {
@@ -2415,6 +2418,17 @@ function aiMesajBalonuEkle(gonderenTipi, etiket, metin) {
   akis.appendChild(kapsayici);
   akis.scrollTop = akis.scrollHeight;
   return balonEl;
+}
+
+function aiPenceresiniAcKapat() {
+  sesCal("tik");
+  var pencere = document.getElementById("ai-float-pencere");
+  if (!pencere) return;
+  pencere.classList.toggle("gizli");
+  if (!pencere.classList.contains("gizli")) {
+    var input = document.getElementById("ai-mesaj-input");
+    if (input) input.focus();
+  }
 }
 
 function aiHizliSor(metin) {

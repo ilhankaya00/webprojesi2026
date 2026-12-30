@@ -2650,11 +2650,11 @@ body.modal-acik {
 
   .nav-butonlari {
     display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: center;
     overflow: hidden;
     padding: 0;
-    gap: 2px;
+    gap: 8px;
     height: 100%;
     width: 100%;
   }
@@ -2663,12 +2663,12 @@ body.modal-acik {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 3px;
-    padding: 6px 2px;
-    font-size: 9.5px;
+    gap: 4px;
+    padding: 6px 8px;
+    font-size: 11px;
     min-width: 0;
     width: 100%;
-    border-radius: 10px;
+    border-radius: 12px;
     white-space: nowrap;
   }
 
@@ -2792,5 +2792,252 @@ body.modal-acik {
 
   .ai-gonder-btn {
     padding: 12px 14px;
+  }
+
+  .ai-fab-btn {
+    bottom: 82px;
+    right: 16px;
+    width: 56px;
+    height: 56px;
+  }
+
+  .ai-float-pencere {
+    bottom: 146px;
+    right: 12px;
+    width: calc(100vw - 24px);
+    max-height: calc(100vh - 170px);
+  }
+}
+
+/* ========================================================== */
+/* FLEETTRACK TARZI GRUPLU PROFIL MENUSU                      */
+/* ========================================================== */
+
+.profile-don-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 2px solid #e5e5e5;
+  border-bottom: 4px solid #e5e5e5;
+  background-color: #ffffff;
+  color: #4b4b4b;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.profile-don-btn:hover {
+  background-color: #f7f7f7;
+}
+
+.grouped-menu-card {
+  margin-top: 16px;
+  background-color: #ffffff;
+  border: 2px solid #e5e5e5;
+  border-radius: 20px;
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+}
+
+.grouped-menu-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 10px;
+  border-radius: 14px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  transition: background-color 0.14s ease;
+}
+
+.grouped-menu-row:hover {
+  background-color: rgba(11, 34, 73, 0.04);
+}
+
+.grouped-menu-row + .grouped-menu-row {
+  border-top: 1px solid #f2f2f2;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.grouped-row-sol {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.grouped-icon-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.grouped-icon-circle.mavi { background-color: #ddf4ff; color: #1cb0f6; }
+.grouped-icon-circle.yesil { background-color: #d7ffb8; color: #58cc02; }
+.grouped-icon-circle.mor { background-color: #f3e8ff; color: #a55ee0; }
+.grouped-icon-circle.turuncu { background-color: #fff4d6; color: #ff9600; }
+.grouped-icon-circle.kirmizi { background-color: #ffdfe0; color: #ea2b2b; }
+
+.grouped-row-baslik {
+  display: block;
+  font-size: 14px;
+  font-weight: 800;
+  color: #3c3c3c;
+}
+
+.grouped-row-baslik.kirmizi-yazi {
+  color: #ea2b2b;
+}
+
+.grouped-row-alt {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #777777;
+}
+
+/* ========================================================== */
+/* YUZEN DAIRE AI ASISTAN BUTONU VE PENCERESI                 */
+/* ========================================================== */
+
+.ai-fab-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, #a55ee0 0%, #7e22ce 100%);
+  box-shadow: 0 8px 24px rgba(126, 34, 206, 0.35);
+  color: #ffffff;
+  cursor: pointer;
+  z-index: 95;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ai-fab-btn:hover {
+  transform: scale(1.06);
+  box-shadow: 0 10px 28px rgba(126, 34, 206, 0.45);
+}
+
+.ai-fab-btn:active {
+  transform: scale(0.96);
+}
+
+.ai-float-pencere {
+  position: fixed;
+  bottom: 96px;
+  right: 24px;
+  width: 380px;
+  max-width: calc(100vw - 32px);
+  max-height: 540px;
+  background-color: #ffffff;
+  border: 2px solid #e5e5e5;
+  border-radius: 22px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.16);
+  z-index: 96;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.ai-float-baslik {
+  background: linear-gradient(135deg, #a55ee0 0%, #7e22ce 100%);
+  color: #ffffff;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ai-float-baslik-sol {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ai-float-rozet {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 13px;
+}
+
+.ai-float-baslik-sol strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.ai-float-baslik-sol span {
+  display: block;
+  font-size: 11px;
+  opacity: 0.9;
+}
+
+.ai-float-kapat {
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.ai-float-chipler {
+  padding: 10px 12px 6px 12px;
+  background-color: #faf5ff;
+  border-bottom: 1px solid #f3e8ff;
+}
+
+.ai-float-akis {
+  min-height: 220px;
+  max-height: 280px;
+  border: none;
+  border-radius: 0;
+  background-color: #f8fafc;
+}
+
+.ai-float-form {
+  padding: 10px 12px;
+  border-top: 2px solid #f0f0f0;
+  background-color: #ffffff;
+}
+
+@media (max-width: 768px) {
+  .ai-fab-btn {
+    bottom: 82px;
+    right: 16px;
+    width: 56px;
+    height: 56px;
+  }
+
+  .ai-float-pencere {
+    bottom: 146px;
+    right: 12px;
+    width: calc(100vw - 24px);
+    max-height: calc(100vh - 170px);
   }
 }
