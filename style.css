@@ -216,7 +216,21 @@ body.sidebar-surukleniyor .sidebar-boyut-tutamac::after {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  font-size: 22px;
+  line-height: 1;
   transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.menu-btn .ikon-fill {
+  display: none;
+}
+
+.menu-btn.aktif .ikon-line {
+  display: none;
+}
+
+.menu-btn.aktif .ikon-fill {
+  display: inline-block;
 }
 
 .menu-btn:hover .btn-ikon {
@@ -2822,6 +2836,7 @@ body.sidebar-surukleniyor .sidebar-boyut-tutamac::after {
   .menu-btn .btn-ikon {
     width: 24px;
     height: 24px;
+    font-size: 22px;
   }
 
   .menu-btn.aktif .btn-ikon {

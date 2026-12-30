@@ -11,7 +11,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   
   <link rel="icon" type="image/png" href="logo.png">
-  <link rel="stylesheet" href="style.css?v=16">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=17">
 </head>
 <body>
 
@@ -29,38 +30,28 @@
         <span class="logo-yazi">kodlingo</span>
       </div>
 
-      <!-- Menü linkleri - Tum ikonlar SVG vektor yapildi -->
+      <!-- Menü linkleri - Resmi RemixIcon paketi (pasif: line, aktif: fill) -->
       <nav class="nav-butonlari">
         <button class="menu-btn aktif" id="btn-ogren" onclick="sayfaDegistir('ogren')">
           <span class="btn-ikon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-            </svg>
+            <i class="ri-book-open-line ikon-line"></i>
+            <i class="ri-book-open-fill ikon-fill"></i>
           </span>
           <span class="btn-metin">ÖĞREN</span>
         </button>
 
         <button class="menu-btn" id="btn-liderlik" onclick="sayfaDegistir('liderlik')">
           <span class="btn-ikon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
-              <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
-              <path d="M4 22h16"></path>
-              <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
-              <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
-              <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
-            </svg>
+            <i class="ri-trophy-line ikon-line"></i>
+            <i class="ri-trophy-fill ikon-fill"></i>
           </span>
           <span class="btn-metin">SIRALAMA</span>
         </button>
 
         <button class="menu-btn" id="btn-profil" onclick="sayfaDegistir('profil')">
           <span class="btn-ikon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-              <circle cx="12" cy="7" r="4"></circle>
-            </svg>
+            <i class="ri-user-3-line ikon-line"></i>
+            <i class="ri-user-3-fill ikon-fill"></i>
           </span>
           <span class="btn-metin">PROFİL</span>
         </button>
@@ -161,38 +152,20 @@
           </div>
         </div>
 
-        <!-- Sag gostergeler (Ates, Elmas, Can SVG) -->
+        <!-- Sag gostergeler (Ates, Elmas, Can - RemixIcon) -->
         <div class="istatistik-bar">
           <div class="stat-oge ates-oge" title="Günlük Çalışma Serin">
-            <span class="stat-ikon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                <path d="M12.5 2C12.5 2 18 6.8 18 12.2C18 16.3 15.2 20 12 20C8.8 20 6 16.3 6 12.2C6 9.4 7.5 6.8 9 5.2C9 7.2 10.2 8.2 10.2 8.2C10.2 5.4 12.5 2 12.5 2Z" fill="#FF9600"/>
-                <path d="M12 19C10.1 19 8.8 17.4 8.8 15.3C8.8 13.7 10.1 12.1 11.7 10.9C13.3 12.1 14.6 13.7 14.6 15.3C14.6 17.4 13.5 19 12 19Z" fill="#FFC800"/>
-              </svg>
-            </span>
+            <span class="stat-ikon"><i class="ri-fire-fill" style="color: #ff9600; font-size: 22px;"></i></span>
             <span class="stat-deger" id="stat-ates">3</span>
           </div>
 
           <div class="stat-oge elmas-oge" title="Kod Taşı / Elmasların">
-            <span class="stat-ikon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                <polygon points="6,3 18,3 22,9 12,21 2,9" fill="#1CB0F6"/>
-                <polygon points="6,3 18,3 15,9 9,9" fill="#67D4FF"/>
-                <polygon points="2,9 9,9 12,21" fill="#1899D6"/>
-                <polygon points="22,9 15,9 12,21" fill="#1484BD"/>
-                <polygon points="9,9 15,9 12,21" fill="#38BDF8"/>
-              </svg>
-            </span>
+            <span class="stat-ikon"><i class="ri-vip-diamond-fill" style="color: #1cb0f6; font-size: 22px;"></i></span>
             <span class="stat-deger" id="stat-elmas">150</span>
           </div>
 
           <div class="stat-oge can-oge" title="Kalan Canın">
-            <span class="stat-ikon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#FF4B4B"/>
-                <path d="M6.5 6.5C5.6 7.1 5 8.1 5 9.2" stroke="#FF9B9B" stroke-width="1.8" stroke-linecap="round"/>
-              </svg>
-            </span>
+            <span class="stat-ikon"><i class="ri-heart-3-fill" style="color: #ff4b4b; font-size: 22px;"></i></span>
             <span class="stat-deger" id="stat-can">5</span>
           </div>
         </div>
@@ -1042,10 +1015,7 @@
   <!-- YUZEN DAIRE AI ASISTAN BUTONU VE PENCERESI               -->
   <!-- ======================================================== -->
   <button class="ai-fab-btn" id="ai-fab-btn" onclick="aiPenceresiniAcKapat()" title="KodLingo AI Asistan">
-    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"></path>
-      <path d="M5 17l.9 2.1L8 20l-2.1.9L5 23l-.9-2.1L2 20l2.1-.9L5 17z"></path>
-    </svg>
+    <i class="ri-sparkling-2-fill" style="font-size: 26px;"></i>
   </button>
 
   <div class="ai-float-pencere gizli" id="ai-float-pencere">
@@ -1081,6 +1051,6 @@
   </div>
 
   <!-- Javascript dosyamiz -->
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>

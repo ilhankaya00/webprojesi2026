@@ -207,9 +207,26 @@ var dilSvgLogolari = {
 };
 
 // ===================================================================
-// YENI SES MOTORU (Web Audio API - Duolingo Tarzi Yumusak Akorlar)
-// Kulak tirmalayan bipler yerine temiz muzik akorlari caliyor
+// YENI SES MOTORU (Gercek Ses Efektleri + Web Audio Yedek Motor)
 // ===================================================================
+var sesDosyalari = {
+  dogru: "https://assets.mixkit.co/active_storage/sfx/2000/2000-preview.mp3",
+  yanlis: "https://assets.mixkit.co/active_storage/sfx/2955/2955-preview.mp3",
+  tik: "https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3",
+  odul: "https://assets.mixkit.co/active_storage/sfx/2019/2019-preview.mp3",
+  kutlama: "https://assets.mixkit.co/active_storage/sfx/2018/2018-preview.mp3"
+};
+
+var onbellegiSesler = {};
+for (var sesKey in sesDosyalari) {
+  if (sesDosyalari.hasOwnProperty(sesKey)) {
+    var audioObj = new Audio(sesDosyalari[sesKey]);
+    audioObj.preload = "auto";
+    audioObj.volume = sesKey === "tik" ? 0.25 : 0.45;
+    onbellegiSesler[sesKey] = audioObj;
+  }
+}
+
 var audioCtx = null;
 
 function sesMotorunuHazirla() {
@@ -243,6 +260,24 @@ function notaCal(frekans, baslangic, sure, tip, maxGain) {
 }
 
 function sesCal(tur) {
+  try {
+    var hazirSes = onbellegiSesler[tur];
+    if (hazirSes) {
+      var klon = hazirSes.cloneNode();
+      klon.volume = hazirSes.volume;
+      var playPromise = klon.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(function() {
+          yedekSentezSesCal(tur);
+        });
+      }
+      return;
+    }
+  } catch (e) {}
+  yedekSentezSesCal(tur);
+}
+
+function yedekSentezSesCal(tur) {
   try {
     var ctx = sesMotorunuHazirla();
     var now = ctx.currentTime;
@@ -1546,9 +1581,9 @@ function yolHaritasiniGuncelle() {
     5: "Final Sınavı"
   };
 
-  var yildizSvg = '<span class="adim-yildiz"><svg width="28" height="28" viewBox="0 0 24 24" fill="#ffffff"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg></span>';
-  var aktifIkonSvg = '<span class="adim-ikon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line><polyline points="7 8 10 10 7 12"></polyline><line x1="12" y1="12" x2="15" y2="12"></line></svg></span>';
-  var kilitIkonSvg = '<span class="adim-ikon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a0a0a0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></span>';
+  var yildizSvg = '<span class="adim-yildiz"><i class="ri-star-fill" style="font-size: 28px; color: #ffffff;"></i></span>';
+  var aktifIkonSvg = '<span class="adim-ikon"><i class="ri-terminal-box-fill" style="font-size: 28px; color: #ffffff;"></i></span>';
+  var kilitIkonSvg = '<span class="adim-ikon"><i class="ri-lock-fill" style="font-size: 24px; color: #a0a0a0;"></i></span>';
 
   for (var no = 1; no <= 5; no++) {
     var btn = document.getElementById("adim-btn-" + no);
