@@ -2487,8 +2487,64 @@ function quizSoruyuAiIleAcikla() {
   );
 }
 
+function sidebarBoyutlandirmayiKur() {
+  var tutamac = document.getElementById("sidebar-tutamac");
+  var sidebar = document.querySelector(".sol-menu");
+  if (!tutamac || !sidebar) return;
+
+  function genislikUygula(genislik) {
+    document.documentElement.style.setProperty("--sidebar-genislik", genislik + "px");
+    if (genislik < 145) {
+      sidebar.classList.add("dar");
+    } else {
+      sidebar.classList.remove("dar");
+    }
+  }
+
+  var kayitli = parseInt(localStorage.getItem("kodlingo_sidebar_genislik"), 10);
+  if (kayitli && kayitli >= 84 && kayitli <= 360) {
+    genislikUygula(kayitli);
+  }
+
+  var surukleniyor = false;
+
+  tutamac.addEventListener("mousedown", function(e) {
+    e.preventDefault();
+    surukleniyor = true;
+    document.body.classList.add("sidebar-surukleniyor");
+  });
+
+  document.addEventListener("mousemove", function(e) {
+    if (!surukleniyor) return;
+    var yeni = e.clientX;
+    if (yeni < 145) {
+      genislikUygula(84);
+    } else {
+      if (yeni < 190) yeni = 190;
+      if (yeni > 360) yeni = 360;
+      genislikUygula(yeni);
+    }
+  });
+
+  document.addEventListener("mouseup", function() {
+    if (!surukleniyor) return;
+    surukleniyor = false;
+    document.body.classList.remove("sidebar-surukleniyor");
+    var mevcut = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--sidebar-genislik"), 10);
+    if (mevcut) {
+      localStorage.setItem("kodlingo_sidebar_genislik", mevcut);
+    }
+  });
+
+  tutamac.addEventListener("dblclick", function() {
+    genislikUygula(256);
+    localStorage.setItem("kodlingo_sidebar_genislik", 256);
+  });
+}
+
 window.addEventListener("DOMContentLoaded", function() {
   console.log("KodLingo Web Projesi Basariyla Yuklendi! :)");
+  sidebarBoyutlandirmayiKur();
   var oturumVar = verileriYukle();
   dilSec(secili_dil, true);
   tumArayuzuSenkronizeEt();
