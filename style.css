@@ -2624,7 +2624,7 @@ body.modal-acik {
 
   .sol-menu {
     width: 100%;
-    height: 66px;
+    height: 72px;
     position: fixed;
     top: auto;
     bottom: 0;
@@ -2634,7 +2634,7 @@ body.modal-acik {
     border-right: none;
     border-bottom: none;
     border-top: 2px solid #e5e5e5;
-    padding: 4px 6px;
+    padding: 6px 8px;
     background-color: #ffffff;
     box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.05);
     overflow: hidden;
@@ -2650,11 +2650,11 @@ body.modal-acik {
 
   .nav-butonlari {
     flex-direction: row;
-    justify-content: space-around;
+    justify-content: flex-start;
     align-items: center;
     overflow-x: auto;
-    padding-bottom: 0;
-    gap: 4px;
+    padding: 0 8px;
+    gap: 10px;
     height: 100%;
     scrollbar-width: none;
   }
@@ -2667,10 +2667,10 @@ body.modal-acik {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 2px;
-    padding: 6px 8px;
-    font-size: 10px;
-    min-width: 54px;
+    gap: 4px;
+    padding: 7px 12px;
+    font-size: 11px;
+    min-width: 70px;
     border-radius: 12px;
     white-space: nowrap;
     flex-shrink: 0;
@@ -2716,7 +2716,7 @@ body.modal-acik {
   }
 
   .sayfa-icerik-sarma {
-    padding: 16px 12px 88px 12px;
+    padding: 18px 16px 96px 16px;
   }
 
   .adim-sol,
