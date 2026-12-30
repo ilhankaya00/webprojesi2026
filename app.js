@@ -2326,18 +2326,24 @@ function tumArayuzuSenkronizeEt() {
 // ===================================================================
 // KODLINGO YAPAY ZEKA ASISTANI (CANLI AI + AKILLI YEDEK MOTOR)
 // ===================================================================
-function yerelAiYanitiOlustur(soruMetni) {
-  var s = soruMetni.toLocaleLowerCase("tr-TR");
+function yerelAiYanitiOlustur(soruMetni, baglamNotu) {
+  var s = (soruMetni + " " + (baglamNotu || "")).toLocaleLowerCase("tr-TR");
   var aktifDil = dilVerileri[secili_dil] ? dilVerileri[secili_dil].isim : "Python";
 
-  if (s.indexOf("döngü") !== -1 || s.indexOf("for") !== -1) {
+  if (s.indexOf("print") !== -1 || s.indexOf("yazı bastır") !== -1 || s.indexOf("ekrana") !== -1) {
+    return "Ekrana çıktı vermek için çıktı komutunu kullanmalısın. Python'da bu iş için print(\"Metin\") fonksiyonu kullanılır; yazdırılacak metinler tırnak içine alınır.";
+  }
+  if (s.indexOf("değişken") !== -1 || s.indexOf("toplan") !== -1 || s.indexOf("true") !== -1 || s.indexOf("false") !== -1) {
+    return "Değişkenler verileri saklayan kutular gibidir:\n- Sayılar doğrudan toplanabilir (ör. 10 + 5 = 15).\n- True / False değerleri mantıksal (bool) veri tipidir ve Python'da baş harfi büyük yazılır.";
+  }
+  if (s.indexOf("döngü") !== -1 || s.indexOf("for") !== -1 || s.indexOf("range") !== -1) {
     return "Döngüler aynı işlemi tekrar tekrar yazmadan çalıştırmamızı sağlar.\n\nÖrnek (" + aktifDil + " / Python):\nfor i in range(3):\n    print(\"Merhaba!\")\n\nBu kod ekrana 3 kez 'Merhaba!' yazar.";
   }
-  if (s.indexOf("if") !== -1 || s.indexOf("else") !== -1 || s.indexOf("şart") !== -1) {
+  if (s.indexOf("if") !== -1 || s.indexOf("else") !== -1 || s.indexOf("şart") !== -1 || s.indexOf("koşul") !== -1) {
     return "if / else yapısı karar vermek için kullanılır:\n- 'if' şartı doğruysa ilk blok çalışır.\n- Yanlışsa 'else' bloğu çalışır.\n\nÖrnek:\nyas = 20\nif yas >= 18:\n    print(\"Yetişkin\")\nelse:\n    print(\"Çocuk\")";
   }
-  if (s.indexOf("html") !== -1 || s.indexOf("css") !== -1) {
-    return "HTML web sayfasının iskeletini (başlık, paragraf, buton) oluşturur. CSS ise bu iskeletin rengini, boyutunu ve yerleşimini (örneğin display: flex) güzelleştirir.";
+  if (s.indexOf("html") !== -1 || s.indexOf("css") !== -1 || s.indexOf("<h1>") !== -1 || s.indexOf("flex") !== -1) {
+    return "HTML web sayfasının iskeletini (örneğin en büyük başlık için <h1> etiketini) oluşturur. CSS ise bu iskeletin rengini ve yerleşimini (örneğin esnek kutu için display: flex) düzenler.";
   }
   if (s.indexOf("pratik soru") !== -1 || s.indexOf("soru sor") !== -1) {
     return "İşte " + aktifDil + " için başlangıç sorusu:\n\nSoru: Ekrana yazı yazdırmak için hangi komut kullanılır?\nÖrnek: ???(\"KodLingo\")\n\n(İpucu: 'print' veya 'println!' gibi çıktı komutlarını düşün!)";
@@ -2355,7 +2361,7 @@ function yapayZekayaSor(kullaniciSorusu, baglamNotu, callback) {
   var zamanAsimi = setTimeout(function() {
     if (!bitti) {
       bitti = true;
-      callback(yerelAiYanitiOlustur(kullaniciSorusu));
+      callback(yerelAiYanitiOlustur(kullaniciSorusu, baglamNotu));
     }
   }, 9000);
 
@@ -2385,7 +2391,7 @@ function yapayZekayaSor(kullaniciSorusu, baglamNotu, callback) {
       if (bitti) return;
       bitti = true;
       clearTimeout(zamanAsimi);
-      callback(yerelAiYanitiOlustur(kullaniciSorusu));
+      callback(yerelAiYanitiOlustur(kullaniciSorusu, baglamNotu));
     });
 }
 
